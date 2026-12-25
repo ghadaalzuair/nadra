@@ -45,7 +45,7 @@ export function App() {
   if ((m = match('/h/:n/source', route))) return <Source n={Number(m.n)} />;
   if ((m = match('/h/:n', route))) return <HadithPage key={m.n} n={Number(m.n)} />;
   if ((m = match('/memorize/:n', route)))
-    return <Memorize key={path} n={Number(m.n)} from={q.get('from')} startLevel={Math.min(3, Math.max(0, Number(q.get('start') ?? 0) || 0))} />;
+    return <Memorize key={path} n={Number(m.n)} from={q.get('from')} startLevel={Math.min(3, Math.max(0, Number(q.get('start') ?? 0) || 0))} relearn={q.get('relearn') === '1'} />;
   if ((m = match('/reflect/:n', route))) return <Reflect n={Number(m.n)} first={q.get('first') === '1'} />;
   return <NotFound />;
 }

@@ -33,7 +33,7 @@ export function Library({ initial }: { initial: string }) {
         {items.map((h) => (
           <a key={h.id} href={`#/h/${h.n}`} className="lib-row">
             <span className="lib-n">{h.n}</span>
-            <span className="lib-t">{h.title}</span>
+            <span className="lib-t">{h.shortName}</span>
             <span className="lib-s">{STATUS_LABEL[statusOf(byHid.get(h.id), data.events)]}</span>
           </a>
         ))}

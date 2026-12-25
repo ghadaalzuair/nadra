@@ -8,7 +8,8 @@ import { go } from '../router';
 export function Today() {
   usePageColor('#FFFFFF', '#FCE9E3');
   useTitle('اليوم');
-  const { data } = useStore();
+  const { data, ackTextChange } = useStore();
+  const changes = data.items.filter((i) => i.textChange && hadithById(i.hid));
   const now = new Date();
   const plan = planToday(data.items, HADITHS, data.settings.pace, now);
   const n = plan.reviews.length;
@@ -23,6 +24,34 @@ export function Today() {
   return (
     <Screen>
       <div className="pad" style={{ background: 'var(--pink)', paddingTop: 56, paddingBottom: 36, flexGrow: 1, display: 'flex', flexDirection: 'column' }}>
+        {changes.map((i) => {
+          const h = hadithById(i.hid)!;
+          const tc = i.textChange!;
+          const words = tc.kind === 'words';
+          const relearn = words && i.status === 'review';
+          const k = tc.segments.length;
+          const where = h.segments.length > 1 && k > 0 && k < h.segments.length ? (k === 1 ? ' في مقطع واحد منه' : ` في ${k} من مقاطعه`) : '';
+          return (
+            <div key={i.hid} className="change-note">
+              <p style={{ margin: 0 }}>
+                {words ? `تغيّر لفظ «${h.shortName}» في الموسوعة${where}.` : `تغيّر تشكيل «${h.shortName}» في الموسوعة، ولفظه كما هو.`}{' '}
+                {relearn ? 'حفظك باقٍ، وتعيد حفظ ما تغيّر وحده.' : words ? 'حفظك باقٍ، ونكمل معك من أول موضع تغيّر.' : 'اقرأه مرة بتشكيله الجديد.'}
+              </p>
+              <button
+                type="button"
+                className="btn outline"
+                style={{ minHeight: 48, fontSize: 17, marginTop: 10 }}
+                onClick={async () => {
+                  if (relearn) return go(`/memorize/${h.n}?relearn=1`);
+                  await ackTextChange(i.hid);
+                  if (!words) go(`/h/${h.n}`);
+                }}
+              >
+                {relearn ? 'أعد حفظ ما تغيّر' : words ? 'حسنًا' : 'اقرأه'}
+              </button>
+            </div>
+          );
+        })}
         <p style={{ margin: 0, fontSize: 16 }} className="muted">
           {weekday(now)}
         </p>
@@ -35,7 +64,7 @@ export function Today() {
               <ul style={{ listStyle: 'none', margin: 0, padding: 0, borderTop: '1px solid var(--line-pink)' }}>
                 {plan.reviews.map((i) => (
                   <li key={i.hid} className="today-li">
-                    {hadithById(i.hid)?.title}
+                    {hadithById(i.hid)?.shortName}
                   </li>
                 ))}
               </ul>
@@ -61,7 +90,7 @@ export function Today() {
             {plan.next && (
               <button type="button" className="btn today-start" onClick={openNext}>
                 <span style={{ flex: 'none', whiteSpace: 'nowrap' }}>{plan.continuing ? 'أكمل حفظ' : 'ابدأ'}</span>
-                <span className="today-start-title">{plan.next.title}</span>
+                <span className="today-start-title">{plan.next.shortName}</span>
               </button>
             )}
           </>
@@ -71,7 +100,7 @@ export function Today() {
         <div className="pad" style={{ paddingTop: 18, paddingBottom: 14 }}>
           <button type="button" className="today-new" onClick={openNext}>
             <span style={{ fontSize: 17, flex: 'none' }}>{plan.continuing ? 'أو أكمل حفظ' : 'أو ابدأ حديثًا جديدًا'}</span>
-            <span className="today-new-title">{plan.next.title}</span>
+            <span className="today-new-title">{plan.next.shortName}</span>
           </button>
         </div>
       )}

@@ -14,17 +14,24 @@ const HINTS = [
   'قله كاملًا، ثم المس الكلمات لتتأكد.',
 ];
 
-export function Memorize({ n, from, startLevel }: { n: number; from: string | null; startLevel: number }) {
+export function Memorize({ n, from, startLevel, relearn = false }: { n: number; from: string | null; startLevel: number; relearn?: boolean }) {
   usePageColor('#FFFFFF');
   const h = hadithByN(n);
-  useTitle(h ? `حفظ: ${h.title}` : '');
-  const { item, saveProgress, finishMemorizing, startLearning } = useStore();
+  useTitle(h ? `حفظ: ${h.shortName}` : '');
+  const { item, saveProgress, finishMemorizing, startLearning, finishRelearn } = useStore();
   const show = useShow();
   const it = h ? item(h.id) : undefined;
   const segs = h?.segments ?? [];
   const multi = segs.length > 1;
+  // إعادة حفظ ما تغيّر لفظه في الموسوعة: المقاطع المتغيّرة وحدها، ثم الحديث مجتمعًا.
+  const changed = relearn && it?.status === 'review' && it.textChange?.kind === 'words' ? it.textChange.segments.filter((i) => i < segs.length) : null;
+  const order = changed && changed.length ? changed : null;
 
-  const initial = it?.status === 'learning' && it.progress && from !== 'review' ? it.progress : { segment: 0, level: startLevel };
+  const initial = order
+    ? { segment: order[0], level: 0 }
+    : it?.status === 'learning' && it.progress && from !== 'review'
+      ? it.progress
+      : { segment: 0, level: startLevel };
   const [si, setSi] = useState(Math.min(initial.segment, segs.length));
   const [level, setLevel] = useState(initial.level);
   const [seen, setSeen] = useState<Record<number, boolean>>({});
@@ -56,6 +63,13 @@ export function Memorize({ n, from, startLevel }: { n: number; from: string | nu
   };
 
   const done = async () => {
+    if (order) {
+      const p = order.indexOf(si);
+      if (!joining && p >= 0 && p < order.length - 1) return moveTo(order[p + 1], 0);
+      if (multi && !joining) return moveTo(segs.length, 3);
+      await finishRelearn(h.id);
+      return go('/today', { replace: true });
+    }
     if (!joining && si < segs.length - 1) return moveTo(si + 1, 0);
     if (multi && !joining) return moveTo(segs.length, 3);
     if (from === 'review') return go('/review', { replace: true });
@@ -78,12 +92,18 @@ export function Memorize({ n, from, startLevel }: { n: number; from: string | nu
             {joining ? 'المقاطع مجتمعة' : `الخطوة ${lv + 1} من 4`}
           </span>
         </div>
+        {order && !multi && (
+          <p style={{ margin: '14px 0 0', fontSize: 16 }} className="muted">
+            تغيّر لفظه في الموسوعة
+          </p>
+        )}
         {multi && !joining && (
           <p style={{ margin: '14px 0 0', fontSize: 16 }} className="muted">
             المقطع {si + 1} من {segs.length}
+            {order ? '، تغيّر لفظه في الموسوعة' : ''}
           </p>
         )}
-        <h1 className="h-head" style={{ margin: multi && !joining ? '4px 0 0' : '22px 0 0', fontSize: 38, lineHeight: 1.4 }}>
+        <h1 className="h-head" style={{ margin: (multi && !joining) || order ? '4px 0 0' : '22px 0 0', fontSize: 38, lineHeight: 1.4 }}>
           {joining ? 'سمّعه كاملًا' : TITLES[lv]}
         </h1>
         <p style={{ margin: '6px 0 0', fontSize: 17, lineHeight: 1.7, minHeight: 58 }} className="muted">

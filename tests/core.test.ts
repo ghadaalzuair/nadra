@@ -227,3 +227,104 @@ describe('التذكير بالتقويم', () => {
     expect(fold(l).replace(/\r\n /g, '')).toBe(l);
   });
 });
+
+import { FORMER, changedSegments, migrate, afterRelearn, wordsOf } from '../src/core/migrate';
+import { numberRuns } from '../src/core/content';
+import { hashText } from '../src/core/model';
+
+describe('الأسماء القصيرة', () => {
+  it('لكل حديث اسم قصير، ولا يتكرر', () => {
+    for (const h of HADITHS) expect(h.shortName.length).toBeGreaterThan(1);
+    expect(new Set(HADITHS.map((h) => h.shortName)).size).toBe(42);
+    expect(HADITHS[0].shortName).toBe('النية');
+    expect(HADITHS[41].shortName).toBe('سعة المغفرة');
+  });
+  it('البحث يشمل الاسم والنص', () => {
+    expect(searchHadiths('حديث جبريل').map((h) => h.n)).toContain(2);
+    expect(searchHadiths('النصيحه').map((h) => h.n)).toContain(7);
+  });
+});
+
+describe('تغيّر الحديث في الموسوعة', () => {
+  const now = new Date('2026-12-25T10:00:00');
+  const h3 = HADITHS.find((h) => h.n === 9)!;
+  const old3 = FORMER.find((f) => f.n === 9)!;
+
+  it('النسخ السابقة محفوظة لكل حديث تغيّر رقمه', () => {
+    expect(FORMER.length).toBeGreaterThanOrEqual(18);
+    for (const f of FORMER) expect(HADITHS.find((h) => h.n === f.n)!.id).not.toBe(f.id);
+  });
+
+  it('مقارنة اللفظ تتجاهل التشكيل والترقيم', () => {
+    expect(wordsOf('إِنَّمَا الأَعْمَالُ، بِالنِّيَّاتِ')).toEqual(['إنما', 'الأعمال', 'بالنيات']);
+    expect(changedSegments('«إنما الأعمال بالنيات»', ['إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ'])).toEqual([]);
+    expect(changedSegments('أ ب ج د', ['أ ب ', 'د'])).toEqual([1]);
+    expect(changedSegments('إنما الأعمال بالنيات', ['إنما الأعمال بالنية'])).toEqual([0]);
+  });
+
+  it('الحفظ والمراجعات والخواطر تنتقل إلى الرقم الجديد، والمقطع المتغيّر يُعلَّم', () => {
+    const c = cardAfterMemorizing(now);
+    const r = review(c, 'fluent', addDays(now, 1), now, old3.id);
+    const data: UserData = {
+      items: [{ hid: old3.id, textHash: hashText(old3.hadeeth), status: 'review', startedAt: now.toISOString(), memorizedAt: now.toISOString(), known: false, progress: null, card: r.card }],
+      events: [r.event],
+      reflections: [{ hid: old3.id, text: 'خاطرة', prompt: 'س', at: now.toISOString() }],
+      settings: DEFAULT_SETTINGS,
+    };
+    const m = migrate(data, HADITHS, FORMER, now);
+    expect(m.changed).toBe(true);
+    const it = m.data.items[0];
+    expect(it.hid).toBe(h3.id);
+    expect(it.card).toEqual(r.card);
+    expect(it.textHash).toBe(h3.hash);
+    expect(m.data.events[0].hid).toBe(h3.id);
+    expect(m.data.reflections[0].hid).toBe(h3.id);
+    expect(it.textChange?.kind).toBe('words');
+    expect(it.textChange?.segments.length).toBeGreaterThan(0);
+    // مرة ثانية: لا تغيير
+    expect(migrate(m.data, HADITHS, FORMER, now).changed).toBe(false);
+    // بعد إعادة الحفظ: يزول التنبيه ويعود غدًا على الأكثر
+    const done = afterRelearn(it, now);
+    expect(done.textChange).toBeNull();
+    expect(new Date(done.card!.due).getTime()).toBeLessThanOrEqual(startOfDay(addDays(now, 1)).getTime());
+  });
+
+  it('حديث لم يتغيّر لا يُمس', () => {
+    const h = HADITHS[0];
+    const data: UserData = {
+      items: [{ hid: h.id, textHash: h.hash, status: 'review', startedAt: now.toISOString(), memorizedAt: now.toISOString(), known: false, progress: null, card: cardAfterMemorizing(now) }],
+      events: [],
+      reflections: [],
+      settings: DEFAULT_SETTINGS,
+    };
+    const m = migrate(data, HADITHS, FORMER, now);
+    expect(m.changed).toBe(false);
+    expect(m.data.items[0].textChange).toBeUndefined();
+  });
+
+  it('النسخة الاحتياطية القديمة تُسترجع ثم تنتقل', () => {
+    const data: UserData = {
+      items: [{ hid: old3.id, textHash: hashText(old3.hadeeth), status: 'learning', startedAt: now.toISOString(), memorizedAt: null, known: false, progress: { segment: 0, level: 2 }, card: null }],
+      events: [],
+      reflections: [],
+      settings: { ...DEFAULT_SETTINGS, createdAt: now.toISOString() },
+    };
+    const p = parseBackup(JSON.stringify(makeBackup(data, now)));
+    expect(p.ok).toBe(true);
+    if (!p.ok) return;
+    const m = migrate(p.data, HADITHS, FORMER, now);
+    expect(m.data.items[0].hid).toBe(h3.id);
+    const back = parseBackup(JSON.stringify(makeBackup(m.data, now)));
+    expect(back.ok).toBe(true);
+  });
+});
+
+describe('أرقام التخريج', () => {
+  it('تُعلَّم الأرقام ذات الشرطة لتُعرض من اليسار، والنص كما هو', () => {
+    const t = '(9/ 22) (6953)، (1/ 6) (1). (ص617)';
+    const parts = numberRuns(t);
+    expect(parts.map((p) => p.text).join('')).toBe(t);
+    expect(parts.filter((p) => p.ltr).map((p) => p.text)).toEqual(['(9/ 22)', '(1/ 6)']);
+    for (const h of HADITHS) expect(numberRuns(h.reference).map((p) => p.text).join('')).toBe(h.reference);
+  });
+});

@@ -106,7 +106,7 @@ step('مراجعة الغد: كشف النص، «بطلاقة»، ثم يبتع�
 // 7. المكتبة والبحث بلا تشكيل
 await page.getByRole('link', { name: 'المكتبة' }).click();
 await page.getByLabel('ابحث بكلمة تتذكرها، بلا تشكيل').fill('النصيحة');
-await page.getByRole('link', { name: /الدين النصيحة/ }).waitFor();
+await page.getByRole('link', { name: /النصيحة/ }).waitFor();
 await page.getByLabel('ابحث بكلمة تتذكرها، بلا تشكيل').fill('السواك');
 await page.getByText('لم نجده في مجموعتنا').waitFor();
 await btn('امسح البحث').click();
@@ -195,7 +195,7 @@ await page.waitForFunction(() => navigator.serviceWorker?.controller);
 await ctx.setOffline(true);
 await page.reload();
 await page.getByRole('link', { name: 'المكتبة' }).click();
-await page.getByRole('link', { name: /الدين النصيحة/ }).click();
+await page.getByRole('link', { name: /النصيحة/ }).click();
 await page.getByRole('link', { name: /المصدر/ }).waitFor();
 const fontsOk = await page.evaluate(async () => {
   await document.fonts.ready;

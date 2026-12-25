@@ -9,6 +9,8 @@ export interface RawHadith {
   id: string;
   url: string;
   fetchedAt: string;
+  /** اسم قصير من التطبيق، ليس من الموسوعة. يُعرض بدل العنوان حتى لا يكشف النص وقت التسميع. */
+  shortName: string;
   title: string;
   hadeeth: string;
   hadeeth_intro: string;
@@ -53,7 +55,7 @@ export const HADITHS: Hadith[] = file.items
       segments: segment(body),
       words: wordCount(body),
       hash: hashText(h.hadeeth),
-      search: normalizeForSearch(`${h.title} ${h.hadeeth}`),
+      search: normalizeForSearch(`${h.shortName} ${h.title} ${h.hadeeth}`),
     };
   });
 
@@ -63,7 +65,7 @@ const byN = new Map(HADITHS.map((h) => [h.n, h]));
 export const hadithById = (id: string) => byId.get(id);
 export const hadithByN = (n: number) => byN.get(n);
 
-/** بحث بلا تشكيل في العنوان والنص. */
+/** بحث بلا تشكيل في الاسم القصير والنص. */
 export function searchHadiths(q: string, list: Hadith[] = HADITHS): Hadith[] {
   const key = normalizeForSearch(q);
   if (!key) return list;
@@ -82,4 +84,23 @@ export function referenceLines(reference: string): { book: string; rest: string 
       if (i > 0) return { book: l.slice(0, i).trim(), rest: l.slice(i).trim() };
       return { book: l, rest: '' };
     });
+}
+
+/**
+ * يقسم سطر التخريج إلى أجزاء، ويعلّم ما بين قوسين من أرقام فيها «/» (الجزء والصفحة)
+ * ليُعرض من اليسار إلى اليمين كما كُتب. مجموع الأجزاء يساوي النص حرفيًا.
+ */
+export function numberRuns(text: string): { text: string; ltr: boolean }[] {
+  const out: { text: string; ltr: boolean }[] = [];
+  const re = /\([\d\s/\-–]*\d[\d\s/\-–]*\)/g;
+  let last = 0;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(text))) {
+    if (!m[0].includes('/')) continue;
+    if (m.index > last) out.push({ text: text.slice(last, m.index), ltr: false });
+    out.push({ text: m[0], ltr: true });
+    last = m.index + m[0].length;
+  }
+  if (last < text.length) out.push({ text: text.slice(last), ltr: false });
+  return out;
 }

@@ -7,7 +7,7 @@ import { NotFound } from './NotFound';
 export function HadithPage({ n }: { n: number }) {
   usePageColor('#FFFFFF');
   const h = hadithByN(n);
-  useTitle(h?.title ?? '');
+  useTitle(h?.shortName ?? '');
   const { data, item, updateSettings, startLearning } = useStore();
   const show = useShow();
   if (!h) return <NotFound />;

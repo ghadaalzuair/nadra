@@ -78,7 +78,14 @@ function item(v: unknown): LearningItem {
     known: bool(v.known ?? false, 'item.known'),
     progress,
     card: card(v.card),
+    ...(v.textChange ? { textChange: textChange(v.textChange) } : {}),
   };
+}
+
+function textChange(v: unknown): LearningItem['textChange'] {
+  if (v === null || v === undefined) return null;
+  if (!isObj(v) || (v.kind !== 'words' && v.kind !== 'marks') || !Array.isArray(v.segments)) throw new Invalid('item.textChange');
+  return { kind: v.kind, segments: v.segments.map((x) => num(x, 'textChange.segment')), at: date(v.at, 'textChange.at') };
 }
 
 function event(v: unknown): ReviewEvent {

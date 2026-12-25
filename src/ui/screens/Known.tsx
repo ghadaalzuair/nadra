@@ -42,7 +42,7 @@ export function Known() {
               aria-pressed={y}
               onClick={() => setOn(y ? on.filter((x) => x !== h.id) : [...on, h.id])}
             >
-              <span className="pick-t">{h.title}</span>
+              <span className="pick-t">{h.shortName}</span>
               <span style={{ fontSize: 15, color: 'var(--red)', flex: 'none' }}>{y ? 'حفظته' : ''}</span>
             </button>
           );

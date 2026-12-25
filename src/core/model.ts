@@ -14,6 +14,14 @@ export interface LearningItem {
   /** موضع الحفظ للاستئناف: المقطع والخطوة */
   progress: { segment: number; level: number } | null;
   card: StoredCard | null;
+  /** إن تغيّر نص الحديث في الموسوعة بعد أن بدأ حفظه: ما الذي تغيّر، والمقاطع التي يعيد حفظها. */
+  textChange?: TextChange | null;
+}
+
+export interface TextChange {
+  kind: 'words' | 'marks'; // words: تغيّر لفظه، marks: تغيّر تشكيله فقط
+  segments: number[]; // أرقام المقاطع المتغيّرة في النص الجديد
+  at: string;
 }
 
 export interface Reflection {

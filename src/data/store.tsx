@@ -1,7 +1,8 @@
 // حالة التطبيق: تُحمَّل من الجهاز، وكل تغيير يُكتب في الجهاز أولًا ثم يظهر.
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
-import { hadithById } from '../core/content';
+import { HADITHS, hadithById } from '../core/content';
+import { afterRelearn, migrate } from '../core/migrate';
 import { DEFAULT_SETTINGS, previousReviewAt, type LearningItem, type Settings, type UserData } from '../core/model';
 import { cardAfterMemorizing, cardForKnown, review, type Choice, type ReviewEvent } from '../core/schedule';
 import * as DB from './db';
@@ -21,6 +22,8 @@ interface Store {
   updateSettings: (patch: Partial<Settings>) => Promise<Settings>;
   restore: (data: UserData) => Promise<void>;
   wipe: () => Promise<void>;
+  finishRelearn: (hid: string) => Promise<void>;
+  ackTextChange: (hid: string) => Promise<void>;
 }
 
 const empty: UserData = { items: [], events: [], reflections: [], settings: DEFAULT_SETTINGS };
@@ -32,6 +35,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     DB.loadAll()
+      .then(loadMigrated)
       .then((d) => {
         setData(d);
         setReady(true);
@@ -151,7 +155,23 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   const restore = async (d: UserData) => {
     await DB.replaceAll(d);
-    setData(await DB.loadAll());
+    setData(await loadMigrated(await DB.loadAll()));
+  };
+
+  const finishRelearn = async (hid: string) => {
+    const it = current(hid);
+    if (!it) return;
+    const next = afterRelearn(it, new Date());
+    await DB.putItem(next);
+    setItem(next);
+  };
+
+  const ackTextChange = async (hid: string) => {
+    const it = current(hid);
+    if (!it?.textChange) return;
+    const next = { ...it, textChange: null };
+    await DB.putItem(next);
+    setItem(next);
   };
 
   const wipe = async () => {
@@ -172,8 +192,18 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     updateSettings,
     restore,
     wipe,
+    finishRelearn,
+    ackTextChange,
   };
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
+}
+
+/** ينقل البيانات إلى أرقام الأحاديث الحالية ويعلّم ما تغيّر نصه، ويكتب ذلك في الجهاز في معاملة واحدة. */
+async function loadMigrated(d: UserData): Promise<UserData> {
+  const m = migrate(d, HADITHS);
+  if (!m.changed) return d;
+  await DB.replaceAll(m.data);
+  return DB.loadAll();
 }
 
 export function useStore(): Store {

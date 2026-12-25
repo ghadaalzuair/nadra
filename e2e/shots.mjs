@@ -130,7 +130,7 @@ await shot('09-my-hadith');
 // 10 ما حفظته من قبل
 await seed({ items: [], settings: settings({ reminderAsked: false }) });
 await open('/known');
-for (const n of [1, 2, 3]) await page.getByRole('button', { name: byN(n).title }).click();
+for (const n of [1, 2, 3]) await page.getByRole('button', { name: byN(n).shortName }).click();
 await shot('10-known-before');
 
 // 11 التذكير

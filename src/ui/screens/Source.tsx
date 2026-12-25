@@ -1,4 +1,5 @@
-import { hadithByN, referenceLines } from '../../core/content';
+import type { ReactNode } from 'react';
+import { hadithByN, numberRuns, referenceLines } from '../../core/content';
 import { Screen, usePageColor, useTitle } from '../common';
 import { back } from '../router';
 import { NotFound } from './NotFound';
@@ -7,7 +8,7 @@ import { REPO_URL } from '../../config';
 export function Source({ n }: { n: number }) {
   usePageColor('#FFFFFF', '#FCE9E3');
   const h = hadithByN(n);
-  useTitle(h ? `مصدر: ${h.title}` : '');
+  useTitle(h ? `مصدر: ${h.shortName}` : '');
   if (!h) return <NotFound />;
   const fetched = new Date(h.fetchedAt).toLocaleDateString('ar-SA-u-ca-gregory-nu-latn', { year: 'numeric', month: 'long', day: 'numeric' });
   const report =
@@ -35,7 +36,7 @@ export function Source({ n }: { n: number }) {
         {referenceLines(h.reference).map((r, i) => (
           <div key={i} className="src-row">
             <span className="muted">{r.book}</span>
-            {r.rest && <b className="src-val">{r.rest}</b>}
+            {r.rest && <b className="src-val">{ltr(r.rest)}</b>}
           </div>
         ))}
         <div className="src-row">
@@ -63,5 +64,18 @@ export function Source({ n }: { n: number }) {
         </a>
       </div>
     </Screen>
+  );
+}
+
+/** أرقام الجزء والصفحة مثل «(1/ 12)» تُعرض من اليسار كما كُتبت، بلا تغيير في النص. */
+function ltr(text: string): ReactNode[] {
+  return numberRuns(text).map((p, i) =>
+    p.ltr ? (
+      <bdi key={i} dir="ltr">
+        {p.text}
+      </bdi>
+    ) : (
+      p.text
+    ),
   );
 }

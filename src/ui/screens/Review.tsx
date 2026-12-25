@@ -108,7 +108,7 @@ export function Review() {
           {top}
           <div style={{ flexGrow: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 18, padding: '24px 0' }}>
             <p style={{ margin: 0, fontSize: 18, color: '#FFDCD3' }}>سمّع حديث</p>
-            <h1 className={`h-head review-title${h.title.length > 40 ? ' long' : ''}`}>{h.title}</h1>
+            <h1 className={`h-head review-title${h.shortName.length > 40 ? ' long' : ''}`}>{h.shortName}</h1>
             <p className="hadith-text" style={{ fontSize: 26, lineHeight: 1.8, minHeight: 62 }}>
               {hint ? `${show(firstWords)} …` : ''}
             </p>

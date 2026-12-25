@@ -54,7 +54,7 @@ export function Mine() {
           <>
             <p style={{ margin: 0, fontSize: 18, lineHeight: 1.8, whiteSpace: 'pre-line', overflowWrap: 'anywhere' }}>{last.text}</p>
             <p style={{ margin: '4px 0 0', fontSize: 15 }} className="muted">
-              {hadithById(last.hid)?.title}، {ago(last.at, new Date())}
+              {hadithById(last.hid)?.shortName}، {ago(last.at, new Date())}
             </p>
           </>
         ) : (
