@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ago, stableTitle } from '../../core/arabic';
-import { hadithById } from '../../core/content';
+import { textById } from '../../core/memorizable';
+import { SUNAN } from '../../core/sunnah';
 import { statusOf } from '../../core/model';
 import { useStore } from '../../data/store';
 import { Nav, Screen, usePageColor, useTitle } from '../common';
@@ -9,12 +10,12 @@ import { SceneTop } from '../Scene';
 
 export function Mine() {
   usePageColor('#FFFFFF', '#3E0418');
-  useTitle('أحاديثي');
+  useTitle('حفظي');
   const { data } = useStore();
   const [msg, setMsg] = useState('');
   const counts = { learning: 0, memorized: 0, stable: 0 };
   for (const it of data.items) {
-    if (!hadithById(it.hid)) continue;
+    if (!textById(it.hid)) continue;
     const s = statusOf(it, data.events);
     if (s !== 'new') counts[s]++;
   }
@@ -56,12 +57,12 @@ export function Mine() {
           <>
             <p style={{ margin: 0, fontSize: 16, lineHeight: 1.8, whiteSpace: 'pre-line', overflowWrap: 'anywhere' }}>{last.text}</p>
             <p style={{ margin: '4px 0 0', fontSize: 14 }} className="muted">
-              {hadithById(last.hid)?.shortName}، {ago(last.at, new Date())}
+              {textById(last.hid)?.shortName ?? SUNAN.find((s) => s.id === last.hid)?.title}، {ago(last.at, new Date())}
             </p>
           </>
         ) : (
           <p style={{ margin: 0, fontSize: 15.5, lineHeight: 1.8 }} className="muted">
-            لم تكتب خاطرة بعد. تكتبها بعد حفظ كل حديث، ولا يراها غيرك.
+            لم تكتب خاطرة بعد. تكتبها بعد الحفظ أو من صفحة أي سنّة، ولا يراها غيرك.
           </p>
         )}
         <div style={{ flexGrow: 1, minHeight: 24 }} />

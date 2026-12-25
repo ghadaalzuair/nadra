@@ -11,7 +11,7 @@ const Q_KEY = 'nadra.libraryQuery';
 
 export function Library({ initial }: { initial: string }) {
   usePageColor('#FFFFFF');
-  useTitle('المكتبة');
+  useTitle('الأحاديث');
   const { data } = useStore();
   const [q, setQ] = useState(() => initial || sessionStorage.getItem(Q_KEY) || '');
   useEffect(() => {
@@ -24,7 +24,7 @@ export function Library({ initial }: { initial: string }) {
     <Screen>
       <div className="pad" style={{ paddingTop: 56 }}>
         <h1 className="h-head">
-          المكتبة
+          الأحاديث
         </h1>
         <label htmlFor="q" style={{ display: 'block', margin: '14px 0 8px', fontSize: 15 }} className="muted">
           ابحث بكلمة تتذكرها، بلا تشكيل

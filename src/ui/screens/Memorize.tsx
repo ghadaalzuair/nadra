@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
-import { hadithByN } from '../../core/content';
+import { textByN } from '../../core/memorizable';
+import { isSaying, sunnahNumber, sunnahOfSaying } from '../../core/sunnah';
 import { hiddenAt, splitToken, tokenize } from '../../core/text';
 import { useStore } from '../../data/store';
 import { Screen, usePageColor, useShow, useTitle } from '../common';
@@ -11,14 +12,14 @@ import { NotFound } from './NotFound';
 const TITLES = ['اقرأه بتمهّل', 'أكمل ما اختفى', 'بقي القليل', 'سمّعه من حفظك'];
 const HINTS = [
   'ردّده مرتين أو ثلاثًا، ثم انتقل.',
-  'اقرأ الحديث كاملًا. المس الكلمة إن نسيتها.',
+  'اقرأه كاملًا. المس الكلمة إن نسيتها.',
   'حاول قبل أن تلمس. المحاولة هي التي تثبّت.',
   'قله كاملًا، ثم المس الكلمات لتتأكد.',
 ];
 
 export function Memorize({ n, from, startLevel, relearn = false }: { n: number; from: string | null; startLevel: number; relearn?: boolean }) {
   usePageColor('#FFFFFF');
-  const h = hadithByN(n);
+  const h = textByN(n);
   useTitle(h ? `حفظ: ${h.shortName}` : '');
   const { item, saveProgress, finishMemorizing, startLearning, finishRelearn } = useStore();
   const show = useShow();
@@ -77,7 +78,7 @@ export function Memorize({ n, from, startLevel, relearn = false }: { n: number; 
     if (from === 'review') return go('/review', { replace: true });
     const wasReview = it?.status === 'review';
     const res = await finishMemorizing(h.id);
-    if (wasReview) return go(`/h/${h.n}`, { replace: true });
+    if (wasReview) return go(isSaying(h.n) ? `/sunnah/${sunnahNumber(sunnahOfSaying(h.n)!)}` : `/h/${h.n}`, { replace: true });
     go(`/reflect/${h.n}?first=${res.firstTime ? 1 : 0}`, { replace: true });
   };
 

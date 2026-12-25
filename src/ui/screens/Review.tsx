@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { whenDue } from '../../core/arabic';
-import { hadithById } from '../../core/content';
+import { textById } from '../../core/memorizable';
+import { isSaying } from '../../core/sunnah';
 import { relearnNow, type Choice } from '../../core/schedule';
 import { splitToken, tokenize } from '../../core/text';
 import { readSession, useStore, writeSession } from '../../data/store';
@@ -20,7 +21,7 @@ function afterText(c: Choice, due: string): string {
   const when = whenDue(due, new Date());
   switch (c) {
     case 'fluent':
-      return `سيعود إليك هذا الحديث بعد مدة أطول، ${when}.`;
+      return `سيعود إليك بعد مدة أطول، ${when}.`;
     case 'slip':
       return `سيعود إليك ${when} لتثبيت الموضع.`;
     case 'part':
@@ -50,7 +51,7 @@ export function Review() {
   if (!valid) return null;
 
   const hid = session.queue[session.index];
-  const h = hadithById(hid);
+  const h = textById(hid);
   const counter = `${session.index + 1} من ${session.queue.length}`;
   const advance = () => {
     const s = { ...session, index: session.index + 1 };
@@ -111,7 +112,7 @@ export function Review() {
           <div style={{ flexGrow: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 8, padding: '24px 0' }}>
             {/* مشهد واحد لكل الأحاديث هنا، حتى لا يذكّر الرسم بشيء من النص */}
             <Scene name="moon" className="ask-scene" />
-            <p style={{ margin: 0, fontSize: 16, color: '#FFDCD3' }}>سمّع حديث</p>
+            <p style={{ margin: 0, fontSize: 16, color: '#FFDCD3' }}>{isSaying(h.n) ? 'سمّع ما يقوله ﷺ' : 'سمّع حديث'}</p>
             <h1 className="h-head review-title">{h.shortName}</h1>
             <p className="hadith-text" style={{ minHeight: 44 }}>
               {hint ? `${show(firstWords)} …` : ''}

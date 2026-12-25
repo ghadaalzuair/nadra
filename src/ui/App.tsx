@@ -13,7 +13,9 @@ import { Reflect } from './screens/Reflect';
 import { Reminder } from './screens/Reminder';
 import { Review } from './screens/Review';
 import { Settings } from './screens/Settings';
+import { SiraFollow, SiraHome, SiraPending, SunnahChapter } from './screens/Sira';
 import { Source } from './screens/Source';
+import { SunnahPage } from './screens/SunnahPage';
 import { Today } from './screens/Today';
 import { Welcome } from './screens/Welcome';
 
@@ -33,6 +35,10 @@ export function App() {
   if (route === '/' || route === '') return started ? <Today /> : <Welcome />;
   if (route === '/welcome') return <Welcome />;
   if (route === '/today') return <Today />;
+  if (route === '/sira') return <SiraHome />;
+  if (route === '/sira/follow') return <SiraFollow />;
+  if (route === '/sira/know') return <SiraPending door="know" />;
+  if (route === '/sira/live') return <SiraPending door="live" />;
   if (route === '/library') return <Library initial={q.get('q') ?? ''} />;
   if (route === '/mine') return <Mine />;
   if (route === '/known') return <Known />;
@@ -43,6 +49,8 @@ export function App() {
   if (route === '/about/privacy') return <AboutPrivacy />;
   if (route === '/about/contact') return <AboutContact />;
   let m;
+  if ((m = match('/sira/follow/:c', route))) return <SunnahChapter c={Number(m.c)} />;
+  if ((m = match('/sunnah/:n', route))) return <SunnahPage key={m.n} n={Number(m.n)} />;
   if ((m = match('/h/:n/source', route))) return <Source n={Number(m.n)} />;
   if ((m = match('/h/:n', route))) return <HadithPage key={m.n} n={Number(m.n)} />;
   if ((m = match('/memorize/:n', route)))

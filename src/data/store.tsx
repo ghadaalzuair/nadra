@@ -1,7 +1,8 @@
 // حالة التطبيق: تُحمَّل من الجهاز، وكل تغيير يُكتب في الجهاز أولًا ثم يظهر.
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
-import { HADITHS, hadithById } from '../core/content';
+import { HADITHS } from '../core/content';
+import { textById } from '../core/memorizable';
 import { afterRelearn, migrate } from '../core/migrate';
 import { DEFAULT_SETTINGS, previousReviewAt, type LearningItem, type Settings, type UserData } from '../core/model';
 import { cardAfterMemorizing, cardForKnown, review, type Choice, type ReviewEvent } from '../core/schedule';
@@ -18,7 +19,7 @@ interface Store {
   finishMemorizing: (hid: string) => Promise<{ firstTime: boolean; due: string | null }>;
   markKnown: (hids: string[]) => Promise<void>;
   applyReview: (hid: string, choice: Choice) => Promise<ReviewEvent>;
-  saveReflection: (hid: string, text: string) => Promise<void>;
+  saveReflection: (hid: string, text: string, prompt?: string) => Promise<void>;
   updateSettings: (patch: Partial<Settings>) => Promise<Settings>;
   restore: (data: UserData) => Promise<void>;
   wipe: () => Promise<void>;
@@ -53,7 +54,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   const startLearning = async (hid: string) => {
     if (current(hid)) return;
-    const h = hadithById(hid);
+    const h = textById(hid);
     const it: LearningItem = {
       hid,
       textHash: h?.hash ?? '',
@@ -81,7 +82,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     const it = current(hid);
     const firstTime = !data.items.some((i) => i.status === 'review' && !i.known);
     if (it && it.status === 'review') return { firstTime: false, due: it.card?.due ?? null };
-    const h = hadithById(hid);
+    const h = textById(hid);
     const next: LearningItem = {
       hid,
       textHash: h?.hash ?? '',
@@ -103,7 +104,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     for (const hid of hids) {
       const it = current(hid);
       if (it?.status === 'review') continue;
-      const h = hadithById(hid);
+      const h = textById(hid);
       list.push({
         hid,
         textHash: h?.hash ?? '',
@@ -136,8 +137,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     return ev;
   };
 
-  const saveReflection = async (hid: string, text: string) => {
-    const r = { hid, text, prompt: REFLECTION_PROMPT, at: new Date().toISOString() };
+  const saveReflection = async (hid: string, text: string, prompt = REFLECTION_PROMPT) => {
+    const r = { hid, text, prompt, at: new Date().toISOString() };
     const id = await DB.addReflection(r);
     setData((d) => ({ ...d, reflections: [...d.reflections, { ...r, id }] }));
   };

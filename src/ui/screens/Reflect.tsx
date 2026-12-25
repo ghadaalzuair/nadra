@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { whenDue } from '../../core/arabic';
-import { hadithByN } from '../../core/content';
+import { textByN } from '../../core/memorizable';
+import { isSaying } from '../../core/sunnah';
 import { REFLECTION_PROMPT, useStore } from '../../data/store';
 import { Screen, usePageColor, useTitle } from '../common';
 import { go } from '../router';
@@ -11,7 +12,7 @@ import { NotFound } from './NotFound';
 export function Reflect({ n, first }: { n: number; first: boolean }) {
   usePageColor('#FFFFFF');
   useTitle('الخاطرة');
-  const h = hadithByN(n);
+  const h = textByN(n);
   const { item, data, saveReflection } = useStore();
   const [text, setText] = useState('');
   const [busy, setBusy] = useState(false);
@@ -22,7 +23,7 @@ export function Reflect({ n, first }: { n: number; first: boolean }) {
   const save = async () => {
     if (!text.trim()) return next();
     setBusy(true);
-    await saveReflection(h.id, text.trim());
+    await saveReflection(h.id, text.trim(), isSaying(h.n) ? 'متى ستقوله اليوم؟' : undefined);
     next();
   };
 
@@ -31,10 +32,10 @@ export function Reflect({ n, first }: { n: number; first: boolean }) {
       <SceneTop name={sceneOf(h.n)} />
       <div className="pad" style={{ paddingTop: 20, paddingBottom: 40, display: 'flex', flexDirection: 'column', flexGrow: 1 }}>
         <p style={{ margin: 0, fontSize: 15.5, lineHeight: 1.7 }} className="muted">
-          حفظت الحديث.{due ? ` موعد مراجعته ${whenDue(due, new Date())}.` : ''}
+          {isSaying(h.n) ? 'حفظته.' : 'حفظت الحديث.'}{due ? ` موعد مراجعته ${whenDue(due, new Date())}.` : ''}
         </p>
         <h1 className="h-head" style={{ margin: '6px 0 0' }}>
-          {REFLECTION_PROMPT}
+          {isSaying(h.n) ? 'متى ستقوله اليوم؟' : REFLECTION_PROMPT}
         </h1>
         <label htmlFor="note" style={{ margin: '18px 0 8px', fontSize: 15 }} className="muted">
           خاطرتك، ولا يراها غيرك

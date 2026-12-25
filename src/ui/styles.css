@@ -100,8 +100,8 @@ h2.h-head { font-size: 20px; }
 
 /* التنقل السفلي */
 .nav {
-  position: sticky; bottom: 0; background: #fff; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-  border-top: 1px solid var(--line); padding: 0 12px calc(18px + env(safe-area-inset-bottom));
+  position: sticky; bottom: 0; background: #fff; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--line); padding: 0 8px calc(18px + env(safe-area-inset-bottom));
   margin-bottom: calc(-1 * env(safe-area-inset-bottom)); z-index: 5;
 }
 .nav a {
@@ -163,7 +163,7 @@ h2.h-head { font-size: 20px; }
 /* البداية */
 .welcome-logo {
   flex-grow: 1; display: flex; flex-direction: column; justify-content: flex-end;
-  padding: 40px 35px clamp(40px, 19.4dvh, 164px) 28px;
+  padding: 32px 35px clamp(20px, 6dvh, 60px) 28px;
 }
 
 /* اليوم */
@@ -246,3 +246,47 @@ h2.h-head { font-size: 20px; }
 .search::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
 .pick-t { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; padding: 0; margin: 10px 0; }
 @media (max-width: 360px) { .btn.today-start { padding: 0 18px; font-size: 18px; } }
+
+/* السيرة */
+.sira-hero { background: var(--red); color: #fff; padding: calc(36px + env(safe-area-inset-top)) 28px 26px; }
+.sira-hero h1 { margin: 0; display: flex; justify-content: space-between; align-items: flex-start; }
+.sira-hero img { display: block; width: min(58vw, 230px); height: auto; }
+.sira-hero h1 span { font-size: 38px; line-height: 1.2; }
+.sira-hero p { margin: 4px 0 0; font: 700 20px/1.6 var(--head); }
+.door, .tile { display: block; color: var(--ink); text-decoration: none; }
+.door-scene { height: 158px; border-radius: 26px; }
+.door b { display: block; margin-top: 10px; font: 700 21px/1.5 var(--head); }
+.door small, .tile small { display: block; font-size: 14.5px; line-height: 1.7; color: var(--ink-2); }
+.tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 14px; }
+.tile-scene { aspect-ratio: 1.36; border-radius: 22px; }
+.tile b { display: block; margin: 8px 2px 0; font: 700 15.5px/1.55 var(--head); }
+.tile small { margin: 0 2px; }
+.tile.soon .scene { opacity: .6; }
+.lib-t small.one-line { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.act { margin: 8px 0 0; font-size: 16.5px; line-height: 1.85; }
+.say { padding: 18px 0 4px; text-align: center; }
+.say + .say { border-top: 1px solid var(--line); margin-top: 18px; }
+.say-k { margin-bottom: 6px; }
+.practice { margin-top: 20px; background: var(--pink); border-radius: 22px; padding: 14px 18px; }
+.practice small { display: block; font-size: 13.5px; color: var(--ink-2); }
+.practice b { font-size: 16.5px; font-weight: 600; line-height: 1.7; }
+.facts { border-bottom: 1px solid var(--line); margin-top: 8px; font-size: 15px; }
+.facts summary { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 58px; cursor: pointer; list-style: none; font-size: 15.5px; }
+.facts summary::-webkit-details-marker { display: none; }
+.facts summary span { color: var(--red); font-weight: 500; flex: none; }
+.facts .src-row { border-bottom: 0; border-top: 1px solid var(--line); padding: 11px 0; }
+.next-row { margin-top: 26px; display: flex; align-items: center; gap: 16px; background: var(--pink); border-radius: 24px; overflow: hidden; color: var(--ink); text-decoration: none; }
+.next-scene { width: 116px; height: 96px; }
+.next-row small, .next-row b { display: block; line-height: 1.6; }
+
+/* اليوم: عمل، ثم حفظ، ثم بحسب الحال */
+.day-h { margin: 30px 0 12px; font: 700 19px/1.5 var(--head); color: var(--red); }
+.day-card { display: block; border-radius: 26px; overflow: hidden; background: var(--pink); color: var(--ink); text-decoration: none; }
+.day-card .scene { height: 156px; }
+.day-card .in { padding: 14px 20px 18px; }
+.day-card small { display: block; font-size: 14px; color: var(--ink-2); }
+.day-card b { display: block; font: 700 19px/1.55 var(--head); }
+.day-card p { margin: 4px 0 0; font-size: 16px; line-height: 1.75; }
+.idea { list-style: none; margin: 0 0 22px; padding: 0; display: grid; gap: 12px; font-size: 16px; line-height: 1.6; }
+.idea li { display: flex; align-items: center; gap: 14px; }
+.idea .scene { width: 64px; height: 50px; border-radius: 14px; }

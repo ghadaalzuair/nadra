@@ -2,6 +2,9 @@
 // لا يُرسم أي شخص، ولا ما قد يُفهم أنه تمثيل للنبي ﷺ أو أصحابه أو الملائكة أو الغيب.
 // المقاس 320×240، والخلفية تمتد خارجه لأن المشهد يُقص بحسب مكانه.
 
+import { SAYING_BASE, isSaying } from '../core/sunnah';
+import { sunnahScene, sunnahSceneSvg, type SunnahScene } from './sunnahScenes';
+
 const N = '#3e0418', D = '#5e0a22', V = '#7d0e2c', R = '#9c1237', C = '#b5294b';
 const P = '#d9637a', S = '#e38f8a', B = '#f3b9ae', L = '#fbdcd3', I = '#fff6f2';
 
@@ -145,7 +148,7 @@ const ART = {
     `<circle cx="160" cy="48" r="16" fill="none" stroke="${R}" stroke-width="11"/>` + l('M160 68V196M126 88h68', R, 13) + l('M88 142q8 56 72 56t72 -56', R, 14) + p('M70 158l18 -36l24 30zM250 158l-18 -36l-24 30z', R),
 } satisfies Record<string, () => string>;
 
-export type SceneName = keyof typeof ART;
+export type SceneName = keyof typeof ART | SunnahScene;
 
 /** مشهد كل حديث برقمه في المجموعة. */
 const BY_N: Record<number, SceneName> = {
@@ -193,5 +196,5 @@ const BY_N: Record<number, SceneName> = {
   42: 'stars',
 };
 
-export const sceneOf = (n: number): SceneName => BY_N[n] ?? 'moon';
-export const sceneSvg = (name: SceneName): string => ART[name]();
+export const sceneOf = (n: number): SceneName => (isSaying(n) ? sunnahScene(Math.floor((n - SAYING_BASE) / 10)) : BY_N[n] ?? 'moon');
+export const sceneSvg = (name: SceneName): string => (name in ART ? ART[name as keyof typeof ART]() : sunnahSceneSvg(name as SunnahScene));

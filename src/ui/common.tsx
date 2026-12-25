@@ -22,7 +22,7 @@ export function useShow() {
   return (t: string) => (s.diacritics ? t : stripMarks(t));
 }
 
-export function Nav({ active }: { active: 'today' | 'library' | 'mine' }) {
+export function Nav({ active }: { active: 'today' | 'sira' | 'library' | 'mine' }) {
   const item = (k: typeof active, href: string, label: string) => (
     <a href={href} aria-current={active === k ? 'page' : undefined}>
       {label}
@@ -31,8 +31,9 @@ export function Nav({ active }: { active: 'today' | 'library' | 'mine' }) {
   return (
     <nav className="nav" aria-label="التنقل">
       {item('today', '#/today', 'اليوم')}
-      {item('library', '#/library', 'المكتبة')}
-      {item('mine', '#/mine', 'أحاديثي')}
+      {item('sira', '#/sira', 'السيرة')}
+      {item('library', '#/library', 'الأحاديث')}
+      {item('mine', '#/mine', 'حفظي')}
     </nav>
   );
 }

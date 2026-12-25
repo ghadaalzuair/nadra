@@ -30,7 +30,7 @@ const step = (s) => console.log('✓', s);
 const btn = (name) => page.getByRole('button', { name, exact: true });
 
 await page.goto(BASE);
-await page.getByRole('button', { name: 'أبدأ من جديد' }).waitFor();
+await page.getByRole('button', { name: 'ابدأ', exact: true }).waitFor();
 const day = 864e5;
 const card = (due) => ({ due, stability: 3, difficulty: 5, scheduled_days: 3, learning_steps: 0, reps: 2, lapses: 0, state: 2, last_review: new Date(Date.now() - 2 * day).toISOString() });
 const future = new Date(Date.now() + 20 * day).toISOString();
@@ -84,14 +84,14 @@ assert.deepEqual(ids.reflections, [new9.id]);
 assert.ok(ids.items.every((x) => x[1] === future), 'موعد المراجعة باقٍ كما هو');
 step('الحفظ والمراجعة والخاطرة انتقلت إلى الرقم الجديد، وموعد المراجعة باقٍ');
 
-await page.getByRole('link', { name: 'المكتبة' }).click();
+await page.getByRole('link', { name: 'الأحاديث', exact: true }).click();
 const row9 = page.locator('.lib-row', { hasText: new9.shortName });
 assert.equal((await row9.locator('.lib-s').innerText()).trim(), 'حُفظ');
-await page.getByRole('link', { name: 'أحاديثي' }).click();
+await page.getByRole('link', { name: 'حفظي', exact: true }).click();
 await page.getByText('خاطرة على النسخة القديمة').waitFor();
 step('المكتبة تعرضه محفوظًا، والخاطرة في «أحاديثي»');
 
-await page.getByRole('link', { name: 'اليوم' }).click();
+await page.getByRole('link', { name: 'اليوم', exact: true }).click();
 await btn('أعد حفظ ما تغيّر').click();
 await page.getByText('تغيّر لفظه في الموسوعة').waitFor();
 await page.screenshot({ path: 'shots/41-relearn.png' });
