@@ -4,6 +4,8 @@ import { HADITHS } from '../../core/content';
 import { useStore, writeSession } from '../../data/store';
 import { Screen, usePageColor, useTitle } from '../common';
 import { go } from '../router';
+import { Scene } from '../Scene';
+import { sceneOf } from '../scenes';
 
 export function Known() {
   usePageColor('#FFFFFF');
@@ -24,10 +26,10 @@ export function Known() {
   return (
     <Screen>
       <div className="pad" style={{ paddingTop: 56 }}>
-        <h1 className="h-head" style={{ fontSize: 38, lineHeight: 1.4 }}>
+        <h1 className="h-head">
           أي هذه الأحاديث حفظت؟
         </h1>
-        <p style={{ margin: '8px 0 0', fontSize: 16, lineHeight: 1.8 }} className="muted">
+        <p style={{ margin: '8px 0 0', fontSize: 15, lineHeight: 1.8 }} className="muted">
           اختر ما تذكره ولو قليلًا. سنراجعها معك، ونبدأ بما نسيته.
         </p>
       </div>
@@ -42,8 +44,9 @@ export function Known() {
               aria-pressed={y}
               onClick={() => setOn(y ? on.filter((x) => x !== h.id) : [...on, h.id])}
             >
+              <Scene name={sceneOf(h.n)} className="thumb" />
               <span className="pick-t">{h.shortName}</span>
-              <span style={{ fontSize: 15, color: 'var(--red)', flex: 'none' }}>{y ? 'حفظته' : ''}</span>
+              <span style={{ fontSize: 14, color: 'var(--red)', flex: 'none' }}>{y ? 'حفظته' : ''}</span>
             </button>
           );
         })}
@@ -54,7 +57,7 @@ export function Known() {
             {reviewButton(n)}
           </button>
         ) : (
-          <p style={{ margin: '0 0 4px', fontSize: 16, lineHeight: 1.8 }} className="muted">
+          <p style={{ margin: '0 0 4px', fontSize: 15, lineHeight: 1.8 }} className="muted">
             اختر حديثًا واحدًا على الأقل.
           </p>
         )}

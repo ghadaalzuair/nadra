@@ -4,11 +4,12 @@ import raw from '../src/content/hadiths.json';
 import { HADITHS, searchHadiths } from '../src/core/content';
 import { parseBackup, makeBackup } from '../src/core/backup';
 import { buildIcs, fold } from '../src/core/ics';
-import { DEFAULT_SETTINGS, statusOf, type LearningItem, type UserData } from '../src/core/model';
+import { DEFAULT_SETTINGS, FONT_MIN, readingSize, statusOf, type LearningItem, type UserData } from '../src/core/model';
 import { planToday } from '../src/core/plan';
 import { addDays, cardAfterMemorizing, cardForKnown, isDue, ratingFor, review, startOfDay } from '../src/core/schedule';
 import { hiddenAt, normalizeForSearch, segment, splitIntro, splitToken, stripMarks, tokenize } from '../src/core/text';
 import * as DB from '../src/data/db';
+import { sceneOf, sceneSvg } from '../src/ui/scenes';
 
 describe('المحتوى', () => {
   it('فيه 42 حديثًا بأرقام 1 إلى 42، ولكل حديث رقم ورابط وتاريخ جلب', () => {
@@ -326,5 +327,19 @@ describe('أرقام التخريج', () => {
     expect(parts.map((p) => p.text).join('')).toBe(t);
     expect(parts.filter((p) => p.ltr).map((p) => p.text)).toEqual(['(9/ 22)', '(1/ 6)']);
     for (const h of HADITHS) expect(numberRuns(h.reference).map((p) => p.text).join('')).toBe(h.reference);
+  });
+});
+
+describe('شكل المشاهد', () => {
+  it('لكل حديث مشهده الخاص، بلا تكرار', () => {
+    const names = HADITHS.map((h) => sceneOf(h.n));
+    expect(new Set(names).size).toBe(HADITHS.length);
+    for (const n of names) expect(sceneSvg(n)).not.toMatch(/undefined|NaN/);
+  });
+
+  it('الخط يصغر عند من حفظ الحجم السابق، والرقم المحفوظ لا يتغير', () => {
+    expect(DEFAULT_SETTINGS.fontSize).toBe(24);
+    expect(readingSize(24)).toBe(20);
+    expect(readingSize(FONT_MIN)).toBeGreaterThanOrEqual(14);
   });
 });

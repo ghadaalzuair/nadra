@@ -4,9 +4,11 @@ import { planToday } from '../../core/plan';
 import { useStore, writeSession } from '../../data/store';
 import { Nav, Screen, usePageColor, useTitle } from '../common';
 import { go } from '../router';
+import { Scene, SceneTop } from '../Scene';
+import { sceneOf } from '../scenes';
 
 export function Today() {
-  usePageColor('#FFFFFF', '#FCE9E3');
+  usePageColor('#FFFFFF', '#7D0E2C');
   useTitle('اليوم');
   const { data, ackTextChange } = useStore();
   const changes = data.items.filter((i) => i.textChange && hadithById(i.hid));
@@ -23,7 +25,8 @@ export function Today() {
 
   return (
     <Screen>
-      <div className="pad" style={{ background: 'var(--pink)', paddingTop: 56, paddingBottom: 36, flexGrow: 1, display: 'flex', flexDirection: 'column' }}>
+      <SceneTop name={n > 0 ? sceneOf(hadithById(plan.reviews[0].hid)!.n) : plan.next ? sceneOf(plan.next.n) : 'stars'} />
+      <div className="pad" style={{ paddingTop: 22, paddingBottom: 28, flexGrow: 1, display: 'flex', flexDirection: 'column' }}>
         {changes.map((i) => {
           const h = hadithById(i.hid)!;
           const tc = i.textChange!;
@@ -40,7 +43,7 @@ export function Today() {
               <button
                 type="button"
                 className="btn outline"
-                style={{ minHeight: 48, fontSize: 17, marginTop: 10 }}
+                style={{ minHeight: 48, fontSize: 15.5, marginTop: 10 }}
                 onClick={async () => {
                   if (relearn) return go(`/memorize/${h.n}?relearn=1`);
                   await ackTextChange(i.hid);
@@ -52,34 +55,35 @@ export function Today() {
             </div>
           );
         })}
-        <p style={{ margin: 0, fontSize: 16 }} className="muted">
+        <p style={{ margin: 0, fontSize: 15 }} className="muted">
           {weekday(now)}
         </p>
         {n > 0 ? (
           <>
-            <h1 className="h-head" style={{ margin: '4px 0 0', fontSize: 46, lineHeight: 1.35 }}>
+            <h1 className="h-head" style={{ margin: '4px 0 0' }}>
               {waitingTitle(n)}
             </h1>
-            <div style={{ flexGrow: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '24px 0' }}>
-              <ul style={{ listStyle: 'none', margin: 0, padding: 0, borderTop: '1px solid var(--line-pink)' }}>
+            <div style={{ flexGrow: 1, display: 'flex', flexDirection: 'column', padding: '14px 0 24px' }}>
+              <ul style={{ listStyle: 'none', margin: 0, padding: 0 }}>
                 {plan.reviews.map((i) => (
                   <li key={i.hid} className="today-li">
-                    {hadithById(i.hid)?.shortName}
+                    <Scene name={sceneOf(hadithById(i.hid)?.n ?? 0)} className="thumb" />
+                    <span>{hadithById(i.hid)?.shortName}</span>
                   </li>
                 ))}
               </ul>
             </div>
             <button type="button" className="btn today-start" onClick={startReview}>
               <span style={{ flex: 'none', whiteSpace: 'nowrap' }}>ابدأ المراجعة</span>
-              <span style={{ fontSize: 15, fontWeight: 400 }}>{minutesLabel(plan.minutes)}</span>
+              <span style={{ fontSize: 14, fontWeight: 400 }}>{minutesLabel(plan.minutes)}</span>
             </button>
           </>
         ) : (
           <>
-            <h1 className="h-head" style={{ margin: '4px 0 0', fontSize: 46, lineHeight: 1.35 }}>
+            <h1 className="h-head" style={{ margin: '4px 0 0' }}>
               {!learnedAny ? 'ابدأ أول حديث' : plan.next ? 'لا مراجعة عليك اليوم' : 'حفظت أحاديث المجموعة كلها'}
             </h1>
-            <p style={{ margin: '10px 0 0', fontSize: 18, lineHeight: 1.75 }} className="muted">
+            <p style={{ margin: '10px 0 0', fontSize: 16, lineHeight: 1.75 }} className="muted">
               {!learnedAny
                 ? 'اقرأه بتمهّل، ثم احفظه خطوة خطوة. نذكّرك بمراجعته حين يقترب نسيانه.'
                 : plan.next
@@ -99,7 +103,7 @@ export function Today() {
       {n > 0 && plan.next && (
         <div className="pad" style={{ paddingTop: 18, paddingBottom: 14 }}>
           <button type="button" className="today-new" onClick={openNext}>
-            <span style={{ fontSize: 17, flex: 'none' }}>{plan.continuing ? 'أو أكمل حفظ' : 'أو ابدأ حديثًا جديدًا'}</span>
+            <span style={{ fontSize: 15.5, flex: 'none' }}>{plan.continuing ? 'أو أكمل حفظ' : 'أو ابدأ حديثًا جديدًا'}</span>
             <span className="today-new-title">{plan.next.shortName}</span>
           </button>
         </div>

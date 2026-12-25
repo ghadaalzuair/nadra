@@ -2,11 +2,13 @@ import type { ReactNode } from 'react';
 import { hadithByN, numberRuns, referenceLines } from '../../core/content';
 import { Screen, usePageColor, useTitle } from '../common';
 import { back } from '../router';
+import { SceneTop } from '../Scene';
+import { sceneOf } from '../scenes';
 import { NotFound } from './NotFound';
 import { REPO_URL } from '../../config';
 
 export function Source({ n }: { n: number }) {
-  usePageColor('#FFFFFF', '#FCE9E3');
+  usePageColor('#FFFFFF');
   const h = hadithByN(n);
   useTitle(h ? `مصدر: ${h.shortName}` : '');
   if (!h) return <NotFound />;
@@ -19,20 +21,22 @@ export function Source({ n }: { n: number }) {
 
   return (
     <Screen>
-      <div className="pad" style={{ background: 'var(--pink)', paddingTop: 44, paddingBottom: 26 }}>
-        <button type="button" className="toplink" onClick={() => back(`/h/${h.n}`)}>
+      <SceneTop name={sceneOf(h.n)}>
+        <button type="button" className="pill" onClick={() => back(`/h/${h.n}`)}>
           رجوع إلى الحديث
         </button>
-        <h1 className="h-head" style={{ margin: '12px 0 0', fontSize: 48, lineHeight: 1.35 }}>
+      </SceneTop>
+      <div className="pad" style={{ paddingTop: 20, paddingBottom: 6 }}>
+        <h1 className="h-head">
           {h.grade}
         </h1>
         {h.attribution && (
-          <p style={{ margin: '6px 0 0', fontSize: 17, lineHeight: 1.7 }} className="muted">
+          <p style={{ margin: '6px 0 0', fontSize: 15.5, lineHeight: 1.7 }} className="muted">
             {h.attribution}
           </p>
         )}
       </div>
-      <div className="pad" style={{ paddingTop: 10, display: 'flex', flexDirection: 'column', fontSize: 17, lineHeight: 1.6 }}>
+      <div className="pad" style={{ paddingTop: 10, display: 'flex', flexDirection: 'column', fontSize: 15.5, lineHeight: 1.6 }}>
         {referenceLines(h.reference).map((r, i) => (
           <div key={i} className="src-row">
             <span className="muted">{r.book}</span>
@@ -49,7 +53,7 @@ export function Source({ n }: { n: number }) {
           <span className="muted">نُقل منها في</span>
           <b className="src-val">{fetched}</b>
         </div>
-        <p style={{ margin: '18px 0 0', fontSize: 16, lineHeight: 1.75 }}>
+        <p style={{ margin: '18px 0 0', fontSize: 15, lineHeight: 1.75 }}>
           <b style={{ fontWeight: 600 }}>لم يراجعه مختص بعد.</b> النص والدرجة والتخريج والشرح منقولة حرفيًا من{' '}
           <a href="https://hadeethenc.com" target="_blank" rel="noopener noreferrer">
             HadeethEnc.com
@@ -59,7 +63,7 @@ export function Source({ n }: { n: number }) {
       </div>
       <div style={{ flexGrow: 1, minHeight: 24 }} />
       <div className="pad" style={{ paddingBottom: 40 }}>
-        <a className="btn outline" style={{ minHeight: 54, fontSize: 17 }} href={report} target="_blank" rel="noopener noreferrer">
+        <a className="btn outline" style={{ minHeight: 54, fontSize: 15.5 }} href={report} target="_blank" rel="noopener noreferrer">
           أبلغ عن خطأ
         </a>
       </div>

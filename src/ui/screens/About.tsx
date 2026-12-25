@@ -14,7 +14,7 @@ function Page({ title, children }: { title: string; children: ReactNode }) {
         <button type="button" className="toplink" onClick={() => back('/settings')}>
           رجوع
         </button>
-        <h1 className="h-head" style={{ fontSize: 38, lineHeight: 1.4 }}>
+        <h1 className="h-head">
           {title}
         </h1>
       </div>

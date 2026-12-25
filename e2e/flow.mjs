@@ -29,10 +29,10 @@ assert.match(await page.url(), /#\/h\/1$/);
 step('يفتح الحديث الأول مباشرة بلا أسئلة');
 
 // إخفاء التشكيل يعمل
-const textWith = await page.locator('h1.hadith-text').innerText();
+const textWith = await page.locator('p.hadith-text').innerText();
 await btn('إخفاء التشكيل').click();
 await btn('إظهار التشكيل').waitFor();
-const textWithout = await page.locator('h1.hadith-text').innerText();
+const textWithout = await page.locator('p.hadith-text').innerText();
 assert.ok(/[ً-ْ]/.test(textWith) && !/[ً-ْ]/.test(textWithout));
 await btn('إظهار التشكيل').click();
 await btn('إخفاء التشكيل').waitFor();

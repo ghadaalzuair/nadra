@@ -5,9 +5,10 @@ import { statusOf } from '../../core/model';
 import { useStore } from '../../data/store';
 import { Nav, Screen, usePageColor, useTitle } from '../common';
 import { saveBackup } from '../backup';
+import { SceneTop } from '../Scene';
 
 export function Mine() {
-  usePageColor('#FFFFFF', '#9C1237');
+  usePageColor('#FFFFFF', '#3E0418');
   useTitle('أحاديثي');
   const { data } = useStore();
   const [msg, setMsg] = useState('');
@@ -26,11 +27,12 @@ export function Mine() {
 
   return (
     <Screen>
-      <div className="pad" style={{ background: 'var(--red)', color: '#fff', paddingTop: 56, paddingBottom: 30 }}>
-        <h1 className="h-head" style={{ fontSize: 38, lineHeight: 1.4 }}>
+      <SceneTop name="stars" />
+      <div className="pad" style={{ paddingTop: 20, paddingBottom: 6 }}>
+        <h1 className="h-head">
           {stableTitle(counts.stable)}
         </h1>
-        <p style={{ margin: '6px 0 0', fontSize: 17, lineHeight: 1.7, color: '#FFDCD3' }}>
+        <p style={{ margin: '6px 0 0', fontSize: 15.5, lineHeight: 1.7 }} className="muted">
           {counts.stable > 0 ? 'تذكّرتها بعد شهر أو أكثر من آخر مراجعة' : 'يثبت الحديث إذا تذكّرته بعد شهر أو أكثر من آخر مراجعة'}
         </p>
       </div>
@@ -43,22 +45,22 @@ export function Mine() {
           ] as const
         ).map(([t, v]) => (
           <div key={t} className="mine-row">
-            <span style={{ fontSize: 19, fontWeight: 600 }}>{t}</span>
-            <span style={{ fontSize: 16 }} className="muted">
+            <span style={{ fontSize: 16.5, fontWeight: 600 }}>{t}</span>
+            <span style={{ fontSize: 15 }} className="muted">
               {v}
             </span>
           </div>
         ))}
-        <h2 style={{ margin: '28px 0 8px', fontSize: 18, fontWeight: 600, color: 'var(--red)' }}>آخر خاطرة</h2>
+        <h2 style={{ margin: '28px 0 8px', fontSize: 16, fontWeight: 600, color: 'var(--red)' }}>آخر خاطرة</h2>
         {last ? (
           <>
-            <p style={{ margin: 0, fontSize: 18, lineHeight: 1.8, whiteSpace: 'pre-line', overflowWrap: 'anywhere' }}>{last.text}</p>
-            <p style={{ margin: '4px 0 0', fontSize: 15 }} className="muted">
+            <p style={{ margin: 0, fontSize: 16, lineHeight: 1.8, whiteSpace: 'pre-line', overflowWrap: 'anywhere' }}>{last.text}</p>
+            <p style={{ margin: '4px 0 0', fontSize: 14 }} className="muted">
               {hadithById(last.hid)?.shortName}، {ago(last.at, new Date())}
             </p>
           </>
         ) : (
-          <p style={{ margin: 0, fontSize: 17, lineHeight: 1.8 }} className="muted">
+          <p style={{ margin: 0, fontSize: 15.5, lineHeight: 1.8 }} className="muted">
             لم تكتب خاطرة بعد. تكتبها بعد حفظ كل حديث، ولا يراها غيرك.
           </p>
         )}

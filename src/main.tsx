@@ -4,10 +4,8 @@ import '@fontsource/ibm-plex-sans-arabic/arabic-600.css';
 import '@fontsource/ibm-plex-sans-arabic/latin-400.css';
 import '@fontsource/ibm-plex-sans-arabic/latin-500.css';
 import '@fontsource/ibm-plex-sans-arabic/latin-600.css';
-import '@fontsource/markazi-text/arabic-600.css';
-import '@fontsource/markazi-text/latin-600.css';
-import '@fontsource/noto-naskh-arabic/arabic-400.css';
-import '@fontsource/noto-naskh-arabic/arabic-500.css';
+import '@fontsource/cairo/arabic-700.css';
+import '@fontsource/cairo/latin-700.css';
 import './ui/styles.css';
 
 import { StrictMode } from 'react';

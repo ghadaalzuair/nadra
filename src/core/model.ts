@@ -55,6 +55,12 @@ export const DEFAULT_SETTINGS: Settings = {
 export const FONT_MIN = 18;
 export const FONT_MAX = 34;
 
+/**
+ * الحجم المعروض من الرقم المحفوظ. منذ 1.2.0 صار نص الحديث أصغر، وبقي الرقم المحفوظ كما هو
+ * حتى يصغر الخط عند من عنده بيانات سابقة، وتبقى نسخه الاحتياطية صالحة.
+ */
+export const readingSize = (stored: number) => stored - 4;
+
 export interface UserData {
   items: LearningItem[];
   events: ReviewEvent[];
