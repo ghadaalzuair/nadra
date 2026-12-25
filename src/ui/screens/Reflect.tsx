@@ -4,10 +4,12 @@ import { hadithByN } from '../../core/content';
 import { REFLECTION_PROMPT, useStore } from '../../data/store';
 import { Screen, usePageColor, useTitle } from '../common';
 import { go } from '../router';
+import { SceneTop } from '../Scene';
+import { sceneOf } from '../scenes';
 import { NotFound } from './NotFound';
 
 export function Reflect({ n, first }: { n: number; first: boolean }) {
-  usePageColor('#FCE9E3');
+  usePageColor('#FFFFFF');
   useTitle('الخاطرة');
   const h = hadithByN(n);
   const { item, data, saveReflection } = useStore();
@@ -25,15 +27,16 @@ export function Reflect({ n, first }: { n: number; first: boolean }) {
   };
 
   return (
-    <Screen className="pink">
-      <div className="pad" style={{ paddingTop: 64, paddingBottom: 40, display: 'flex', flexDirection: 'column', flexGrow: 1 }}>
-        <p style={{ margin: 0, fontSize: 17, lineHeight: 1.7 }} className="muted">
+    <Screen>
+      <SceneTop name={sceneOf(h.n)} />
+      <div className="pad" style={{ paddingTop: 20, paddingBottom: 40, display: 'flex', flexDirection: 'column', flexGrow: 1 }}>
+        <p style={{ margin: 0, fontSize: 15.5, lineHeight: 1.7 }} className="muted">
           حفظت الحديث.{due ? ` موعد مراجعته ${whenDue(due, new Date())}.` : ''}
         </p>
-        <h1 className="h-head" style={{ margin: '16px 0 0', fontSize: 44, lineHeight: 1.45 }}>
+        <h1 className="h-head" style={{ margin: '6px 0 0' }}>
           {REFLECTION_PROMPT}
         </h1>
-        <label htmlFor="note" style={{ margin: '28px 0 10px', fontSize: 16 }} className="muted">
+        <label htmlFor="note" style={{ margin: '18px 0 8px', fontSize: 15 }} className="muted">
           خاطرتك، ولا يراها غيرك
         </label>
         <textarea

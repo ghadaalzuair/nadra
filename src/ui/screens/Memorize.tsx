@@ -4,6 +4,8 @@ import { hiddenAt, splitToken, tokenize } from '../../core/text';
 import { useStore } from '../../data/store';
 import { Screen, usePageColor, useShow, useTitle } from '../common';
 import { go } from '../router';
+import { Scene } from '../Scene';
+import { sceneOf } from '../scenes';
 import { NotFound } from './NotFound';
 
 const TITLES = ['اقرأه بتمهّل', 'أكمل ما اختفى', 'بقي القليل', 'سمّعه من حفظك'];
@@ -88,25 +90,26 @@ export function Memorize({ n, from, startLevel, relearn = false }: { n: number; 
           <button type="button" className="toplink" onClick={stop}>
             توقّف هنا
           </button>
-          <span style={{ fontSize: 16 }} className="muted">
+          <span style={{ fontSize: 15 }} className="muted">
             {joining ? 'المقاطع مجتمعة' : `الخطوة ${lv + 1} من 4`}
           </span>
         </div>
         {order && !multi && (
-          <p style={{ margin: '14px 0 0', fontSize: 16 }} className="muted">
+          <p style={{ margin: '14px 0 0', fontSize: 15 }} className="muted">
             تغيّر لفظه في الموسوعة
           </p>
         )}
         {multi && !joining && (
-          <p style={{ margin: '14px 0 0', fontSize: 16 }} className="muted">
+          <p style={{ margin: '14px 0 0', fontSize: 15 }} className="muted">
             المقطع {si + 1} من {segs.length}
             {order ? '، تغيّر لفظه في الموسوعة' : ''}
           </p>
         )}
-        <h1 className="h-head" style={{ margin: (multi && !joining) || order ? '4px 0 0' : '22px 0 0', fontSize: 38, lineHeight: 1.4 }}>
-          {joining ? 'سمّعه كاملًا' : TITLES[lv]}
-        </h1>
-        <p style={{ margin: '6px 0 0', fontSize: 17, lineHeight: 1.7, minHeight: 58 }} className="muted">
+        <div className="mem-head" style={{ marginTop: (multi && !joining) || order ? 4 : 16 }}>
+          <h1 className="h-head">{joining ? 'سمّعه كاملًا' : TITLES[lv]}</h1>
+          <Scene name={sceneOf(h.n)} className="thumb" />
+        </div>
+        <p style={{ margin: '6px 0 0', fontSize: 15.5, lineHeight: 1.7, minHeight: 52 }} className="muted">
           {joining ? 'قله من أوله إلى آخره، ثم المس الكلمات لتتأكد.' : HINTS[lv]}
         </p>
         <div className="words grow" style={{ padding: '24px 0' }}>
@@ -141,7 +144,7 @@ export function Memorize({ n, from, startLevel, relearn = false }: { n: number; 
               تذكّرته كاملًا
             </button>
           )}
-          <button type="button" className="link-btn" style={{ minHeight: 48, fontSize: 17 }} onClick={() => (joining ? setSeen(Object.fromEntries(tokens.filter((t) => t.core).map((t) => [t.wi, true]))) : moveTo(si, 0))}>
+          <button type="button" className="link-btn" style={{ minHeight: 48, fontSize: 15.5 }} onClick={() => (joining ? setSeen(Object.fromEntries(tokens.filter((t) => t.core).map((t) => [t.wi, true]))) : moveTo(si, 0))}>
             أعد إظهار النص
           </button>
         </div>

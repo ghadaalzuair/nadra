@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { readingSize } from '../core/model';
 import { useStore } from '../data/store';
 import { match, query, useRoute } from './router';
 import { AboutContact, AboutPrivacy, AboutSources } from './screens/About';
@@ -21,7 +22,7 @@ export function App() {
   const path = useRoute();
 
   useEffect(() => {
-    document.documentElement.style.setProperty('--hadith-size', `${data.settings.fontSize + 4}px`);
+    document.documentElement.style.setProperty('--hadith-size', `${readingSize(data.settings.fontSize)}px`);
   }, [data.settings.fontSize]);
 
   if (!ready) return null;

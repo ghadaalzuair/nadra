@@ -6,6 +6,8 @@ import { splitToken, tokenize } from '../../core/text';
 import { readSession, useStore, writeSession } from '../../data/store';
 import { Screen, usePageColor, useShow, useTitle } from '../common';
 import { go } from '../router';
+import { Scene, SceneTop } from '../Scene';
+import { sceneOf } from '../scenes';
 
 const GRADES: { c: Choice; t: string; n: string; msg: string }[] = [
   { c: 'fluent', t: 'بطلاقة', n: 'يبتعد موعده', msg: 'أحسنت' },
@@ -93,7 +95,7 @@ export function Review() {
     .join(' ');
 
   const top = (
-    <div className="topbar" style={{ fontSize: 16 }}>
+    <div className="topbar" style={{ fontSize: 15 }}>
       <button type="button" className="toplink inherit" onClick={() => go('/today', { replace: true })}>
         توقّف هنا
       </button>
@@ -106,17 +108,19 @@ export function Review() {
       <Screen className="red on-red">
         <div className="pad" style={{ paddingTop: 44, paddingBottom: 40, display: 'flex', flexDirection: 'column', flexGrow: 1 }}>
           {top}
-          <div style={{ flexGrow: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 18, padding: '24px 0' }}>
-            <p style={{ margin: 0, fontSize: 18, color: '#FFDCD3' }}>سمّع حديث</p>
-            <h1 className={`h-head review-title${h.shortName.length > 40 ? ' long' : ''}`}>{h.shortName}</h1>
-            <p className="hadith-text" style={{ fontSize: 26, lineHeight: 1.8, minHeight: 62 }}>
+          <div style={{ flexGrow: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 8, padding: '24px 0' }}>
+            {/* مشهد واحد لكل الأحاديث هنا، حتى لا يذكّر الرسم بشيء من النص */}
+            <Scene name="moon" className="ask-scene" />
+            <p style={{ margin: 0, fontSize: 16, color: '#FFDCD3' }}>سمّع حديث</p>
+            <h1 className="h-head review-title">{h.shortName}</h1>
+            <p className="hadith-text" style={{ minHeight: 44 }}>
               {hint ? `${show(firstWords)} …` : ''}
             </p>
           </div>
           <button type="button" className="btn white" onClick={() => setStep('show')}>
             اكشف النص
           </button>
-          <button type="button" className="link-btn" style={{ minHeight: 52, marginTop: 8, color: '#fff', fontSize: 17 }} onClick={() => setHint(true)}>
+          <button type="button" className="link-btn" style={{ minHeight: 52, marginTop: 8, color: '#fff', fontSize: 15.5 }} onClick={() => setHint(true)}>
             ذكّرني بأول كلمة
           </button>
         </div>
@@ -133,7 +137,7 @@ export function Review() {
             {show(h.body.trim())}
           </p>
           <div style={{ flexGrow: 1, minHeight: 32 }} />
-          <h2 className="h-head" style={{ margin: '0 0 6px', fontSize: 34 }}>
+          <h2 className="h-head" style={{ margin: '0 0 6px' }}>
             كيف كان تذكّرك؟
           </h2>
           {GRADES.map((g) => (
@@ -150,13 +154,14 @@ export function Review() {
   const g = GRADES.find((x) => x.c === result?.c)!;
   return (
     <Screen>
-      <div className="pad" style={{ paddingTop: 44, paddingBottom: 40, display: 'flex', flexDirection: 'column', flexGrow: 1 }}>
+      <SceneTop name={sceneOf(h.n)} />
+      <div className="pad" style={{ paddingTop: 12, paddingBottom: 40, display: 'flex', flexDirection: 'column', flexGrow: 1 }}>
         {top}
-        <div style={{ flexGrow: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 14 }}>
-          <h1 className="h-head" style={{ fontSize: 50, lineHeight: 1.4 }}>
+        <div style={{ flexGrow: 1, display: 'flex', flexDirection: 'column', gap: 8, paddingTop: 14 }}>
+          <h1 className="h-head">
             {g.msg}
           </h1>
-          <p style={{ margin: 0, fontSize: 18, lineHeight: 1.75 }} className="muted">
+          <p style={{ margin: 0, fontSize: 16, lineHeight: 1.75 }} className="muted">
             {afterText(g.c, result!.due)}
           </p>
         </div>

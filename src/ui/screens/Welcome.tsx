@@ -26,14 +26,14 @@ export function Welcome() {
         </h1>
       </div>
       <div className="pad" style={{ paddingBottom: 44, display: 'flex', flexDirection: 'column', gap: 14 }}>
-        <p style={{ margin: '0 0 24px', fontSize: 21, lineHeight: 1.7 }}>احفظ حديث النبي ﷺ بلفظه، وليبقَ معك.</p>
+        <p style={{ margin: '0 0 24px', fontSize: 17, lineHeight: 1.7 }}>احفظ حديث النبي ﷺ بلفظه، وليبقَ معك.</p>
         <button type="button" className="btn white h58" onClick={start}>
           أبدأ من جديد
         </button>
         <button type="button" className="btn outline-white h58" onClick={known}>
           حفظت من قبل وأريد التثبيت
         </button>
-        <p style={{ margin: '12px 0 0', fontSize: 14, lineHeight: 1.6, textAlign: 'center', color: '#FFDCD3' }}>
+        <p style={{ margin: '12px 0 0', fontSize: 13.5, lineHeight: 1.6, textAlign: 'center', color: '#FFDCD3' }}>
           بلا تسجيل. كل ما تحفظه يبقى في جوالك.
         </p>
       </div>

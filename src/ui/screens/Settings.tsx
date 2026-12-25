@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { formatTime, paceLabel } from '../../core/arabic';
 import { HADITHS } from '../../core/content';
-import { FONT_MAX, FONT_MIN, type Pace, type UserData } from '../../core/model';
+import { FONT_MAX, FONT_MIN, readingSize, type Pace, type UserData } from '../../core/model';
 import { splitToken, tokenize } from '../../core/text';
 import { useStore } from '../../data/store';
 import { saveBackup, readBackupFile } from '../backup';
@@ -93,7 +93,7 @@ export function Settings() {
         <button type="button" className="toplink" onClick={() => back('/mine')}>
           رجوع
         </button>
-        <h1 className="h-head" style={{ fontSize: 38, lineHeight: 1.4 }}>
+        <h1 className="h-head">
           الإعدادات
         </h1>
       </div>
@@ -119,7 +119,7 @@ export function Settings() {
                   ? `متوقف حتى ${new Date(s.reminder.pausedUntil!).toLocaleDateString('ar-SA-u-ca-gregory-nu-latn', { day: 'numeric', month: 'long' })}`
                   : 'إجازة من التذكير'}
               </span>
-              <button type="button" className="toplink" style={{ fontWeight: 500, fontSize: 17 }} onClick={pause}>
+              <button type="button" className="toplink" style={{ fontWeight: 500, fontSize: 15.5 }} onClick={pause}>
                 {paused ? 'أعده الآن' : 'أوقفه أسبوعًا'}
               </button>
             </div>
@@ -134,20 +134,20 @@ export function Settings() {
         <h2 className="section-h">وقتك اليومي</h2>
         <div className="seg" style={{ marginTop: 10 }}>
           {([5, 10, 15] as Pace[]).map((p) => (
-            <button key={p} type="button" aria-pressed={s.pace === p} style={{ minHeight: 48, fontSize: 16 }} onClick={() => updateSettings({ pace: p })}>
+            <button key={p} type="button" aria-pressed={s.pace === p} style={{ minHeight: 48, fontSize: 15 }} onClick={() => updateSettings({ pace: p })}>
               {paceLabel(p)}
             </button>
           ))}
         </div>
 
         <h2 className="section-h">القراءة</h2>
-        <div className="sample" style={{ fontSize: s.fontSize }}>
+        <div className="sample" style={{ fontSize: readingSize(s.fontSize) }}>
           {show(sample())}
         </div>
         <div className="row">
           <span>حجم الخط</span>
           <span style={{ display: 'flex', gap: 8 }}>
-            <button type="button" className="size-btn" aria-label="تصغير الخط" disabled={s.fontSize <= FONT_MIN} onClick={() => setSize(-2)} style={{ fontSize: 15 }}>
+            <button type="button" className="size-btn" aria-label="تصغير الخط" disabled={s.fontSize <= FONT_MIN} onClick={() => setSize(-2)} style={{ fontSize: 14 }}>
               أ
             </button>
             <button type="button" className="size-btn" aria-label="تكبير الخط" disabled={s.fontSize >= FONT_MAX} onClick={() => setSize(2)} style={{ fontSize: 23 }}>
@@ -161,7 +161,7 @@ export function Settings() {
         </div>
 
         <h2 className="section-h">بياناتك</h2>
-        <p style={{ margin: 0, fontSize: 16, lineHeight: 1.8 }} className="muted">
+        <p style={{ margin: 0, fontSize: 15, lineHeight: 1.8 }} className="muted">
           كل شيء محفوظ في جوالك فقط.
         </p>
         <button type="button" className="row-btn" onClick={() => { saveBackup(data); setDataMsg('حُفظت النسخة في ملف على جهازك. احتفظ به في مكان آمن، ففيه خواطرك.'); }}>
@@ -175,10 +175,10 @@ export function Settings() {
           <div className="note">
             <p style={{ margin: 0 }}>سيحل ما في الملف محل بياناتك الحالية: حفظك ومراجعاتك وخواطرك.</p>
             <div className="two">
-              <button type="button" className="btn" style={{ minHeight: 48, fontSize: 16 }} onClick={doRestore}>
+              <button type="button" className="btn" style={{ minHeight: 48, fontSize: 15 }} onClick={doRestore}>
                 استرجعها
               </button>
-              <button type="button" className="btn outline" style={{ minHeight: 48, fontSize: 16, fontWeight: 500, borderWidth: 1 }} onClick={() => setPending(null)}>
+              <button type="button" className="btn outline" style={{ minHeight: 48, fontSize: 15, fontWeight: 500, borderWidth: 1 }} onClick={() => setPending(null)}>
                 ألغِ
               </button>
             </div>
@@ -196,10 +196,10 @@ export function Settings() {
           <div className="note">
             <p style={{ margin: 0 }}>سيُحذف حفظك ومراجعاتك وخواطرك، ولا يمكن استرجاعها إلا من نسخة احتياطية.</p>
             <div className="two">
-              <button type="button" className="btn" style={{ minHeight: 48, fontSize: 16 }} onClick={() => setDel(false)}>
+              <button type="button" className="btn" style={{ minHeight: 48, fontSize: 15 }} onClick={() => setDel(false)}>
                 أبقِ بياناتي
               </button>
-              <button type="button" className="btn outline" style={{ minHeight: 48, fontSize: 16, fontWeight: 500, borderWidth: 1 }} onClick={doDelete}>
+              <button type="button" className="btn outline" style={{ minHeight: 48, fontSize: 15, fontWeight: 500, borderWidth: 1 }} onClick={doDelete}>
                 احذفها
               </button>
             </div>
