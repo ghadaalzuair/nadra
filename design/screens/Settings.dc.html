@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>الإعدادات</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Markazi+Text:wght@500;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:#9C1237}a:hover{color:#6E0A25}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #34101C;outline-offset:2px}
+</style>
+</helmet>
+<div dir="rtl" style="width: 390px; height: 1370px; box-sizing: border-box; background: #FFFFFF; color: #34101C; font-family: 'IBM Plex Sans Arabic', sans-serif; display: flex; flex-direction: column; overflow: hidden">
+<div style="padding: 44px 28px 0">
+<a href="Mine.dc.html" style="min-height: 44px; display: inline-flex; align-items: center; font-size: 16px; text-decoration: none">رجوع</a>
+<h1 style="margin: 0; font-family: 'Markazi Text', serif; font-weight: 600; font-size: 38px; line-height: 1.4">الإعدادات</h1>
+</div>
+<div style="flex-grow: 1; padding: 0 28px 40px">
+<h2 style="margin: 18px 0 4px; font-size: 16px; font-weight: 600; color: #9C1237">التذكير</h2>
+<div style="min-height: 58px; border-bottom: 1px solid #EAD8D3; display: flex; align-items: center; justify-content: space-between; font-size: 17px"><span>تذكير يومي</span><button type="button" role="switch" aria-label="تذكير يومي" aria-checked="{{ rem.on }}" onClick="{{ rem.flip }}" style="width: 56px; height: 44px; padding: 7px 0; border: 0; background: none; cursor: pointer"><span style="display: flex; justify-content: {{ rem.side }}; width: 56px; height: 30px; box-sizing: border-box; padding: 4px; border-radius: 6px; background: {{ rem.bg }}"><span style="width: 22px; height: 22px; border-radius: 3px; background: #FFFFFF"></span></span></button></div>
+<sc-if value="{{ rem.yes }}" hint-placeholder-val="{{ true }}">
+<div style="min-height: 58px; border-bottom: 1px solid #EAD8D3; display: flex; align-items: center; justify-content: space-between; font-size: 17px"><span>الوقت</span><a href="Reminder.dc.html" style="min-height: 44px; display: flex; align-items: center; text-decoration: none; font-weight: 500">9:00 م</a></div>
+<div style="min-height: 58px; border-bottom: 1px solid #EAD8D3; display: flex; align-items: center; justify-content: space-between; font-size: 17px"><span>{{ pauseText }}</span><button type="button" onClick="{{ pause }}" style="min-height: 44px; border: 0; background: none; padding: 0; color: #9C1237; font: 500 17px 'IBM Plex Sans Arabic', sans-serif; cursor: pointer">{{ pauseBtn }}</button></div>
+</sc-if>
+<h2 style="margin: 30px 0 4px; font-size: 16px; font-weight: 600; color: #9C1237">وقتك اليومي</h2>
+<div style="margin-top: 10px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid #9C1237; border-radius: 6px; overflow: hidden">
+<sc-for list="{{ paces }}" as="p" hint-placeholder-count="3"><button type="button" onClick="{{ p.pick }}" aria-pressed="{{ p.on }}" style="min-height: 48px; border: 0; background: {{ p.bg }}; color: {{ p.c }}; font: 500 16px 'IBM Plex Sans Arabic', sans-serif; cursor: pointer">{{ p.t }}</button></sc-for>
+</div>
+<h2 style="margin: 30px 0 4px; font-size: 16px; font-weight: 600; color: #9C1237">القراءة</h2>
+<div style="margin-top: 10px; min-height: 92px; background: #FCE9E3; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: 'Noto Naskh Arabic', serif; font-size: {{ size }}px; line-height: 1.9">{{ sample }}</div>
+<div style="min-height: 58px; border-bottom: 1px solid #EAD8D3; display: flex; align-items: center; justify-content: space-between; font-size: 17px"><span>حجم الخط</span><span style="display: flex; gap: 8px"><button type="button" aria-label="تصغير الخط" onClick="{{ smaller }}" style="width: 48px; height: 44px; border: 1px solid #9C1237; border-radius: 6px; background: #FFFFFF; color: #9C1237; font: 500 15px 'IBM Plex Sans Arabic', sans-serif; cursor: pointer">أ</button><button type="button" aria-label="تكبير الخط" onClick="{{ bigger }}" style="width: 48px; height: 44px; border: 1px solid #9C1237; border-radius: 6px; background: #FFFFFF; color: #9C1237; font: 500 23px 'IBM Plex Sans Arabic', sans-serif; cursor: pointer">أ</button></span></div>
+<div style="min-height: 58px; border-bottom: 1px solid #EAD8D3; display: flex; align-items: center; justify-content: space-between; font-size: 17px"><span>التشكيل</span><button type="button" role="switch" aria-label="التشكيل" aria-checked="{{ tash.on }}" onClick="{{ tash.flip }}" style="width: 56px; height: 44px; padding: 7px 0; border: 0; background: none; cursor: pointer"><span style="display: flex; justify-content: {{ tash.side }}; width: 56px; height: 30px; box-sizing: border-box; padding: 4px; border-radius: 6px; background: {{ tash.bg }}"><span style="width: 22px; height: 22px; border-radius: 3px; background: #FFFFFF"></span></span></button></div>
+<h2 style="margin: 30px 0 4px; font-size: 16px; font-weight: 600; color: #9C1237">بياناتك</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.8; color: #6B3A48">كل شيء محفوظ في جوالك فقط.</p>
+<button type="button" style="width: 100%; min-height: 58px; border-bottom: 1px solid #EAD8D3; display: flex; align-items: center; justify-content: space-between; font-size: 17px; border-top: 0; border-left: 0; border-right: 0; background: none; padding: 0; color: #34101C; font-family: 'IBM Plex Sans Arabic', sans-serif; font-weight: 400; text-decoration: none; cursor: pointer">حفظ نسخة احتياطية</button>
+<button type="button" style="width: 100%; min-height: 58px; border-bottom: 1px solid #EAD8D3; display: flex; align-items: center; justify-content: space-between; font-size: 17px; border-top: 0; border-left: 0; border-right: 0; background: none; padding: 0; color: #34101C; font-family: 'IBM Plex Sans Arabic', sans-serif; font-weight: 400; text-decoration: none; cursor: pointer">استرجاع نسخة</button>
+<button type="button" onClick="{{ askDel }}" style="width: 100%; min-height: 58px; border: 0; border-bottom: 1px solid #EAD8D3; background: none; padding: 0; text-align: right; color: #9C1237; font: 500 17px 'IBM Plex Sans Arabic', sans-serif; cursor: pointer">حذف كل بياناتي</button>
+<sc-if value="{{ del }}" hint-placeholder-val="{{ false }}">
+<div style="background: #FCE9E3; border-radius: 6px; padding: 16px; margin-top: 12px"><p style="margin: 0; font-size: 16px; line-height: 1.8">سيُحذف حفظك ومراجعاتك وخواطرك، ولا يمكن استرجاعها إلا من نسخة احتياطية.</p>
+<div style="margin-top: 12px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px"><button type="button" onClick="{{ noDel }}" style="min-height: 48px; border: 0; border-radius: 6px; background: #9C1237; color: #FFFFFF; font: 600 16px 'IBM Plex Sans Arabic', sans-serif; cursor: pointer">أبقِ بياناتي</button><button type="button" onClick="{{ noDel }}" style="min-height: 48px; border: 1px solid #9C1237; border-radius: 6px; background: none; color: #9C1237; font: 500 16px 'IBM Plex Sans Arabic', sans-serif; cursor: pointer">احذفها</button></div></div>
+</sc-if>
+<h2 style="margin: 30px 0 4px; font-size: 16px; font-weight: 600; color: #9C1237">عن نضرة</h2>
+<button type="button" style="width: 100%; min-height: 58px; border-bottom: 1px solid #EAD8D3; display: flex; align-items: center; justify-content: space-between; font-size: 17px; border-top: 0; border-left: 0; border-right: 0; background: none; padding: 0; color: #34101C; font-family: 'IBM Plex Sans Arabic', sans-serif; font-weight: 400; text-decoration: none; cursor: pointer">مصادرنا وطريقة التحقق</button>
+<button type="button" style="width: 100%; min-height: 58px; border-bottom: 1px solid #EAD8D3; display: flex; align-items: center; justify-content: space-between; font-size: 17px; border-top: 0; border-left: 0; border-right: 0; background: none; padding: 0; color: #34101C; font-family: 'IBM Plex Sans Arabic', sans-serif; font-weight: 400; text-decoration: none; cursor: pointer">الخصوصية</button>
+<button type="button" style="width: 100%; min-height: 58px; border-bottom: 1px solid #EAD8D3; display: flex; align-items: center; justify-content: space-between; font-size: 17px; border-top: 0; border-left: 0; border-right: 0; background: none; padding: 0; color: #34101C; font-family: 'IBM Plex Sans Arabic', sans-serif; font-weight: 400; text-decoration: none; cursor: pointer">راسلنا</button>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1370}}'>
+class Component extends DCLogic {
+state = { rem: true, tash: true, p: 1, size: 24, paused: false, del: false };
+renderVals() {
+const s = this.state;
+const sw = (k) => ({ yes: s[k], on: s[k] ? 'true' : 'false', side: s[k] ? 'flex-end' : 'flex-start', bg: s[k] ? '#9C1237' : '#8A6A74', flip: () => this.setState({ [k]: !s[k] }) });
+const matn = 'إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ';
+return {
+rem: sw('rem'), tash: sw('tash'), size: s.size, del: s.del,
+sample: s.tash ? matn : matn.replace(/[\u064B-\u0652]/g, ''),
+smaller: () => this.setState({ size: Math.max(18, s.size - 2) }), bigger: () => this.setState({ size: Math.min(34, s.size + 2) }),
+pauseText: s.paused ? 'متوقف لمدة أسبوع' : 'إجازة من التذكير', pauseBtn: s.paused ? 'أعده الآن' : 'أوقفه أسبوعًا', pause: () => this.setState({ paused: !s.paused }),
+paces: ['5 دقائق', '10 دقائق', '15 دقيقة'].map((t, i) => ({ t, on: s.p === i ? 'true' : 'false', bg: s.p === i ? '#9C1237' : '#FFFFFF', c: s.p === i ? '#FFFFFF' : '#9C1237', pick: () => this.setState({ p: i }) })),
+askDel: () => this.setState({ del: true }), noDel: () => this.setState({ del: false })
+};
+}
+}
+</script>
+</body>
+</html>

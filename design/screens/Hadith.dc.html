@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>صفحة الحديث</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Markazi+Text:wght@500;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:#9C1237}a:hover{color:#6E0A25}
+</style>
+</helmet>
+<div dir="rtl" style="width: 390px; height: 844px; box-sizing: border-box; background: #FFFFFF; color: #34101C; font-family: 'IBM Plex Sans Arabic', sans-serif; display: flex; flex-direction: column; overflow: hidden">
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 44px 28px 0">
+<a href="Today.dc.html" style="min-height: 44px; display: flex; align-items: center; font-size: 16px; text-decoration: none">رجوع</a>
+<button type="button" onClick="{{ toggle }}" style="min-height: 44px; border: 0; background: none; color: #9C1237; font: 500 16px 'IBM Plex Sans Arabic', sans-serif; cursor: pointer; padding: 0">{{ toggleLabel }}</button>
+</div>
+<div style="padding: 18px 28px 26px">
+<p style="margin: 0 0 12px; font-size: 16px; line-height: 1.7; color: #6B3A48">عن أنس بن مالك رضي الله عنه، عن النبي ﷺ قال:</p>
+<h1 style="margin: 0; font-family: 'Noto Naskh Arabic', serif; font-weight: 400; font-size: 28px; line-height: 1.9">{{ matn }}</h1>
+<a href="Source.dc.html" style="display: flex; align-items: center; justify-content: space-between; min-height: 48px; margin-top: 14px; border-block: 1px solid #EAD8D3; text-decoration: none; font-size: 16px"><span style="color: #34101C"><b style="font-weight: 600">صحيح</b>، رواه البخاري ومسلم</span><span style="font-weight: 500">المصدر</span></a>
+</div>
+<div style="background: #FCE9E3; flex-grow: 1; padding: 24px 28px 28px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 18px; font-weight: 600; color: #9C1237">معاني الكلمات</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.75"><b style="font-weight: 600">لا يؤمن أحدكم:</b> أي الإيمان الكامل.</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.75"><b style="font-weight: 600">ما يحب لنفسه:</b> من فعال الخير.</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.6; color: #6B3A48">من حاشية البغا على صحيح البخاري</p>
+<div style="flex-grow: 1"></div>
+<a href="Memorize.dc.html" style="display: flex; align-items: center; justify-content: center; min-height: 60px; background: #9C1237; color: #FFFFFF; font-size: 19px; font-weight: 600; text-decoration: none; border-radius: 6px">احفظ هذا الحديث</a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+state = { marks: true };
+renderVals() {
+const t = '«لَا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لِأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ»';
+const m = this.state.marks;
+return { matn: m ? t : t.replace(/[\u064B-\u0652]/g, ''), toggleLabel: m ? 'إخفاء التشكيل' : 'إظهار التشكيل', toggle: () => this.setState({ marks: !m }) };
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>التذكير</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Markazi+Text:wght@500;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:#9C1237}a:hover{color:#6E0A25}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #34101C;outline-offset:2px}
+</style>
+</helmet>
+<div dir="rtl" style="width: 390px; height: 844px; box-sizing: border-box; background: #FFFFFF; color: #34101C; font-family: 'IBM Plex Sans Arabic', sans-serif; display: flex; flex-direction: column; overflow: hidden">
+<sc-if value="{{ asking }}" hint-placeholder-val="{{ true }}">
+<div style="flex-grow: 1; display: flex; flex-direction: column; padding: 56px 28px 30px">
+<p style="margin: 0 0 4px; font-size: 16px; line-height: 1.8; color: #6B3A48">حفظت أول حديث.</p>
+<h1 style="margin: 0; font-family: 'Markazi Text', serif; font-weight: 600; font-size: 38px; line-height: 1.4">متى نذكّرك بمراجعته؟</h1>
+<p style="margin: 8px 0 0; font-size: 16px; line-height: 1.8; color: #6B3A48">تذكير واحد في اليوم، ولا يظهر نص الحديث على شاشة القفل.</p>
+<div style="margin-top: 18px; border-top: 1px solid #EAD8D3">
+<sc-for list="{{ times }}" as="r" hint-placeholder-count="3">
+<button type="button" onClick="{{ r.pick }}" aria-pressed="{{ r.on }}" style="width: 100%; min-height: 60px; padding: 0 14px; border: 0; border-bottom: 1px solid #EAD8D3; background: {{ r.bg }}; display: flex; align-items: center; justify-content: space-between; color: #34101C; font: 500 18px 'IBM Plex Sans Arabic', sans-serif; cursor: pointer"><span>{{ r.t }}</span><span style="font-size: 16px; color: {{ r.c }}">{{ r.h }}</span></button>
+</sc-for>
+<div style="min-height: 60px; padding: 0 14px; border-bottom: 1px solid #EAD8D3; display: flex; align-items: center; justify-content: space-between"><label for="tm" style="font-size: 18px; font-weight: 500">وقت آخر</label><input id="tm" type="time" value="{{ own }}" onInput="{{ setOwn }}" style="min-height: 44px; border: 1px solid #EAD8D3; border-radius: 6px; background: #FFFFFF; color: #34101C; font: 400 16px 'IBM Plex Sans Arabic', sans-serif; padding: 0 10px"></div>
+</div>
+<h2 style="margin: 28px 0 10px; font-size: 17px; font-weight: 600">كم دقيقة تناسبك في اليوم؟</h2>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid #9C1237; border-radius: 6px; overflow: hidden">
+<sc-for list="{{ paces }}" as="p" hint-placeholder-count="3"><button type="button" onClick="{{ p.pick }}" aria-pressed="{{ p.on }}" style="min-height: 50px; border: 0; background: {{ p.bg }}; color: {{ p.c }}; font: 500 17px 'IBM Plex Sans Arabic', sans-serif; cursor: pointer">{{ p.t }}</button></sc-for>
+</div>
+<div style="flex-grow: 1"></div>
+<button type="button" onClick="{{ ok }}" style="display: flex; align-items: center; justify-content: center; min-height: 58px; border: 0; border-radius: 6px; background: #9C1237; color: #FFFFFF; font: 600 18px 'IBM Plex Sans Arabic', sans-serif; text-decoration: none; cursor: pointer; width: 100%">ذكّرني</button>
+<button type="button" onClick="{{ no }}" style="display: flex; align-items: center; justify-content: center; min-height: 50px; border: 0; background: none; color: #9C1237; font: 500 16px 'IBM Plex Sans Arabic', sans-serif; text-decoration: none; cursor: pointer; width: 100%; margin-top: 6px">ليس الآن</button>
+</div>
+</sc-if>
+<sc-if value="{{ done }}" hint-placeholder-val="{{ false }}">
+<div style="flex-grow: 1; display: flex; flex-direction: column; padding: 56px 28px 40px">
+<div style="flex-grow: 1; display: flex; flex-direction: column; justify-content: center">
+<h1 style="margin: 0; font-family: 'Markazi Text', serif; font-weight: 600; font-size: 38px; line-height: 1.4">{{ msg }}</h1>
+<p style="margin: 8px 0 0; font-size: 16px; line-height: 1.8; color: #6B3A48">{{ sub }}</p>
+</div>
+<a href="Today.dc.html" style="display: flex; align-items: center; justify-content: center; min-height: 58px; border: 0; border-radius: 6px; background: #9C1237; color: #FFFFFF; font: 600 18px 'IBM Plex Sans Arabic', sans-serif; text-decoration: none; cursor: pointer; width: 100%">إلى صفحة اليوم</a>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+state = { t: 2, own: '', p: 1, end: '' };
+renderVals() {
+const { t, own, p, end } = this.state;
+const T = [['الصباح', '6:00 ص'], ['العصر', '4:30 م'], ['المساء', '9:00 م']];
+const fmt = (v) => { const a = v.split(':'), h = +a[0]; return (h % 12 || 12) + ':' + a[1] + (h < 12 ? ' ص' : ' م'); };
+const at = t < 0 ? fmt(own) : T[t][1];
+return {
+asking: !end, done: !!end, own,
+setOwn: (e) => this.setState(e.target.value ? { own: e.target.value, t: -1 } : { own: '', t: 2 }),
+times: T.map((x, i) => ({ t: x[0], h: x[1], on: t === i ? 'true' : 'false', bg: t === i ? '#FCE9E3' : '#FFFFFF', c: t === i ? '#9C1237' : '#6B3A48', pick: () => this.setState({ t: i, own: '' }) })),
+paces: ['5', '10', '15'].map((x, i) => ({ t: x, on: p === i ? 'true' : 'false', bg: p === i ? '#9C1237' : '#FFFFFF', c: p === i ? '#FFFFFF' : '#9C1237', pick: () => this.setState({ p: i }) })),
+ok: () => this.setState({ end: 'yes' }), no: () => this.setState({ end: 'no' }),
+msg: end === 'yes' ? 'نذكّرك غدًا، ' + at : 'لن نذكّرك',
+sub: end === 'yes' ? 'تستطيع تغيير الوقت أو إيقافه من الإعدادات.' : 'مراجعاتك تنتظرك في صفحة اليوم. وتستطيع تفعيل التذكير من الإعدادات.'
+};
+}
+}
+</script>
+</body>
+</html>

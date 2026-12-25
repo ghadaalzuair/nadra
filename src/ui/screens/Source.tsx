@@ -1,0 +1,67 @@
+import { hadithByN, referenceLines } from '../../core/content';
+import { Screen, usePageColor, useTitle } from '../common';
+import { back } from '../router';
+import { NotFound } from './NotFound';
+import { REPO_URL } from '../../config';
+
+export function Source({ n }: { n: number }) {
+  usePageColor('#FFFFFF', '#FCE9E3');
+  const h = hadithByN(n);
+  useTitle(h ? `مصدر: ${h.title}` : '');
+  if (!h) return <NotFound />;
+  const fetched = new Date(h.fetchedAt).toLocaleDateString('ar-SA-u-ca-gregory-nu-latn', { year: 'numeric', month: 'long', day: 'numeric' });
+  const report =
+    `${REPO_URL}/issues/new?title=` +
+    encodeURIComponent(`خطأ في الحديث ${h.n} (HadeethEnc ${h.id})`) +
+    '&body=' +
+    encodeURIComponent(`الحديث: ${h.title}\nرقمه في الموسوعة: ${h.id}\n${h.url}\n\nما الخطأ؟\n`);
+
+  return (
+    <Screen>
+      <div className="pad" style={{ background: 'var(--pink)', paddingTop: 44, paddingBottom: 26 }}>
+        <button type="button" className="toplink" onClick={() => back(`/h/${h.n}`)}>
+          رجوع إلى الحديث
+        </button>
+        <h1 className="h-head" style={{ margin: '12px 0 0', fontSize: 48, lineHeight: 1.35 }}>
+          {h.grade}
+        </h1>
+        {h.attribution && (
+          <p style={{ margin: '6px 0 0', fontSize: 17, lineHeight: 1.7 }} className="muted">
+            {h.attribution}
+          </p>
+        )}
+      </div>
+      <div className="pad" style={{ paddingTop: 10, display: 'flex', flexDirection: 'column', fontSize: 17, lineHeight: 1.6 }}>
+        {referenceLines(h.reference).map((r, i) => (
+          <div key={i} className="src-row">
+            <span className="muted">{r.book}</span>
+            {r.rest && <b className="src-val">{r.rest}</b>}
+          </div>
+        ))}
+        <div className="src-row">
+          <span className="muted">رقمه في الموسوعة</span>
+          <a className="src-val" href={h.url} target="_blank" rel="noopener noreferrer" style={{ fontWeight: 600 }}>
+            {h.id}
+          </a>
+        </div>
+        <div className="src-row">
+          <span className="muted">نُقل منها في</span>
+          <b className="src-val">{fetched}</b>
+        </div>
+        <p style={{ margin: '18px 0 0', fontSize: 16, lineHeight: 1.75 }}>
+          <b style={{ fontWeight: 600 }}>لم يراجعه مختص بعد.</b> النص والدرجة والتخريج والشرح منقولة حرفيًا من{' '}
+          <a href="https://hadeethenc.com" target="_blank" rel="noopener noreferrer">
+            HadeethEnc.com
+          </a>
+          ، موسوعة الأحاديث النبوية.
+        </p>
+      </div>
+      <div style={{ flexGrow: 1, minHeight: 24 }} />
+      <div className="pad" style={{ paddingBottom: 40 }}>
+        <a className="btn outline" style={{ minHeight: 54, fontSize: 17 }} href={report} target="_blank" rel="noopener noreferrer">
+          أبلغ عن خطأ
+        </a>
+      </div>
+    </Screen>
+  );
+}
