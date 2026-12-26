@@ -112,7 +112,7 @@ h2.h-head { font-size: 18px; }
 .nav a[aria-current='page'] { font-weight: 600; color: var(--red); }
 .nav svg, .back svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .nav a[aria-current='page'] svg { fill: var(--pink); }
-.nav-dot { position: absolute; top: 5px; inset-inline-start: calc(50% + 9px); width: 9px; height: 9px; border-radius: 50%; background: var(--red); border: 1.5px solid #fff; }
+.nav-dot { position: absolute; top: 5px; inset-inline-start: calc(50% + 5px); width: 10px; height: 10px; border-radius: 50%; background: var(--red); border: 1.5px solid #fff; }
 .screen:has(> .nav) { padding-bottom: calc(53px + var(--nav-end)); }
 
 /* الرجوع */
