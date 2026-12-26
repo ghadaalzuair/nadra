@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { SERIES, clipLength, embedUrl, type Clip } from '../core/seerah';
+import { clipLength, embedUrl, seriesOf, type Clip } from '../core/seerah';
 import { Scene } from './Scene';
 import type { SceneName } from './scenes';
 
@@ -8,6 +8,7 @@ const PLAYER = 'https://www.youtube-nocookie.com';
 /** المقطع وحده: المشغّل بلا شريط الدرس الكامل، ويُغلق عند نهاية المقطع. لا يتصل بيوتيوب إلا بعد اللمس. */
 export function ClipCard({ clip, scene }: { clip: Clip; scene: SceneName }) {
   const [on, setOn] = useState(false);
+  const { by, title } = seriesOf(clip);
   const [seen, setSeen] = useState(false);
   const frame = useRef<HTMLIFrameElement>(null);
 
@@ -55,7 +56,7 @@ export function ClipCard({ clip, scene }: { clip: Clip; scene: SceneName }) {
       )}
       <b>{clip.about}</b>
       <small className="muted">
-        {SERIES.by}، {SERIES.title}، الدرس {clip.lesson}
+        {by}، {title}، الدرس {clip.lesson}
       </small>
     </section>
   );

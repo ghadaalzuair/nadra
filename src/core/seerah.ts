@@ -1,4 +1,4 @@
-// «أعرفه» و«أعيش معه»: نصوص من زاد المعاد، ومعها موضع شرحها في دروس المسجد الحرام.
+// «أعرفه» و«أعيش معه»: نصوص من زاد المعاد والصحيحين ومختصر الشمائل، ومعها موضع شرحها في دروس مصورة.
 // الخلاصات والخرائط من صياغتنا، وما بين ** ** هو المهم.
 // المقطع موضع بداية ونهاية في درس على يوتيوب. لا ننسخ المقطع ولا نرفعه.
 
@@ -10,6 +10,8 @@ export interface Clip {
   from: number;
   to: number;
   lesson: number;
+  /** سلسلة غير شرح زاد المعاد، وعنوانها في others. */
+  series?: string;
   about: string;
   /** خلاصة مقاطع السنن. خلاصة المواد الأخرى في المادة نفسها. */
   points?: string[];
@@ -58,8 +60,16 @@ export interface SeerahPart {
   items: SeerahItem[];
 }
 
+interface Series {
+  title: string;
+  by: string;
+}
+
 const file = raw as unknown as {
-  series: { title: string; by: string; place: string; list: string };
+  series: Series & { place: string; list: string };
+  others: Record<string, Series>;
+  /** رقم الكتاب في الشاملة، ثم اسمه وطبعته. */
+  books: Record<string, string>;
   know: SeerahPart[];
   live: SeerahPart[];
   worship: SeerahPart[];
@@ -67,6 +77,10 @@ const file = raw as unknown as {
 };
 
 export const SERIES = file.series;
+export const OTHER_SERIES = Object.values(file.others);
+export const seriesOf = (c: Clip): Series => (c.series ? file.others[c.series] : SERIES);
+export const bookOf = (u: string) => file.books[u.split('/')[0]];
+export const BOOKS = Object.values(file.books);
 export const KNOW = file.know;
 export const LIVE = file.live;
 /** عباداته ﷺ، تُعرض مع السنن في «أقتدي به». */

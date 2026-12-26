@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import logo from '../../assets/logo-red-for-white.svg';
-import { SERIES } from '../../core/seerah';
+import { BOOKS, OTHER_SERIES, SERIES } from '../../core/seerah';
 import { CONTENT_FETCHED_AT, HADITHS } from '../../core/content';
 import { REPO_URL } from '../../config';
 import { Back, Screen, usePageColor, useTitle } from '../common';
@@ -50,7 +50,7 @@ export function AboutSources() {
       </p>
       <h2>«أعرفه» و«أعيش معه» وعبادته ﷺ</h2>
       <p>
-        النصوص منقولة بلفظها من «زاد المعاد» لابن القيم، طبعة عطاءات العلم، ومع كل نص رابط موضعه. كتبنا ﷺ مكان عبارة الصلاة، وحذفنا أرقام الحواشي.
+        النصوص منقولة بلفظها، ومع كل نص رابط موضعه. الكتب: {BOOKS.join('؛ ')}. كتبنا ﷺ مكان عبارة الصلاة، وحذفنا أرقام الحواشي.
         «الخلاصة» والرسوم من كتابتنا، فهمناها من شرح الشيخ ومن الكتاب، وليست بلفظهما. لم يراجعها مختص بعد.
       </p>
       <h2>مقاطع الشرح</h2>
@@ -59,7 +59,7 @@ export function AboutSources() {
         <a href={`https://www.youtube.com/playlist?list=${SERIES.list}`} target="_blank" rel="noopener noreferrer">
           قائمتها في يوتيوب
         </a>
-        . تعمل من يوتيوب نفسه، ولم ننسخها. حددنا بداية كل مقطع ونهايته من تفريغ آلي للدرس، فقد يسبق المقطع موضعه أو يتأخر عنه بثوانٍ.
+        . وبعضها من {OTHER_SERIES.map((s) => `«${s.title}»، ${s.by}`).join('؛ ')}. تعمل من يوتيوب نفسه، ولم ننسخها. حددنا بداية كل مقطع ونهايته من تفريغ آلي للدرس، فقد يسبق المقطع موضعه أو يتأخر عنه بثوانٍ.
       </p>
       <h2>كيف طابقنا كل حديث</h2>
       <p>

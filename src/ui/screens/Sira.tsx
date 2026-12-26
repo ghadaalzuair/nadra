@@ -15,7 +15,7 @@ const itemsLabel = (n: number) => (n === 2 ? 'سنّتان' : n <= 10 ? `${n} س
 const DOORS: { href: string; scene: SceneName; title: string; text: string }[] = [
   { href: '#/sira/follow', scene: 'hdy13', title: 'أقتدي به', text: 'هديه في يومه وعبادته' },
   { href: '#/sira/know', scene: 'KHS', title: 'أعرفه', text: 'نسبه وأهل بيته، وأخلاقه وأصحابه' },
-  { href: '#/sira/live', scene: 'SRH', title: 'أعيش معه', text: `${LIVE_ITEMS.length} حدثًا، من مولده إلى حجة الوداع` },
+  { href: '#/sira/live', scene: 'SRH', title: 'أعيش معه', text: `${LIVE_ITEMS.length} حدثًا، من مولده إلى وفاته` },
 ];
 
 export function SiraHome() {

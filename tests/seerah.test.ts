@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { KNOW, KNOW_ITEMS, LIVE_ITEMS, SUNNAH_CLIPS, WORSHIP, WORSHIP_ITEMS, boldParts, clipLength, listPath, nextItem, searchWorship, seerahItem } from '../src/core/seerah';
+import { bookOf, KNOW, KNOW_ITEMS, LIVE_ITEMS, SUNNAH_CLIPS, WORSHIP, WORSHIP_ITEMS, boldParts, clipLength, listPath, nextItem, searchWorship, seerahItem, seriesOf } from '../src/core/seerah';
 import { SUNAN } from '../src/core/sunnah';
 import { sceneSvg, type SceneName } from '../src/ui/scenes';
 
@@ -12,8 +12,8 @@ describe('أعرفه وأعيش معه', () => {
       expect(sceneSvg(i.scene as SceneName)).toContain('<');
       expect(i.texts.length).toBeGreaterThan(0);
       for (const t of i.texts) {
-        expect(t.u).toMatch(/^197\/\d+$/);
-        expect(t.p).toMatch(/^زاد المعاد [12]\/\d+$/);
+        expect(bookOf(t.u)).toBeTruthy();
+        expect(t.p).toMatch(/^(زاد المعاد [123]\/|مختصر الشمائل |صحيح (مسلم|البخاري) \d\/)\d+$/);
         expect(t.v).not.toMatch(/صلى الله عليه وسلم|¬/);
       }
     }
@@ -21,6 +21,7 @@ describe('أعرفه وأعيش معه', () => {
   it('المقاطع قصيرة، ولها بداية قبل نهايتها', () => {
     for (const c of [...all.flatMap((i) => i.clip ?? []), ...Object.values(SUNNAH_CLIPS)]) {
       expect(c.v).toMatch(/^[\w-]{11}$/);
+      expect(seriesOf(c)).toBeTruthy();
       expect(c.to - c.from).toBeGreaterThan(20);
       expect(c.to - c.from).toBeLessThan(180);
     }

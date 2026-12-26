@@ -1,4 +1,4 @@
-import { KNOW, LIVE, WORSHIP, listPath, nextItem, quotesOf, seerahItem, type SeerahItem, type SeerahPart } from '../../core/seerah';
+import { KNOW, LIVE, WORSHIP, bookOf, listPath, nextItem, quotesOf, seerahItem, type SeerahItem, type SeerahPart } from '../../core/seerah';
 import { ClipCard } from '../Clip';
 import { MapCard, Points } from '../Learn';
 import { Back, Nav, Screen, usePageColor, useShow, useTitle } from '../common';
@@ -90,7 +90,7 @@ export function SiraLive() {
       <div className="pad grow" style={{ paddingTop: 18, paddingBottom: 24 }}>
         <h1 className="h-head">أعيش معه</h1>
         <p className="muted" style={{ margin: '4px 0 0', fontSize: 14, lineHeight: 1.8 }}>
-          أحداث السيرة بترتيبها، من مولده ﷺ إلى حجة الوداع.
+          أحداث السيرة بترتيبها، من مولده ﷺ إلى وفاته.
         </p>
         {LIVE.map((p) => (
           <section key={p.title}>
@@ -100,9 +100,6 @@ export function SiraLive() {
             ))}
           </section>
         ))}
-        <p className="muted" style={{ margin: '24px 0 0', fontSize: 12.5, lineHeight: 1.8 }}>
-          لم يُجمع بعد: الغزوات بتفصيلها، وخطبة عرفة، ووفاته ﷺ.
-        </p>
       </div>
       <Nav active="sira" />
     </Screen>
@@ -118,6 +115,7 @@ export function SeerahPage({ id }: { id: string }) {
   const next = nextItem(i);
   const refs = [...i.texts, ...(i.map?.src ?? [])];
   const places = refs.filter((t, k) => refs.findIndex((x) => x.u === t.u) === k);
+  const books = [...new Set(places.map((t) => bookOf(t.u)))].join('، و');
   return (
     <Screen>
       <SceneTop name={i.scene as SceneName}>
@@ -144,17 +142,17 @@ export function SeerahPage({ id }: { id: string }) {
             ))}
           </div>
           <div className="src-row">
-            <span className="muted">زاد المعاد لابن القيم</span>
+            <span className="muted">المصدر</span>
             <span className="src-val">
               {places.map((t) => (
-                <a key={t.u} href={`https://shamela.ws/book/${t.u}`} target="_blank" rel="noopener noreferrer" style={{ marginInlineStart: 14 }}>
+                <a key={t.u} href={`https://shamela.ws/book/${t.u}`} target="_blank" rel="noopener noreferrer" style={{ marginInlineStart: 14, display: 'inline-block' }}>
                   {t.p}
                 </a>
               ))}
             </span>
           </div>
           <p className="muted" style={{ margin: '12px 0 16px', fontSize: 12.5, lineHeight: 1.7 }}>
-            لم يراجعه مختص بعد. نص الكتاب منقول بلفظه من طبعة عطاءات العلم، وطوبق على نسختها الرقمية. ما فوقه رتّبناه نحن من الكتاب{i.clip ? ' ومن شرح الشيخ' : ''}، وليس بلفظهما.
+            لم يراجعه مختص بعد. النص منقول بلفظه من {books}، وطوبق على نسخته الرقمية. ما فوقه رتّبناه نحن من الكتاب{i.clip ? ' ومن شرح الشيخ' : ''}، وليس بلفظهما.
           </p>
         </details>
         {next && (
