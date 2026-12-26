@@ -11,12 +11,12 @@ export function NotFound() {
         <h1 className="h-head">
           لم نجد هذه الصفحة
         </h1>
-        <p style={{ margin: '8px 0 0', fontSize: 15, lineHeight: 1.8 }} className="muted">
+        <p style={{ margin: '8px 0 0', fontSize: 13.5, lineHeight: 1.8 }} className="muted">
           ربما تغيّر الرابط. أحاديثك وحفظك كما هي.
         </p>
         <div style={{ flexGrow: 1 }} />
-        <a className="btn h58" href="#/today">
-          إلى صفحة اليوم
+        <a className="btn h58" href="#/sira">
+          إلى السيرة
         </a>
       </div>
     </Screen>

@@ -1,6 +1,8 @@
 import { useEffect, type ReactNode } from 'react';
 import { stripMarks } from '../core/text';
-import { useSettings } from '../data/store';
+import { MEMORIZABLE } from '../core/memorizable';
+import { planToday } from '../core/plan';
+import { useSettings, useStore } from '../data/store';
 
 /** لون الصفحة وشريط المتصفح. */
 export function usePageColor(bg: string, bar: string = bg) {
@@ -22,19 +24,47 @@ export function useShow() {
   return (t: string) => (s.diacritics ? t : stripMarks(t));
 }
 
-export function Nav({ active }: { active: 'today' | 'sira' | 'library' | 'mine' }) {
-  const item = (k: typeof active, href: string, label: string) => (
-    <a href={href} aria-current={active === k ? 'page' : undefined}>
+const ICONS = {
+  // فانوس، وكتاب، وعلامة حفظ
+  sira: 'M9.5 5.5h5M12 5.5V3M8 9l1.5-3.5h5L16 9M8 9h8v9H8zM7 21h10M8.5 21v-3M15.5 21v-3M12 11.5c1.3 1.3 1.5 2 1.5 2.6a1.5 1.5 0 0 1-3 0c0-.6.2-1.3 1.5-2.6z',
+  library: 'M12 6.5C10.3 5.2 7.8 4.7 4 4.7v13c3.8 0 6.3.5 8 1.8 1.7-1.3 4.2-1.8 8-1.8v-13c-3.8 0-6.3.5-8 1.8zM12 6.5v13',
+  mine: 'M6.5 3.5h11V21L12 17l-5.5 4zM9.3 9.7l2 2 3.5-3.7',
+};
+
+/** شريط التنقل: ثابت عند نهاية الشاشة، وفيه نقطة إذا حان وقت مراجعة. */
+export function Nav({ active }: { active: keyof typeof ICONS }) {
+  const { data } = useStore();
+  const due = planToday(data.items, MEMORIZABLE, data.settings.pace, new Date()).reviews.length > 0;
+  const item = (k: typeof active, label: string, dot = false) => (
+    <a href={`#/${k}`} aria-current={active === k ? 'page' : undefined}>
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+        <path d={ICONS[k]} />
+      </svg>
       {label}
+      {dot && (
+        <i className="nav-dot">
+          <span className="sr-only">، حان وقت مراجعة</span>
+        </i>
+      )}
     </a>
   );
   return (
     <nav className="nav" aria-label="التنقل">
-      {item('today', '#/today', 'اليوم')}
-      {item('sira', '#/sira', 'السيرة')}
-      {item('library', '#/library', 'الأحاديث')}
-      {item('mine', '#/mine', 'حفظي')}
+      {item('sira', 'السيرة')}
+      {item('library', 'الأحاديث')}
+      {item('mine', 'حفظي', due)}
     </nav>
+  );
+}
+
+/** زر الرجوع: سهم في دائرة، واسمه لقارئ الشاشة. */
+export function Back({ onClick }: { onClick: () => void }) {
+  return (
+    <button type="button" className="back" aria-label="رجوع" onClick={onClick}>
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+        <path d="M9 5l7 7-7 7" />
+      </svg>
+    </button>
   );
 }
 

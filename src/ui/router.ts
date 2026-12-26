@@ -16,27 +16,40 @@ export function useRoute(): string {
   return useSyncExternalStore(subscribe, current, () => '/');
 }
 
-let depth = 0;
-window.addEventListener('hashchange', () => window.scrollTo(0, 0));
+// لكل صفحة في السجل رقم وموضع تمرير: الجديدة تبدأ من أعلاها، والرجوع يعيد إلى المكان نفسه.
+window.history.scrollRestoration = 'manual';
+const places = new Map<number, number>();
+let at: number = window.history.state?.i ?? 0;
+const stamp = (i: number, url?: URL) => window.history.replaceState({ i }, '', url);
+stamp(at);
+window.addEventListener('scroll', () => places.set(at, window.scrollY), { passive: true });
+window.addEventListener('hashchange', () => {
+  const known: number | undefined = window.history.state?.i;
+  if (known === undefined) {
+    at += 1;
+    places.delete(at);
+    stamp(at);
+  } else at = known;
+  const y = places.get(at) ?? 0;
+  window.scrollTo(0, y);
+  // بعد أن تُرسم الصفحة
+  if (y) requestAnimationFrame(() => window.scrollTo(0, y));
+});
 
 export function go(path: string, opts: { replace?: boolean } = {}) {
   if (opts.replace) {
     const url = new URL(window.location.href);
     url.hash = path;
-    window.history.replaceState(window.history.state, '', url);
+    places.delete(at);
+    stamp(at, url);
     window.dispatchEvent(new HashChangeEvent('hashchange'));
-  } else {
-    depth++;
-    window.location.hash = path;
-  }
+  } else window.location.hash = path;
 }
 
 /** رجوع إلى الصفحة السابقة داخل التطبيق، وإلا إلى بديل. */
 export function back(fallback: string) {
-  if (depth > 0) {
-    depth--;
-    window.history.back();
-  } else go(fallback, { replace: true });
+  if (at > 0) window.history.back();
+  else go(fallback, { replace: true });
 }
 
 export function match(pattern: string, path: string): Record<string, string> | null {

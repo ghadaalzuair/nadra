@@ -339,7 +339,7 @@ describe('شكل المشاهد', () => {
 
   it('الخط يصغر عند من حفظ الحجم السابق، والرقم المحفوظ لا يتغير', () => {
     expect(DEFAULT_SETTINGS.fontSize).toBe(24);
-    expect(readingSize(24)).toBe(20);
-    expect(readingSize(FONT_MIN)).toBeGreaterThanOrEqual(14);
+    expect(readingSize(24)).toBe(18);
+    expect(readingSize(FONT_MIN)).toBeGreaterThanOrEqual(13);
   });
 });

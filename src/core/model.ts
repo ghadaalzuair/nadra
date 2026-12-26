@@ -56,10 +56,10 @@ export const FONT_MIN = 18;
 export const FONT_MAX = 34;
 
 /**
- * الحجم المعروض من الرقم المحفوظ. منذ 1.2.0 صار نص الحديث أصغر، وبقي الرقم المحفوظ كما هو
+ * الحجم المعروض من الرقم المحفوظ. صار نص الحديث أصغر في 1.2.0 ثم 1.6.0، وبقي الرقم المحفوظ كما هو
  * حتى يصغر الخط عند من عنده بيانات سابقة، وتبقى نسخه الاحتياطية صالحة.
  */
-export const readingSize = (stored: number) => stored - 4;
+export const readingSize = (stored: number) => Math.round(stored * 0.75);
 
 export interface UserData {
   items: LearningItem[];

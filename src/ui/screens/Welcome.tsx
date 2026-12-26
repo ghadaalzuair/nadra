@@ -11,7 +11,7 @@ export function Welcome() {
 
   const start = async () => {
     await updateSettings({ welcomed: true });
-    go('/today');
+    go('/sira');
   };
   const known = async () => {
     await updateSettings({ welcomed: true });
@@ -26,7 +26,7 @@ export function Welcome() {
         </h1>
       </div>
       <div className="pad" style={{ paddingBottom: 44, display: 'flex', flexDirection: 'column', gap: 14 }}>
-        <p style={{ margin: '0 0 4px', fontSize: 18, fontWeight: 600, lineHeight: 1.7 }}>مكان واحد تعيش فيه مع نبيك ﷺ كل يوم.</p>
+        <p style={{ margin: '0 0 4px', fontSize: 16, fontWeight: 600, lineHeight: 1.7 }}>مكان واحد تعيش فيه مع نبيك ﷺ كل يوم.</p>
         <ul className="idea">
           <li>
             <Scene name="hdy13" className="" />
@@ -47,7 +47,7 @@ export function Welcome() {
         <button type="button" className="btn outline-white h58" onClick={known}>
           حفظت أحاديث من قبل
         </button>
-        <p style={{ margin: '12px 0 0', fontSize: 13.5, lineHeight: 1.6, textAlign: 'center', color: '#FFDCD3' }}>
+        <p style={{ margin: '12px 0 0', fontSize: 12.5, lineHeight: 1.6, textAlign: 'center', color: '#FFDCD3' }}>
           بلا تسجيل. كل ما تحفظه يبقى في جوالك.
         </p>
       </div>

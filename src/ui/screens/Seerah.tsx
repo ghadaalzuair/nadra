@@ -1,7 +1,7 @@
 import { KNOW, LIVE, WORSHIP, listPath, nextItem, quotesOf, seerahItem, type SeerahItem, type SeerahPart } from '../../core/seerah';
 import { ClipCard } from '../Clip';
 import { MapCard, Points } from '../Learn';
-import { Nav, Screen, usePageColor, useShow, useTitle } from '../common';
+import { Back, Nav, Screen, usePageColor, useShow, useTitle } from '../common';
 import { back } from '../router';
 import { Scene, SceneTop } from '../Scene';
 import type { SceneName } from '../scenes';
@@ -26,10 +26,8 @@ export function SiraKnow() {
   useTitle('أعرفه');
   return (
     <Screen>
-      <div className="pad" style={{ paddingTop: 30 }}>
-        <button type="button" className="toplink" onClick={() => back('/sira')}>
-          رجوع
-        </button>
+      <div className="pad" style={{ paddingTop: 18 }}>
+        <Back onClick={() => back('/sira')} />
         <h1 className="h-head">أعرفه</h1>
       </div>
       <div className="pad grow" style={{ paddingTop: 18, paddingBottom: 24 }}>
@@ -66,9 +64,7 @@ function Part({ p, up }: { p?: SeerahPart; up: string }) {
   return (
     <Screen>
       <SceneTop name={p.scene as SceneName}>
-        <button type="button" className="pill" onClick={() => back(up)}>
-          رجوع
-        </button>
+        <Back onClick={() => back(up)} />
       </SceneTop>
       <div className="pad grow" style={{ paddingTop: 18, paddingBottom: 24 }}>
         <h1 className="h-head" style={{ marginBottom: 6 }}>
@@ -89,13 +85,11 @@ export function SiraLive() {
   return (
     <Screen>
       <SceneTop name="SRH">
-        <button type="button" className="pill" onClick={() => back('/sira')}>
-          رجوع
-        </button>
+        <Back onClick={() => back('/sira')} />
       </SceneTop>
       <div className="pad grow" style={{ paddingTop: 18, paddingBottom: 24 }}>
         <h1 className="h-head">أعيش معه</h1>
-        <p className="muted" style={{ margin: '4px 0 0', fontSize: 15.5, lineHeight: 1.8 }}>
+        <p className="muted" style={{ margin: '4px 0 0', fontSize: 14, lineHeight: 1.8 }}>
           أحداث السيرة بترتيبها، من مولده ﷺ إلى حجة الوداع.
         </p>
         {LIVE.map((p) => (
@@ -106,7 +100,7 @@ export function SiraLive() {
             ))}
           </section>
         ))}
-        <p className="muted" style={{ margin: '24px 0 0', fontSize: 14, lineHeight: 1.8 }}>
+        <p className="muted" style={{ margin: '24px 0 0', fontSize: 12.5, lineHeight: 1.8 }}>
           لم يُجمع بعد: الغزوات بتفصيلها، وخطبة عرفة، ووفاته ﷺ.
         </p>
       </div>
@@ -127,9 +121,7 @@ export function SeerahPage({ id }: { id: string }) {
   return (
     <Screen>
       <SceneTop name={i.scene as SceneName}>
-        <button type="button" className="pill" onClick={() => back(listPath(i))}>
-          رجوع
-        </button>
+        <Back onClick={() => back(listPath(i))} />
       </SceneTop>
       <div className="pad grow" style={{ paddingTop: 20, paddingBottom: 30 }}>
         <h1 className="h-head">{i.title}</h1>
@@ -161,7 +153,7 @@ export function SeerahPage({ id }: { id: string }) {
               ))}
             </span>
           </div>
-          <p className="muted" style={{ margin: '12px 0 16px', fontSize: 13.5, lineHeight: 1.7 }}>
+          <p className="muted" style={{ margin: '12px 0 16px', fontSize: 12.5, lineHeight: 1.7 }}>
             لم يراجعه مختص بعد. نص الكتاب منقول بلفظه من طبعة عطاءات العلم، وطوبق على نسختها الرقمية. ما فوقه رتّبناه نحن من الكتاب{i.clip ? ' ومن شرح الشيخ' : ''}، وليس بلفظهما.
           </p>
         </details>
@@ -175,6 +167,7 @@ export function SeerahPage({ id }: { id: string }) {
           </a>
         )}
       </div>
+      <Nav active="sira" />
     </Screen>
   );
 }

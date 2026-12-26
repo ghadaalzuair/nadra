@@ -22,14 +22,15 @@ await page.goto(BASE);
 await page.getByRole('button', { name: 'ابدأ', exact: true }).waitFor();
 step('أول فتح يعرض صفحة البداية');
 
-// 2. «ابدأ» يفتح صفحة اليوم، ومنها أول حديث
+// 2. «ابدأ» يفتح السيرة، ومن «حفظي» أول حديث
 await btn('ابدأ').click();
-await page.waitForURL(/#\/today/);
-await page.getByText('يومك مع النبي ﷺ').waitFor();
+await page.waitForURL(/#\/sira/);
+assert.equal(await page.getByRole('navigation').getByRole('link').count(), 3);
+await page.getByRole('link', { name: 'حفظي', exact: true }).click();
 await page.getByRole('button', { name: /ابدأ أول حديث/ }).click();
 await page.getByRole('link', { name: /المصدر/ }).waitFor();
 assert.match(await page.url(), /#\/h\/1$/);
-step('صفحة اليوم، ثم الحديث الأول بلا أسئلة');
+step('ثلاثة أقسام، ومن «حفظي» الحديث الأول بلا أسئلة');
 
 // إخفاء التشكيل يعمل
 const textWith = await page.locator('p.hadith-text').innerText();
@@ -52,9 +53,9 @@ step('صفحة المصدر وتنبيه «لم يراجعه مختص بعد»')
 // 3. الحفظ أربع خطوات لكل مقطع
 await btn('احفظ هذا الحديث').click();
 let guard = 0;
-while (!page.url().includes('/today?saved=') && guard++ < 200) {
+while (!page.url().includes('/mine?saved=') && guard++ < 200) {
   await btn('أخفِ كلمات أكثر').or(btn('تذكّرته كاملًا')).or(btn('احفظها')).first().waitFor();
-  if (page.url().includes('/today?saved=')) break;
+  if (page.url().includes('/mine?saved=')) break;
   if (await btn('أخفِ كلمات أكثر').isVisible()) {
     await btn('أخفِ كلمات أكثر').click();
   } else {
@@ -68,7 +69,7 @@ while (!page.url().includes('/today?saved=') && guard++ < 200) {
   }
   await page.waitForTimeout(120);
 }
-assert.ok(page.url().includes('/today?saved=1'));
+assert.ok(page.url().includes('/mine?saved=1'));
 await page.getByText('موعد مراجعته غدًا').waitFor();
 step('الحفظ بخطواته الأربع، ثم «موعد مراجعته غدًا»');
 
@@ -99,23 +100,23 @@ const ics = await readFile(await (await dl).path(), 'utf8');
 assert.ok(ics.includes('RRULE:FREQ=DAILY') && ics.includes('T060000'));
 await page.getByText(/نذكّرك غدًا، 6:00 ص/).waitFor();
 step('«ذكّرني» ينزّل ملف تقويم يومي في 6:00 ص');
-await page.goto(BASE + '#/today');
-await page.getByText('احفظ من حديثه').waitFor();
+await page.goto(BASE + '#/mine');
+await page.getByText('الحديث التالي').waitFor();
 assert.equal(await page.getByRole('button', { name: /ابدأ المراجعة/ }).count(), 0);
-step('اليوم: لا مراجعة اليوم، والحديث التالي معروض');
+step('حفظي: لا مراجعة اليوم، والحديث التالي معروض');
 
 // 6. اليوم التالي: المراجعة
 await page.clock.setSystemTime(new Date('2026-12-26T09:00:00+03:00'));
 await page.reload();
-await page.getByText('راجع حفظك اليوم').waitFor();
+await page.getByText('حان وقت مراجعتها').waitFor();
 await page.getByRole('button', { name: /ابدأ المراجعة/ }).click();
 await btn('ذكّرني بأول كلمة').click();
 await btn('اكشف النص').click();
 await page.getByRole('button', { name: /بطلاقة/ }).click();
 await page.getByText('أحسنت').waitFor();
 await btn('متابعة').click();
-await page.waitForURL(/#\/today/);
-await page.getByText('احفظ من حديثه').waitFor();
+await page.waitForURL(/#\/mine/);
+await page.getByText('الحديث التالي').waitFor();
 assert.equal(await page.getByRole('button', { name: /ابدأ المراجعة/ }).count(), 0);
 step('مراجعة الغد: كشف النص، «بطلاقة»، ثم يبتعد موعده');
 
@@ -134,7 +135,8 @@ step('البحث بلا تشكيل، وحالة «لم نجده»، والمكت
 await page.getByRole('link', { name: 'حفظي', exact: true }).click();
 await page.getByText('أصحّح نيتي قبل عملي.').waitFor();
 const dl2 = page.waitForEvent('download');
-await btn('نسخة احتياطية').click();
+await page.getByRole('link', { name: 'الإعدادات' }).click();
+await btn('حفظ نسخة احتياطية').click();
 const backupPath = await (await dl2).path();
 const backup = JSON.parse(await readFile(backupPath, 'utf8'));
 assert.equal(backup.app, 'nadra');
@@ -144,7 +146,6 @@ assert.equal(backup.data.reflections.length, 1);
 step('النسخة الاحتياطية فيها الحفظ والمراجعة والخاطرة');
 
 // 9. الإعدادات: حجم الخط، والوقت اليومي
-await page.getByRole('link', { name: 'الإعدادات' }).click();
 const sizeBefore = await page.locator('.sample').evaluate((e) => getComputedStyle(e).fontSize);
 await page.getByRole('button', { name: 'تكبير الخط' }).click();
 await page.waitForTimeout(200);
@@ -178,7 +179,7 @@ step('الحذف بعد التأكيد يعيد إلى البداية');
 
 // 11. الاسترجاع
 await btn('ابدأ').click();
-await page.waitForURL(/#\/today/);
+await page.waitForURL(/#\/sira/);
 await page.goto(BASE + '#/settings');
 await btn('استرجاع نسخة').waitFor();
 const chooser2 = page.waitForEvent('filechooser');
@@ -188,7 +189,7 @@ await btn('استرجعها').click();
 await page.getByText('استرجعنا نسختك.').waitFor();
 await page.goto(BASE + '#/mine');
 await page.getByText('أصحّح نيتي قبل عملي.').waitFor();
-await page.getByText('حفظتها وأراجعها').waitFor();
+await page.getByText('أراجعها').waitFor();
 step('الاسترجاع يعيد الحفظ والخاطرة');
 
 // 12. «حفظت من قبل»
@@ -219,7 +220,7 @@ const fontsOk = await page.evaluate(async () => {
 });
 assert.deepEqual(fontsOk, [true, true, true]);
 const page2 = await ctx.newPage();
-await page2.goto(BASE + '#/today');
+await page2.goto(BASE + '#/mine');
 await page2.getByRole('link', { name: 'الأحاديث', exact: true }).waitFor();
 await ctx.setOffline(false);
 step('يعمل بلا إنترنت بعد أول فتح، والخطوط محفوظة');

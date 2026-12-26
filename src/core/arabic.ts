@@ -18,13 +18,6 @@ export function hadithCount(n: number): string {
   return `${n} حديثًا`;
 }
 
-export function stableTitle(n: number): string {
-  if (n === 0) return 'لم يثبت معك حديث بعد';
-  if (n === 1) return 'ثبت معك حديث واحد';
-  if (n === 2) return 'ثبت معك حديثان';
-  return `ثبت معك ${hadithCount(n)}`;
-}
-
 export function reviewButton(n: number): string {
   if (n === 1) return 'راجع الحديث';
   if (n === 2) return 'راجع الحديثين';
@@ -41,9 +34,6 @@ export function minutesLabel(m: number): string {
 export function paceLabel(p: number): string {
   return p <= 10 ? `${p} دقائق` : `${p} دقيقة`;
 }
-
-const DAYS = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
-export const weekday = (d: Date) => DAYS[d.getDay()];
 
 /** «9:00 م» من «21:00» */
 export function formatTime(hhmm: string): string {

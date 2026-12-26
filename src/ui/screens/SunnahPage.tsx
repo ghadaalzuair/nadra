@@ -4,7 +4,7 @@ import { SUNNAH_CLIPS } from '../../core/seerah';
 import { useStore } from '../../data/store';
 import { ClipCard } from '../Clip';
 import { Points } from '../Learn';
-import { Screen, usePageColor, useShow, useTitle } from '../common';
+import { Back, Nav, Screen, usePageColor, useShow, useTitle } from '../common';
 import { back, go } from '../router';
 import { Scene, SceneTop } from '../Scene';
 import { sunnahScene } from '../sunnahScenes';
@@ -30,9 +30,7 @@ export function SunnahPage({ n }: { n: number }) {
   return (
     <Screen>
       <SceneTop name={sunnahScene(n)}>
-        <button type="button" className="pill" onClick={() => back(`/sira/follow/${chapterOf(s)}`)}>
-          رجوع
-        </button>
+        <Back onClick={() => back(`/sira/follow/${chapterOf(s)}`)} />
       </SceneTop>
       <div className="pad grow" style={{ paddingTop: 20, paddingBottom: 30 }}>
         <h1 className="h-head">{s.title}</h1>
@@ -80,7 +78,7 @@ export function SunnahPage({ n }: { n: number }) {
               ))}
             </span>
           </div>
-          <p className="muted" style={{ margin: '12px 0 16px', fontSize: 13.5, lineHeight: 1.7 }}>
+          <p className="muted" style={{ margin: '12px 0 16px', fontSize: 12.5, lineHeight: 1.7 }}>
             لم يراجعه مختص بعد. طوبق النص على نسخة رقمية من الكتاب.
           </p>
         </details>
@@ -94,6 +92,7 @@ export function SunnahPage({ n }: { n: number }) {
           </a>
         )}
       </div>
+      <Nav active="sira" />
     </Screen>
   );
 }

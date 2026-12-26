@@ -38,7 +38,7 @@ export function Reminder({ fromSettings }: { fromSettings: boolean }) {
     await updateSettings({ pace, reminderAsked: true, reminder: { ...s.reminder, on: hadOne && fromSettings ? s.reminder.on : false } });
     setEnd('no');
   };
-  const leave = () => go(fromSettings ? '/settings' : '/today', { replace: true });
+  const leave = () => go(fromSettings ? '/settings' : '/mine', { replace: true });
 
   if (end) {
     const startsIn = whenDue(firstDay(new Date(), time).toISOString(), new Date());
@@ -50,10 +50,10 @@ export function Reminder({ fromSettings }: { fromSettings: boolean }) {
             <h1 className="h-head">
               {end === 'yes' ? `نذكّرك ${startsIn}، ${formatTime(time)}` : 'لن نذكّرك'}
             </h1>
-            <p style={{ margin: '8px 0 0', fontSize: 15, lineHeight: 1.8 }} className="muted">
+            <p style={{ margin: '8px 0 0', fontSize: 13.5, lineHeight: 1.8 }} className="muted">
               {end === 'yes'
                 ? `فتحنا لك موعدًا يوميًا لتقويم جوالك، فاختر «إضافة» ليصلك التذكير منه.${hadOne ? ' واحذف موعد «مراجعة نضرة» القديم من تقويمك.' : ''} تستطيع تغيير الوقت من الإعدادات.`
-                : 'مراجعاتك تنتظرك في صفحة اليوم. وتستطيع تفعيل التذكير من الإعدادات.'}
+                : 'مراجعاتك تنتظرك في «حفظي». وتستطيع تفعيل التذكير من الإعدادات.'}
             </p>
             {end === 'yes' && (
               <button type="button" className="link-btn" style={{ justifyContent: 'flex-start', marginTop: 8 }} onClick={() => deliverReminder({ time, sequence: s.reminder.sequence })}>
@@ -62,7 +62,7 @@ export function Reminder({ fromSettings }: { fromSettings: boolean }) {
             )}
           </div>
           <button type="button" className="btn h58" onClick={leave}>
-            {fromSettings ? 'رجوع إلى الإعدادات' : 'إلى صفحة اليوم'}
+            {fromSettings ? 'رجوع إلى الإعدادات' : 'إلى «حفظي»'}
           </button>
         </div>
       </Screen>
@@ -82,7 +82,7 @@ export function Reminder({ fromSettings }: { fromSettings: boolean }) {
         <h1 className="h-head">
           {fromSettings ? 'متى نذكّرك بالمراجعة؟' : 'متى نذكّرك بمراجعته؟'}
         </h1>
-        <p style={{ margin: '8px 0 0', fontSize: 15, lineHeight: 1.8 }} className="muted">
+        <p style={{ margin: '8px 0 0', fontSize: 13.5, lineHeight: 1.8 }} className="muted">
           نضع لك موعدًا واحدًا كل يوم في تقويم جوالك، ولا يظهر فيه نص أي حديث.
         </p>
         <div style={{ marginTop: 18, borderTop: '1px solid var(--line)' }}>
@@ -92,7 +92,7 @@ export function Reminder({ fromSettings }: { fromSettings: boolean }) {
               type="button"
               className="pick time-pick"
               aria-pressed={t === i}
-              style={{ minHeight: 60 }}
+              style={{ minHeight: 52 }}
               onClick={() => {
                 setT(i);
                 setOwn('');
@@ -103,7 +103,7 @@ export function Reminder({ fromSettings }: { fromSettings: boolean }) {
             </button>
           ))}
           <div className="time-own">
-            <label htmlFor="tm" style={{ fontSize: 16, fontWeight: 500 }}>
+            <label htmlFor="tm" style={{ fontSize: 14.5, fontWeight: 500 }}>
               وقت آخر
             </label>
             <input
@@ -118,7 +118,7 @@ export function Reminder({ fromSettings }: { fromSettings: boolean }) {
             />
           </div>
         </div>
-        <h2 style={{ margin: '28px 0 10px', fontSize: 15.5, fontWeight: 600 }}>كم دقيقة تناسبك في اليوم؟</h2>
+        <h2 style={{ margin: '28px 0 10px', fontSize: 14, fontWeight: 600 }}>كم دقيقة تناسبك في اليوم؟</h2>
         <div className="seg">
           {([5, 10, 15] as Pace[]).map((p) => (
             <button key={p} type="button" aria-pressed={pace === p} onClick={() => setPace(p)}>

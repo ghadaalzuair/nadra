@@ -75,14 +75,6 @@ function sayingsOf(s: Sunnah): Hadith[] {
 export const SAYINGS: Hadith[] = SUNAN.flatMap(sayingsOf);
 export const sayingOf = (s: Sunnah, textIndex: number) => SAYINGS.find((h) => h.id === `${s.id}/${textIndex}`);
 
-/** سنّة الأسبوع: بترتيب المواد من أسبوع 20 ديسمبر 2026، ويبدأ الأسبوع يوم الأحد. */
-export function sunnahOfWeek(now: Date): Sunnah {
-  const list = SUNAN.filter((s) => s.practice && !s.practice.startsWith('للمعرفة'));
-  const days = (Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - Date.UTC(2026, 11, 20)) / 86_400_000;
-  const w = Math.floor(days / 7);
-  return list[((w % list.length) + list.length) % list.length];
-}
-
 /** بحث بالحال، بلا تشكيل ولا «ال». */
 export function searchSunan(q: string): Sunnah[] {
   const parts = searchWords(q);

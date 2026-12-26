@@ -3,7 +3,7 @@ import logo from '../../assets/logo-red-for-white.svg';
 import { SERIES } from '../../core/seerah';
 import { CONTENT_FETCHED_AT, HADITHS } from '../../core/content';
 import { REPO_URL } from '../../config';
-import { Screen, usePageColor, useTitle } from '../common';
+import { Back, Screen, usePageColor, useTitle } from '../common';
 import { back } from '../router';
 
 function Page({ title, children }: { title: string; children: ReactNode }) {
@@ -11,10 +11,8 @@ function Page({ title, children }: { title: string; children: ReactNode }) {
   useTitle(title);
   return (
     <Screen>
-      <div className="pad" style={{ paddingTop: 44 }}>
-        <button type="button" className="toplink" onClick={() => back('/settings')}>
-          رجوع
-        </button>
+      <div className="pad" style={{ paddingTop: 18 }}>
+        <Back onClick={() => back('/settings')} />
         <h1 className="h-head">
           {title}
         </h1>
@@ -88,7 +86,7 @@ export function AboutSources() {
       </p>
       <h2>إذا تغيّر الحديث في الموسوعة</h2>
       <p>
-        إن انتقلنا إلى نسخة أخرى من الحديث في الموسوعة بقي حفظك ومراجعاتك كما هي. وإن تغيّر لفظه نبّهناك في صفحة اليوم، وأعدت حفظ
+        إن انتقلنا إلى نسخة أخرى من الحديث في الموسوعة بقي حفظك ومراجعاتك كما هي. وإن تغيّر لفظه نبّهناك في «حفظي»، وأعدت حفظ
         المقطع المتغيّر وحده.
       </p>
       <h2>ما لا نعرضه</h2>

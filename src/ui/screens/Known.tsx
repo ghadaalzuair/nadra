@@ -18,18 +18,18 @@ export function Known() {
   const start = async () => {
     await markKnown(on);
     const due = on.filter((hid) => !already.has(hid));
-    if (due.length === 0) return go('/today', { replace: true });
+    if (due.length === 0) return go('/mine', { replace: true });
     writeSession({ queue: due, index: 0, from: 'known' });
     go('/review', { replace: true });
   };
 
   return (
     <Screen>
-      <div className="pad" style={{ paddingTop: 56 }}>
+      <div className="pad" style={{ paddingTop: 18 }}>
         <h1 className="h-head">
           أي هذه الأحاديث حفظت؟
         </h1>
-        <p style={{ margin: '8px 0 0', fontSize: 15, lineHeight: 1.8 }} className="muted">
+        <p style={{ margin: '8px 0 0', fontSize: 13.5, lineHeight: 1.8 }} className="muted">
           اختر ما تذكره ولو قليلًا. سنراجعها معك، ونبدأ بما نسيته.
         </p>
       </div>
@@ -46,7 +46,7 @@ export function Known() {
             >
               <Scene name={sceneOf(h.n)} className="thumb" />
               <span className="pick-t">{h.shortName}</span>
-              <span style={{ fontSize: 14, color: 'var(--red)', flex: 'none' }}>{y ? 'حفظته' : ''}</span>
+              <span style={{ fontSize: 12.5, color: 'var(--red)', flex: 'none' }}>{y ? 'حفظته' : ''}</span>
             </button>
           );
         })}
@@ -57,7 +57,7 @@ export function Known() {
             {reviewButton(n)}
           </button>
         ) : (
-          <p style={{ margin: '0 0 4px', fontSize: 15, lineHeight: 1.8 }} className="muted">
+          <p style={{ margin: '0 0 4px', fontSize: 13.5, lineHeight: 1.8 }} className="muted">
             اختر حديثًا واحدًا على الأقل.
           </p>
         )}

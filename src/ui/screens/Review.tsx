@@ -45,7 +45,7 @@ export function Review() {
   useEffect(() => {
     if (!valid) {
       writeSession(null);
-      go('/today', { replace: true });
+      go('/mine', { replace: true });
     }
   }, [valid]);
   if (!valid) return null;
@@ -61,7 +61,7 @@ export function Review() {
   const showNext = (s: typeof session) => {
     if (s.index >= s.queue.length) {
       writeSession(null);
-      return go('/today', { replace: true });
+      return go('/mine', { replace: true });
     }
     setSession(s);
     setStep('ask');
@@ -96,8 +96,8 @@ export function Review() {
     .join(' ');
 
   const top = (
-    <div className="topbar" style={{ fontSize: 15 }}>
-      <button type="button" className="toplink inherit" onClick={() => go('/today', { replace: true })}>
+    <div className="topbar" style={{ fontSize: 13.5 }}>
+      <button type="button" className="toplink inherit" onClick={() => go('/mine', { replace: true })}>
         توقّف هنا
       </button>
       <span>{counter}</span>
@@ -112,7 +112,7 @@ export function Review() {
           <div style={{ flexGrow: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 8, padding: '24px 0' }}>
             {/* مشهد واحد لكل الأحاديث هنا، حتى لا يذكّر الرسم بشيء من النص */}
             <Scene name="moon" className="ask-scene" />
-            <p style={{ margin: 0, fontSize: 16, color: '#FFDCD3' }}>{isSaying(h.n) ? 'سمّع ما يقوله ﷺ' : 'سمّع حديث'}</p>
+            <p style={{ margin: 0, fontSize: 14.5, color: '#FFDCD3' }}>{isSaying(h.n) ? 'سمّع ما يقوله ﷺ' : 'سمّع حديث'}</p>
             <h1 className="h-head review-title">{h.shortName}</h1>
             <p className="hadith-text" style={{ minHeight: 44 }}>
               {hint ? `${show(firstWords)} …` : ''}
@@ -121,7 +121,7 @@ export function Review() {
           <button type="button" className="btn white" onClick={() => setStep('show')}>
             اكشف النص
           </button>
-          <button type="button" className="link-btn" style={{ minHeight: 52, marginTop: 8, color: '#fff', fontSize: 15.5 }} onClick={() => setHint(true)}>
+          <button type="button" className="link-btn" style={{ minHeight: 46, marginTop: 8, color: '#fff', fontSize: 14 }} onClick={() => setHint(true)}>
             ذكّرني بأول كلمة
           </button>
         </div>
@@ -162,7 +162,7 @@ export function Review() {
           <h1 className="h-head">
             {g.msg}
           </h1>
-          <p style={{ margin: 0, fontSize: 16, lineHeight: 1.75 }} className="muted">
+          <p style={{ margin: 0, fontSize: 14.5, lineHeight: 1.75 }} className="muted">
             {afterText(g.c, result!.due)}
           </p>
         </div>

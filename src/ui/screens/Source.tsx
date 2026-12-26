@@ -31,12 +31,12 @@ export function Source({ n }: { n: number }) {
           {h.grade}
         </h1>
         {h.attribution && (
-          <p style={{ margin: '6px 0 0', fontSize: 15.5, lineHeight: 1.7 }} className="muted">
+          <p style={{ margin: '6px 0 0', fontSize: 14, lineHeight: 1.7 }} className="muted">
             {h.attribution}
           </p>
         )}
       </div>
-      <div className="pad" style={{ paddingTop: 10, display: 'flex', flexDirection: 'column', fontSize: 15.5, lineHeight: 1.6 }}>
+      <div className="pad" style={{ paddingTop: 10, display: 'flex', flexDirection: 'column', fontSize: 14, lineHeight: 1.6 }}>
         {referenceLines(h.reference).map((r, i) => (
           <div key={i} className="src-row">
             <span className="muted">{r.book}</span>
@@ -53,7 +53,7 @@ export function Source({ n }: { n: number }) {
           <span className="muted">نُقل منها في</span>
           <b className="src-val">{fetched}</b>
         </div>
-        <p style={{ margin: '18px 0 0', fontSize: 15, lineHeight: 1.75 }}>
+        <p style={{ margin: '18px 0 0', fontSize: 13.5, lineHeight: 1.75 }}>
           <b style={{ fontWeight: 600 }}>لم يراجعه مختص بعد.</b> النص والدرجة والتخريج والشرح منقولة حرفيًا من{' '}
           <a href="https://hadeethenc.com" target="_blank" rel="noopener noreferrer">
             HadeethEnc.com
@@ -63,7 +63,7 @@ export function Source({ n }: { n: number }) {
       </div>
       <div style={{ flexGrow: 1, minHeight: 24 }} />
       <div className="pad" style={{ paddingBottom: 40 }}>
-        <a className="btn outline" style={{ minHeight: 54, fontSize: 15.5 }} href={report} target="_blank" rel="noopener noreferrer">
+        <a className="btn outline" style={{ minHeight: 46, fontSize: 14 }} href={report} target="_blank" rel="noopener noreferrer">
           أبلغ عن خطأ
         </a>
       </div>

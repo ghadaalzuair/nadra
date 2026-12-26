@@ -70,7 +70,7 @@ await seed({
   items: [item(1), item(3), item(7), item(5, { card: emptyCard(future) })],
   settings: settings(),
 });
-await open('/today');
+await open('/mine');
 await shot('02-today');
 
 // 03 الحديث
@@ -85,7 +85,7 @@ await page.waitForTimeout(150);
 await shot('04-memorize');
 
 // 05 المراجعة
-await open('/today');
+await open('/mine');
 await page.getByRole('button', { name: /ابدأ المراجعة/ }).click();
 await page.waitForTimeout(200);
 await shot('05-review-1-ask');
@@ -149,7 +149,7 @@ await shot('13-settings', true);
 
 // صفحات إضافية: الحالة الفارغة، حديث طويل، عن نضرة
 await seed({ items: [], settings: settings({ reminderAsked: false }) });
-await open('/today');
+await open('/mine');
 await shot('20-today-empty');
 await open('/h/2');
 await shot('21-hadith-long');
@@ -160,7 +160,7 @@ for (const [k, n] of [['sources', '23'], ['privacy', '24'], ['contact', '25']]) 
   await shot(`${n}-about-${k}`, true);
 }
 await page.setViewportSize({ width: 320, height: 640 });
-await open('/today');
+await open('/mine');
 await shot('30-today-320');
 await open('/h/13');
 await shot('31-hadith-320');

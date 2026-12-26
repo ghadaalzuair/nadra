@@ -1,6 +1,6 @@
 import { hadithByN } from '../../core/content';
 import { useStore } from '../../data/store';
-import { Screen, usePageColor, useShow, useTitle } from '../common';
+import { Back, Screen, usePageColor, useShow, useTitle } from '../common';
 import { back, go } from '../router';
 import { SceneTop } from '../Scene';
 import { sceneOf } from '../scenes';
@@ -24,20 +24,18 @@ export function HadithPage({ n }: { n: number }) {
   return (
     <Screen>
       <SceneTop name={sceneOf(h.n)}>
-        <button type="button" className="pill" onClick={() => back('/today')}>
-          رجوع
-        </button>
+        <Back onClick={() => back('/library')} />
         <button type="button" className="pill" onClick={() => updateSettings({ diacritics: !marks })}>
           {marks ? 'إخفاء التشكيل' : 'إظهار التشكيل'}
         </button>
       </SceneTop>
       <div className="pad" style={{ paddingTop: 20, paddingBottom: 26 }}>
         <h1 className="h-head">{h.shortName}</h1>
-        <p style={{ margin: '0 0 16px', fontSize: 14 }} className="muted">
+        <p style={{ margin: '0 0 16px', fontSize: 12.5 }} className="muted">
           الحديث {h.n}
         </p>
         {h.intro && (
-          <p style={{ margin: '0 0 12px', fontSize: 15, lineHeight: 1.7 }} className="muted">
+          <p style={{ margin: '0 0 12px', fontSize: 13.5, lineHeight: 1.7 }} className="muted">
             {show(h.intro.trim())}
           </p>
         )}
@@ -84,7 +82,7 @@ export function HadithPage({ n }: { n: number }) {
             </ul>
           </section>
         )}
-        <p style={{ margin: 0, fontSize: 13.5, lineHeight: 1.6 }} className="muted">
+        <p style={{ margin: 0, fontSize: 12.5, lineHeight: 1.6 }} className="muted">
           من موسوعة الأحاديث النبوية HadeethEnc.com
         </p>
         <div style={{ flexGrow: 1 }} />

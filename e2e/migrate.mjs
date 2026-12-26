@@ -1,5 +1,5 @@
 // تجربة: مستخدم حفظ نسخة قديمة من حديث (رقم قديم في الموسوعة ونص قديم)، ثم نزل تحديث.
-// المتوقع: يبقى حفظه ومراجعاته وخواطره، ويُنبَّه في صفحة اليوم، ويعيد حفظ المقطع المتغيّر وحده.
+// المتوقع: يبقى حفظه ومراجعاته وخواطره، ويُنبَّه في «حفظي»، ويعيد حفظ المقطع المتغيّر وحده.
 // التشغيل: node e2e/migrate.mjs [رابط]
 import { chromium } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
@@ -57,12 +57,12 @@ await page.evaluate(async ({ old9, old7, h9, h7, card9, card7 }) => {
   await new Promise((r) => (tx.oncomplete = r));
   db.close();
 }, { old9, old7, h9: hash(old9.hadeeth), h7: hash(old7.hadeeth), card9: card(future), card7: card(future) });
-await page.goto(BASE + '#/today');
+await page.goto(BASE + '#/mine');
 await page.reload();
 await page.getByText(`تغيّر لفظ «${new9.shortName}» في الموسوعة.`).waitFor();
 assert.equal(await page.getByText(new7.shortName).count(), 0, 'حديث 7 تغيّر رقمه فقط وسطر راويه، فلا تنبيه له');
 await page.screenshot({ path: 'shots/40-today-text-changed.png' });
-step('بعد التحديث: تنبيه في صفحة اليوم لحديث 9 الذي تغيّر لفظه، ولا تنبيه لحديث 7 الذي لم يتغيّر لفظه');
+step('بعد التحديث: تنبيه في «حفظي» لحديث 9 الذي تغيّر لفظه، ولا تنبيه لحديث 7 الذي لم يتغيّر لفظه');
 
 // البيانات انتقلت إلى الأرقام الجديدة
 const ids = await page.evaluate(async () => {
@@ -91,18 +91,18 @@ await page.getByRole('link', { name: 'حفظي', exact: true }).click();
 await page.getByText('خاطرة على النسخة القديمة').waitFor();
 step('المكتبة تعرضه محفوظًا، والخاطرة في «أحاديثي»');
 
-await page.getByRole('link', { name: 'اليوم', exact: true }).click();
+await page.getByRole('link', { name: 'حفظي', exact: true }).click();
 await btn('أعد حفظ ما تغيّر').click();
 await page.getByText('تغيّر لفظه في الموسوعة').waitFor();
 await page.screenshot({ path: 'shots/41-relearn.png' });
 let guard = 0;
-while (!page.url().includes('/today') && guard++ < 50) {
+while (!page.url().includes('/mine') && guard++ < 50) {
   await btn('أخفِ كلمات أكثر').or(btn('تذكّرته كاملًا')).first().waitFor();
   if (await btn('أخفِ كلمات أكثر').isVisible()) await btn('أخفِ كلمات أكثر').click();
   else await btn('تذكّرته كاملًا').click();
   await page.waitForTimeout(120);
 }
-await page.waitForURL(/#\/today/);
+await page.waitForURL(/#\/mine/);
 await page.waitForTimeout(200);
 assert.equal(await page.getByText('تغيّر لفظ').count(), 0);
 const due9 = await page.evaluate(async (id) => {

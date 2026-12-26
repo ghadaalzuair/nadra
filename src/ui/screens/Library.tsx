@@ -22,14 +22,12 @@ export function Library({ initial }: { initial: string }) {
 
   return (
     <Screen>
-      <div className="pad" style={{ paddingTop: 56 }}>
-        <h1 className="h-head">
-          الأحاديث
-        </h1>
-        <label htmlFor="q" style={{ display: 'block', margin: '14px 0 8px', fontSize: 15 }} className="muted">
+      <div className="pad" style={{ paddingTop: 18 }}>
+        <h1 className="h-head">الأحاديث</h1>
+        <label htmlFor="q" className="sr-only">
           ابحث بكلمة تتذكرها، بلا تشكيل
         </label>
-        <input id="q" type="search" className="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="مثال: النصيحة" autoComplete="off" enterKeyHint="search" />
+        <input id="q" type="search" className="search" style={{ marginTop: 12 }} value={q} onChange={(e) => setQ(e.target.value)} placeholder="ابحث بكلمة تتذكرها" autoComplete="off" enterKeyHint="search" />
       </div>
       <div className="pad grow" style={{ paddingTop: 14, paddingBottom: 24 }}>
         {items.map((h) => (
@@ -49,7 +47,7 @@ export function Library({ initial }: { initial: string }) {
             <h2 className="h-head">
               لم نجده في مجموعتنا
             </h2>
-            <p style={{ margin: '6px 0 0', fontSize: 15, lineHeight: 1.8 }} className="muted">
+            <p style={{ margin: '6px 0 0', fontSize: 13.5, lineHeight: 1.8 }} className="muted">
               مجموعتنا صغيرة حتى الآن، وهذا لا يعني أن الحديث ضعيف. جرّب كلمة واحدة من نصه، أو ابحث عنه في الدرر السنية.
             </p>
             <a
