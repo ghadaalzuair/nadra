@@ -1,17 +1,49 @@
-import { useState } from 'react';
-import { SERIES, clipLength, embedUrl, watchUrl, type Clip } from '../core/seerah';
+import { useEffect, useRef, useState } from 'react';
+import { SERIES, clipLength, embedUrl, type Clip } from '../core/seerah';
 import { Scene } from './Scene';
 import type { SceneName } from './scenes';
 
-/** مقطع الشاهد من الدرس. لا يتصل بيوتيوب إلا بعد لمس زر التشغيل. */
+const PLAYER = 'https://www.youtube-nocookie.com';
+
+/** المقطع وحده: المشغّل بلا شريط الدرس الكامل، ويُغلق عند نهاية المقطع. لا يتصل بيوتيوب إلا بعد اللمس. */
 export function ClipCard({ clip, scene }: { clip: Clip; scene: SceneName }) {
   const [on, setOn] = useState(false);
+  const [seen, setSeen] = useState(false);
+  const frame = useRef<HTMLIFrameElement>(null);
+
+  useEffect(() => {
+    if (!on) return;
+    const end = () => {
+      setOn(false);
+      setSeen(true);
+    };
+    const hear = (e: MessageEvent) => {
+      if (e.origin !== PLAYER || e.source !== frame.current?.contentWindow) return;
+      try {
+        const info = JSON.parse(e.data).info;
+        if (info?.playerState === 0 || info?.currentTime >= clip.to) end();
+      } catch {
+        // رسالة ليست من واجهة المشغّل
+      }
+    };
+    window.addEventListener('message', hear);
+    return () => window.removeEventListener('message', hear);
+  }, [on, clip.to]);
+
   return (
     <section className="clip" aria-label="مقطع الشرح">
       {on ? (
-        <iframe className="clip-frame" src={embedUrl(clip)} title={clip.about} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />
+        <iframe
+          ref={frame}
+          className="clip-frame"
+          src={embedUrl(clip, location.origin)}
+          title={clip.about}
+          allow="autoplay; encrypted-media; picture-in-picture"
+          referrerPolicy="strict-origin-when-cross-origin"
+          onLoad={() => frame.current?.contentWindow?.postMessage(JSON.stringify({ event: 'listening', id: clip.v }), PLAYER)}
+        />
       ) : (
-        <button type="button" className="clip-frame" onClick={() => setOn(true)} aria-label={`شغّل المقطع: ${clip.about}`}>
+        <button type="button" className="clip-frame" onClick={() => setOn(true)} aria-label={`${seen ? 'أعد المقطع' : 'شغّل المقطع'}: ${clip.about}`}>
           <Scene name={scene} className="fill" />
           <span className="clip-play" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="26" height="26">
@@ -25,9 +57,6 @@ export function ClipCard({ clip, scene }: { clip: Clip; scene: SceneName }) {
       <small className="muted">
         {SERIES.by}، {SERIES.title}، الدرس {clip.lesson}
       </small>
-      <a href={watchUrl(clip)} target="_blank" rel="noopener noreferrer">
-        افتحه في يوتيوب
-      </a>
     </section>
   );
 }

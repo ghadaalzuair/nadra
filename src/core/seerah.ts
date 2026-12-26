@@ -52,8 +52,9 @@ export function nextItem(i: SeerahItem): SeerahItem | undefined {
   return list[list.indexOf(i) + 1];
 }
 
-export const embedUrl = (c: Clip) => `https://www.youtube-nocookie.com/embed/${c.v}?start=${c.from}&end=${c.to}&autoplay=1&playsinline=1&rel=0&hl=ar`;
-export const watchUrl = (c: Clip) => `https://www.youtube.com/watch?v=${c.v}&t=${c.from}s`;
+/** controls=0 يخفي شريط الدرس الكامل، فلا يظهر إلا المقطع. */
+export const embedUrl = (c: Clip, origin: string) =>
+  `https://www.youtube-nocookie.com/embed/${c.v}?start=${c.from}&end=${c.to}&autoplay=1&controls=0&playsinline=1&rel=0&hl=ar&enablejsapi=1&origin=${encodeURIComponent(origin)}`;
 
 export function clipLength(c: Clip): string {
   const s = c.to - c.from;
