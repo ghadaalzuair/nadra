@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import muhammad from '../../assets/muhammad-white-for-red.svg';
 import { CHAPTERS, SUNAN, SUNNAH_PENDING, searchSunan, sunnahNumber, type Sunnah } from '../../core/sunnah';
+import { LIVE_ITEMS } from '../../core/seerah';
 import { Nav, Screen, usePageColor, useTitle } from '../common';
 import { back } from '../router';
 import { Scene, SceneTop } from '../Scene';
@@ -12,8 +13,8 @@ const itemsLabel = (n: number) => (n === 2 ? 'سنّتان' : n <= 10 ? `${n} س
 
 const DOORS: { href: string; scene: SceneName; title: string; text: string }[] = [
   { href: '#/sira/follow', scene: 'hdy13', title: 'أقتدي به', text: `هديه في يومه وأحواله، ${itemsLabel(SUNAN.length)}` },
-  { href: '#/sira/know', scene: 'KHS', title: 'أعرفه', text: 'اسمه ونسبه، أهل بيته، صفاته وأخلاقه. لم يُجمع بعد' },
-  { href: '#/sira/live', scene: 'SRH', title: 'أعيش معه', text: 'أحداث السيرة بترتيبها. لم تُجمع بعد' },
+  { href: '#/sira/know', scene: 'KHS', title: 'أعرفه', text: 'اسمه ونسبه، أهل بيته، أخلاقه، وأصحابه' },
+  { href: '#/sira/live', scene: 'SRH', title: 'أعيش معه', text: `${LIVE_ITEMS.length} حدثًا بترتيبها، من مولده إلى حجة الوداع` },
 ];
 
 export function SiraHome() {
@@ -124,58 +125,6 @@ export function SunnahChapter({ c }: { c: number }) {
         {ch.items.map((s) => (
           <SunnahRow key={s.id} s={s} />
         ))}
-      </div>
-      <Nav active="sira" />
-    </Screen>
-  );
-}
-
-const PENDING: Record<'know' | 'live', { title: string; scene: SceneName; text: string; list: [SceneName, string][] }> = {
-  know: {
-    title: 'أعرفه',
-    scene: 'KHS',
-    text: 'هذه أبوابه. لا يظهر فيها شيء قبل مطابقته بمصدره، ولم تُجمع موادها بعد.',
-    list: [
-      ['ISM', 'اسمه ونسبه وأسماؤه'],
-      ['AHL', 'أهل بيته'],
-      ['KHQ', 'صفاته الخَلقية'],
-      ['KLQ', 'أخلاقه'],
-      ['ASH', 'أصحابه وخدمه ومقتنياته'],
-      ['KHS', 'خصائصه ودلائل نبوته وحقوقه'],
-    ],
-  },
-  live: {
-    title: 'أعيش معه',
-    scene: 'SRH',
-    text: 'أحداث السيرة حدثًا بعد حدث: متى وأين كان، ومن كان معه، وماذا نتعلم منه. لم تُجمع بعد.',
-    list: [],
-  },
-};
-
-export function SiraPending({ door }: { door: 'know' | 'live' }) {
-  const d = PENDING[door];
-  usePageColor('#FFFFFF');
-  useTitle(d.title);
-  return (
-    <Screen>
-      <SceneTop name={d.scene}>
-        <button type="button" className="pill" onClick={() => back('/sira')}>
-          رجوع
-        </button>
-      </SceneTop>
-      <div className="pad grow" style={{ paddingTop: 18, paddingBottom: 24 }}>
-        <h1 className="h-head">{d.title}</h1>
-        <p className="muted" style={{ margin: '4px 0 20px', fontSize: 15.5, lineHeight: 1.8 }}>
-          {d.text}
-        </p>
-        <div className="tiles">
-          {d.list.map(([scene, t]) => (
-            <div key={t} className="tile soon">
-              <Scene name={scene} className="tile-scene" />
-              <b>{t}</b>
-            </div>
-          ))}
-        </div>
       </div>
       <Nav active="sira" />
     </Screen>

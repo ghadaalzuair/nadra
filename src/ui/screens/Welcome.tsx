@@ -38,7 +38,7 @@ export function Welcome() {
           </li>
           <li>
             <Scene name="SRH" className="" />
-            تعرف سيرته، ويُضاف بابها بعد توثيقه
+            تعرفه وتعيش سيرته حدثًا بعد حدث
           </li>
         </ul>
         <button type="button" className="btn white h58" onClick={start}>

@@ -2,7 +2,9 @@ import { useState } from 'react';
 import { ago } from '../../core/arabic';
 import { statusOf } from '../../core/model';
 import { SUNAN, chapterOf, sayingOf, sunnahByNumber, sunnahNumber } from '../../core/sunnah';
+import { SUNNAH_CLIPS } from '../../core/seerah';
 import { useStore } from '../../data/store';
+import { ClipCard } from '../Clip';
 import { Screen, usePageColor, useShow, useTitle } from '../common';
 import { back, go } from '../router';
 import { Scene, SceneTop } from '../Scene';
@@ -70,6 +72,7 @@ export function SunnahPage({ n }: { n: number }) {
             <b>{s.practice}</b>
           </div>
         )}
+        {SUNNAH_CLIPS[s.id] && <ClipCard clip={SUNNAH_CLIPS[s.id]} scene={sunnahScene(n)} />}
         <details className="facts">
           <summary>
             {source}
