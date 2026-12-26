@@ -3,6 +3,7 @@ import { SUNAN, chapterOf, sayingOf, sunnahByNumber, sunnahNumber } from '../../
 import { SUNNAH_CLIPS } from '../../core/seerah';
 import { useStore } from '../../data/store';
 import { ClipCard } from '../Clip';
+import { Points } from '../Learn';
 import { Screen, usePageColor, useShow, useTitle } from '../common';
 import { back, go } from '../router';
 import { Scene, SceneTop } from '../Scene';
@@ -56,6 +57,7 @@ export function SunnahPage({ n }: { n: number }) {
             <b>{s.practice}</b>
           </div>
         )}
+        {SUNNAH_CLIPS[s.id]?.points && <Points points={SUNNAH_CLIPS[s.id].points!} />}
         {SUNNAH_CLIPS[s.id] && <ClipCard clip={SUNNAH_CLIPS[s.id]} scene={sunnahScene(n)} />}
         <details className="facts">
           <summary>

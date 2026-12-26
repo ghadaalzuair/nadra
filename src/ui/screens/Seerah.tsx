@@ -1,20 +1,21 @@
-import { KNOW, LIVE, isLive, knowPartOf, nextItem, seerahItem, type SeerahItem } from '../../core/seerah';
+import { KNOW, LIVE, WORSHIP, listPath, nextItem, quotesOf, seerahItem, type SeerahItem, type SeerahPart } from '../../core/seerah';
 import { ClipCard } from '../Clip';
+import { MapCard, Points } from '../Learn';
 import { Nav, Screen, usePageColor, useShow, useTitle } from '../common';
 import { back } from '../router';
 import { Scene, SceneTop } from '../Scene';
 import type { SceneName } from '../scenes';
 import { NotFound } from './NotFound';
 
-const countLabel = (n: number) => (n === 1 ? 'مادة واحدة' : n === 2 ? 'مادتان' : n <= 10 ? `${n} مواد` : `${n} مادة`);
+export const countLabel = (n: number) => (n === 1 ? 'مادة واحدة' : n === 2 ? 'مادتان' : n <= 10 ? `${n} مواد` : `${n} مادة`);
 
-function ItemRow({ i }: { i: SeerahItem }) {
+export function ItemRow({ i }: { i: SeerahItem }) {
   return (
     <a href={`#/sira/item/${i.id}`} className="lib-row">
       <Scene name={i.scene as SceneName} className="thumb" />
       <span className="lib-t">
         <b>{i.title}</b>
-        <small className="one-line">{i.texts[0].v}</small>
+        <small className="one-line">{i.points[0].replaceAll('**', '')}</small>
       </span>
     </a>
   );
@@ -55,15 +56,17 @@ export function SiraKnow() {
   );
 }
 
-export function KnowPart({ n }: { n: number }) {
-  const p = KNOW[n];
+export const KnowPart = ({ n }: { n: number }) => <Part p={KNOW[n]} up="/sira/know" />;
+export const WorshipPart = ({ n }: { n: number }) => <Part p={WORSHIP[n]} up="/sira/follow" />;
+
+function Part({ p, up }: { p?: SeerahPart; up: string }) {
   usePageColor('#FFFFFF');
   useTitle(p?.title ?? '');
   if (!p?.items.length) return <NotFound />;
   return (
     <Screen>
       <SceneTop name={p.scene as SceneName}>
-        <button type="button" className="pill" onClick={() => back('/sira/know')}>
+        <button type="button" className="pill" onClick={() => back(up)}>
           رجوع
         </button>
       </SceneTop>
@@ -119,29 +122,37 @@ export function SeerahPage({ id }: { id: string }) {
   const show = useShow();
   if (!i) return <NotFound />;
   const next = nextItem(i);
-  const places = i.texts.filter((t, k) => i.texts.findIndex((x) => x.u === t.u) === k);
+  const refs = [...i.texts, ...(i.map?.src ?? [])];
+  const places = refs.filter((t, k) => refs.findIndex((x) => x.u === t.u) === k);
   return (
     <Screen>
       <SceneTop name={i.scene as SceneName}>
-        <button type="button" className="pill" onClick={() => back(isLive(i) ? '/sira/live' : `/sira/know/${knowPartOf(i)}`)}>
+        <button type="button" className="pill" onClick={() => back(listPath(i))}>
           رجوع
         </button>
       </SceneTop>
       <div className="pad grow" style={{ paddingTop: 20, paddingBottom: 30 }}>
         <h1 className="h-head">{i.title}</h1>
-        {i.texts.map((t) => (
-          <p key={t.v} className="act">
-            {show(t.v)}
-          </p>
+        <Points points={i.points} />
+        {quotesOf(i).map((q) => (
+          <blockquote key={q} className="quote">
+            {show(q)}
+          </blockquote>
         ))}
-        <ClipCard clip={i.clip} scene={i.scene as SceneName} />
+        {i.map && <MapCard map={i.map} />}
+        {i.clip && <ClipCard clip={i.clip} scene={i.scene as SceneName} />}
         <details className="facts">
           <summary>
-            ابن القيم، زاد المعاد
-            <span>الموضع</span>
+            نص الكتاب ومصدره
+            <span>افتح</span>
           </summary>
+          <div className="book-text">
+            {i.texts.map((t) => (
+              <p key={t.v}>{show(t.v)}</p>
+            ))}
+          </div>
           <div className="src-row">
-            <span className="muted">افتح الموضع</span>
+            <span className="muted">زاد المعاد لابن القيم</span>
             <span className="src-val">
               {places.map((t) => (
                 <a key={t.u} href={`https://shamela.ws/book/${t.u}`} target="_blank" rel="noopener noreferrer" style={{ marginInlineStart: 14 }}>
@@ -151,7 +162,7 @@ export function SeerahPage({ id }: { id: string }) {
             </span>
           </div>
           <p className="muted" style={{ margin: '12px 0 16px', fontSize: 13.5, lineHeight: 1.7 }}>
-            لم يراجعه مختص بعد. النص منقول بلفظه من طبعة عطاءات العلم، وطوبق على نسختها الرقمية.
+            لم يراجعه مختص بعد. نص الكتاب منقول بلفظه من طبعة عطاءات العلم، وطوبق على نسختها الرقمية. ما فوقه رتّبناه نحن من الكتاب{i.clip ? ' ومن شرح الشيخ' : ''}، وليس بلفظهما.
           </p>
         </details>
         {next && (

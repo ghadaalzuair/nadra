@@ -1,18 +1,19 @@
 import { useState } from 'react';
 import muhammad from '../../assets/muhammad-white-for-red.svg';
 import { CHAPTERS, SUNAN, SUNNAH_PENDING, searchSunan, sunnahNumber, type Sunnah } from '../../core/sunnah';
-import { LIVE_ITEMS } from '../../core/seerah';
+import { LIVE_ITEMS, WORSHIP, searchWorship } from '../../core/seerah';
 import { Nav, Screen, usePageColor, useTitle } from '../common';
 import { back } from '../router';
 import { Scene, SceneTop } from '../Scene';
 import type { SceneName } from '../scenes';
 import { CHAPTER_SCENES, sunnahScene } from '../sunnahScenes';
 import { NotFound } from './NotFound';
+import { ItemRow, countLabel } from './Seerah';
 
 const itemsLabel = (n: number) => (n === 2 ? 'سنّتان' : n <= 10 ? `${n} سنن` : `${n} سنّة`);
 
 const DOORS: { href: string; scene: SceneName; title: string; text: string }[] = [
-  { href: '#/sira/follow', scene: 'hdy13', title: 'أقتدي به', text: `هديه في يومه وأحواله، ${itemsLabel(SUNAN.length)}` },
+  { href: '#/sira/follow', scene: 'hdy13', title: 'أقتدي به', text: `هديه في يومه وأحواله، ثم وضوؤه وصلاته وسائر عبادته` },
   { href: '#/sira/know', scene: 'KHS', title: 'أعرفه', text: 'اسمه ونسبه، أهل بيته، أخلاقه، وأصحابه' },
   { href: '#/sira/live', scene: 'SRH', title: 'أعيش معه', text: `${LIVE_ITEMS.length} حدثًا بترتيبها، من مولده إلى حجة الوداع` },
 ];
@@ -60,6 +61,7 @@ export function SiraFollow() {
   useTitle('أقتدي به');
   const [q, setQ] = useState('');
   const found = q.trim() ? searchSunan(q) : null;
+  const worship = q.trim() ? searchWorship(q) : [];
   return (
     <Screen>
       <div className="pad" style={{ paddingTop: 30 }}>
@@ -67,12 +69,19 @@ export function SiraFollow() {
           رجوع
         </button>
         <h1 className="h-head">في أي حال أنت؟</h1>
-        <input type="search" className="search" style={{ marginTop: 12 }} aria-label="ابحث بالحال" placeholder="مثال: النوم، السفر، الكرب" value={q} onChange={(e) => setQ(e.target.value)} autoComplete="off" enterKeyHint="search" />
+        <input type="search" className="search" style={{ marginTop: 12 }} aria-label="ابحث بالحال" placeholder="مثال: النوم، السفر، الصلاة" value={q} onChange={(e) => setQ(e.target.value)} autoComplete="off" enterKeyHint="search" />
       </div>
       <div className="pad grow" style={{ paddingTop: 18, paddingBottom: 24 }}>
         {found ? (
-          found.length ? (
-            found.map((s) => <SunnahRow key={s.id} s={s} />)
+          found.length || worship.length ? (
+            <>
+              {found.map((s) => (
+                <SunnahRow key={s.id} s={s} />
+              ))}
+              {worship.map((i) => (
+                <ItemRow key={i.id} i={i} />
+              ))}
+            </>
           ) : (
             <p className="muted" style={{ margin: 0, fontSize: 15.5, lineHeight: 1.8 }}>
               لا توجد سنّة بهذه الكلمة هنا بعد. جرّب كلمة أقصر، مثل: نوم، طعام، سفر.
@@ -80,7 +89,20 @@ export function SiraFollow() {
           )
         ) : (
           <>
+            <h2 className="day-h" style={{ marginTop: 6 }}>
+              في يومه
+            </h2>
             <ChapterTiles />
+            <h2 className="day-h">في عبادته</h2>
+            <div className="tiles">
+              {WORSHIP.map((p, i) => (
+                <a key={p.title} href={`#/sira/worship/${i}`} className="tile">
+                  <Scene name={p.scene as SceneName} className="tile-scene" />
+                  <b>{p.title}</b>
+                  <small>{countLabel(p.items.length)}</small>
+                </a>
+              ))}
+            </div>
             <p className="muted" style={{ margin: '24px 0 0', fontSize: 14, lineHeight: 1.8 }}>
               لم يُجمع بعد: {SUNNAH_PENDING.join('، ')}.
             </p>

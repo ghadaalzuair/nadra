@@ -4,7 +4,7 @@
 import raw from '../content/sunnah.json';
 import type { Hadith } from './content';
 import { hashText } from './model';
-import { normalizeForSearch, segment, wordCount } from './text';
+import { normalizeForSearch, searchWords, segment, wordCount } from './text';
 
 export interface SunnahText {
   k: string;
@@ -85,10 +85,7 @@ export function sunnahOfWeek(now: Date): Sunnah {
 
 /** بحث بالحال، بلا تشكيل ولا «ال». */
 export function searchSunan(q: string): Sunnah[] {
-  const parts = normalizeForSearch(q)
-    .split(' ')
-    .filter(Boolean)
-    .map((w) => (w.length > 4 ? w.replace(/^(وال|بال|لل|ال)/, '') : w));
+  const parts = searchWords(q);
   return SUNAN.map((s) => {
     const head = normalizeForSearch(`${s.title} ${CHAPTERS[chapterOf(s)].title}`);
     const all = `${head} ${normalizeForSearch([...s.texts.map((t) => `${t.k} ${t.v}`), s.practice, ...s.facts.map((f) => f[1])].join(' '))}`;

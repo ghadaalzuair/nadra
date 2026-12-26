@@ -1,7 +1,9 @@
 // «أعرفه» و«أعيش معه»: نصوص من زاد المعاد، ومعها موضع شرحها في دروس المسجد الحرام.
+// الخلاصات والخرائط من صياغتنا، وما بين ** ** هو المهم.
 // المقطع موضع بداية ونهاية في درس على يوتيوب. لا ننسخ المقطع ولا نرفعه.
 
 import raw from '../content/seerah.json';
+import { normalizeForSearch, searchWords } from './text';
 
 export interface Clip {
   v: string;
@@ -9,6 +11,33 @@ export interface Clip {
   to: number;
   lesson: number;
   about: string;
+  /** خلاصة مقاطع السنن. خلاصة المواد الأخرى في المادة نفسها. */
+  points?: string[];
+}
+
+/** t العنوان، s شرح قصير، w الزمن أو المكان في خط الأحداث، n العدد في الأعمدة. */
+export interface MapNode {
+  t: string;
+  s?: string;
+  w?: string;
+  n?: number;
+  /** الأهم بين الأسماء. */
+  hi?: boolean;
+  /** عنوان مجموعة يبدأ عند هذا العنصر. */
+  g?: string;
+}
+
+export interface ConceptMap {
+  kind: 'tree' | 'line' | 'steps' | 'chain' | 'bars' | 'cards' | 'names';
+  title: string;
+  root?: string;
+  stats?: { n: number; t: string }[];
+  /** الترتيب مقصود، فتظهر أرقامه. */
+  ordered?: boolean;
+  /** خلاف أو تنبيه يُذكر تحت الرسم. */
+  note?: string;
+  items: MapNode[];
+  src: { p: string; u: string }[];
 }
 
 export interface SeerahItem {
@@ -17,7 +46,10 @@ export interface SeerahItem {
   scene: string;
   /** v النص، p موضعه في الكتاب، u مساره في الشاملة. */
   texts: { v: string; p: string; u: string }[];
-  clip: Clip;
+  points: string[];
+  map?: ConceptMap;
+  /** بلا مقطع إن لم نصل إلى تفريغ الدرس. */
+  clip?: Clip;
 }
 
 export interface SeerahPart {
@@ -30,26 +62,56 @@ const file = raw as unknown as {
   series: { title: string; by: string; place: string; list: string };
   know: SeerahPart[];
   live: SeerahPart[];
+  worship: SeerahPart[];
   sunan: Record<string, Clip>;
 };
 
 export const SERIES = file.series;
 export const KNOW = file.know;
 export const LIVE = file.live;
+/** عباداته ﷺ، تُعرض مع السنن في «أقتدي به». */
+export const WORSHIP = file.worship;
 export const SUNNAH_CLIPS = file.sunan;
 
 const itemsOf = (parts: SeerahPart[]) => parts.flatMap((p) => p.items);
 export const KNOW_ITEMS = itemsOf(KNOW);
 export const LIVE_ITEMS = itemsOf(LIVE);
+export const WORSHIP_ITEMS = itemsOf(WORSHIP);
+const ALL = [...KNOW_ITEMS, ...LIVE_ITEMS, ...WORSHIP_ITEMS];
 
-export const seerahItem = (id: string) => [...KNOW_ITEMS, ...LIVE_ITEMS].find((i) => i.id === id);
+export const seerahItem = (id: string) => ALL.find((i) => i.id === id);
 export const isLive = (i: SeerahItem) => i.id.startsWith('LIV');
-export const knowPartOf = (i: SeerahItem) => KNOW.findIndex((p) => p.items.includes(i));
+const partIn = (parts: SeerahPart[], i: SeerahItem) => parts.findIndex((p) => p.items.includes(i));
 
-/** التالي بالترتيب: في «أعيش معه» بترتيب الأحداث، وفي «أعرفه» داخل الباب نفسه. */
+/** الصفحة التي فيها المادة. */
+export function listPath(i: SeerahItem): string {
+  if (isLive(i)) return '/sira/live';
+  const w = partIn(WORSHIP, i);
+  return w >= 0 ? `/sira/worship/${w}` : `/sira/know/${partIn(KNOW, i)}`;
+}
+
+/** التالي بالترتيب: في «أعيش معه» بترتيب الأحداث، وفي غيره داخل الباب نفسه. */
 export function nextItem(i: SeerahItem): SeerahItem | undefined {
-  const list = isLive(i) ? LIVE_ITEMS : KNOW[knowPartOf(i)].items;
+  const list = isLive(i) ? LIVE_ITEMS : [...KNOW, ...WORSHIP].find((p) => p.items.includes(i))!.items;
   return list[list.indexOf(i) + 1];
+}
+
+/** الذكر والحديث داخل النص: ما بين «» من أربع كلمات فأكثر. */
+export const quotesOf = (i: SeerahItem) =>
+  i.texts.flatMap((t) => [...t.v.matchAll(/«([^»]+)»/g)].map((m) => m[1])).filter((q) => q.split(' ').length > 3);
+
+/** يقسم النقطة عند ** **: المواضع الفردية هي المهم. */
+export const boldParts = (s: string) => s.split('**');
+
+/** بحث في العبادات بالكلمة، بلا تشكيل ولا «ال». */
+export function searchWorship(q: string): SeerahItem[] {
+  const words = searchWords(q);
+  return WORSHIP.flatMap((p) =>
+    p.items.filter((i) => {
+      const all = normalizeForSearch([p.title, i.title, ...i.texts.map((t) => t.v), ...i.points].join(' ').replaceAll('**', ''));
+      return words.every((w) => all.includes(w));
+    }),
+  );
 }
 
 /** controls=0 يخفي شريط الدرس الكامل، فلا يظهر إلا المقطع. */

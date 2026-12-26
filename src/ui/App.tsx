@@ -11,7 +11,7 @@ import { Mine } from './screens/Mine';
 import { NotFound } from './screens/NotFound';
 import { Reminder } from './screens/Reminder';
 import { Review } from './screens/Review';
-import { KnowPart, SeerahPage, SiraKnow, SiraLive } from './screens/Seerah';
+import { KnowPart, SeerahPage, SiraKnow, SiraLive, WorshipPart } from './screens/Seerah';
 import { Settings } from './screens/Settings';
 import { SiraFollow, SiraHome, SunnahChapter } from './screens/Sira';
 import { Source } from './screens/Source';
@@ -51,6 +51,7 @@ export function App() {
   let m;
   if ((m = match('/sira/follow/:c', route))) return <SunnahChapter c={Number(m.c)} />;
   if ((m = match('/sira/know/:n', route))) return <KnowPart n={Number(m.n)} />;
+  if ((m = match('/sira/worship/:n', route))) return <WorshipPart n={Number(m.n)} />;
   if ((m = match('/sira/item/:id', route))) return <SeerahPage key={m.id} id={m.id} />;
   if ((m = match('/sunnah/:n', route))) return <SunnahPage key={m.n} n={Number(m.n)} />;
   if ((m = match('/h/:n/source', route))) return <Source n={Number(m.n)} />;

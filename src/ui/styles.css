@@ -293,3 +293,66 @@ h2.h-head { font-size: 20px; }
 .clip-len { position: absolute; inset-inline-end: 12px; bottom: 12px; padding: 2px 10px; border-radius: 99px; background: #fff; color: var(--ink); font: 600 13.5px/1.7 var(--ui); direction: ltr; }
 .clip b { font-size: 16px; font-weight: 600; }
 .clip small { font-size: 14px; }
+
+/* الخلاصة */
+.points { margin: 16px 0 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+.points li { font-size: 16.5px; line-height: 1.95; }
+.points b, .cmap small b { padding: 0 2px; border-radius: 5px; background: #fbe0d8; color: var(--red-dark); font-weight: 700; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.quote { margin: 20px 0 0; padding: 4px 16px 4px 0; border-inline-start: 4px solid var(--red); font-size: 18px; font-weight: 500; line-height: 2; }
+.book-text { border-top: 1px solid var(--line); padding: 10px 0 14px; }
+.book-text p { margin: 6px 0 0; line-height: 1.9; }
+
+/* خريطة المفاهيم */
+.cmap { margin: 26px 0 0; padding: 18px; border-radius: 22px; background: var(--pink); }
+.cmap figcaption { margin: 0 0 14px; font: 700 17px/1.6 var(--head); color: var(--red); }
+.cmap ul, .cmap ol { margin: 0; padding: 0; list-style: none; }
+.cmap strong { font-size: 15.5px; font-weight: 600; line-height: 1.7; }
+.cmap small { display: block; font-size: 14px; line-height: 1.7; color: var(--ink-2); }
+.cmap-root { width: fit-content; padding: 6px 16px; border-radius: 99px; background: var(--red); color: #fff; font: 600 15.5px/1.7 var(--ui); }
+.cmap-tree { margin-inline-start: 20px !important; padding-top: 10px !important; }
+.cmap-tree li { position: relative; margin-inline-start: 22px; padding: 5px 0; }
+.cmap-tree li > strong, .cmap-tree li > small { padding-inline: 14px; background: #fff; }
+.cmap-tree li > strong { display: block; padding-block: 8px; border-radius: 14px; }
+.cmap-tree li > strong:has(+ small) { padding-bottom: 0; border-radius: 14px 14px 0 0; }
+.cmap-tree li > small { padding-bottom: 9px; border-radius: 0 0 14px 14px; }
+.cmap-tree li::before { content: ''; position: absolute; inset-inline-start: -22px; top: -10px; bottom: 0; border-inline-start: 2px solid var(--red); }
+.cmap-tree li:last-child::before { bottom: auto; height: 36px; }
+.cmap-tree li::after { content: ''; position: absolute; inset-inline-start: -22px; top: 25px; width: 22px; border-top: 2px solid var(--red); }
+.cmap-line li, .cmap-steps li { position: relative; padding: 0 0 16px; padding-inline-start: 26px; }
+.cmap-line li:last-child, .cmap-steps li:last-child { padding-bottom: 0; }
+.cmap-line li::before { content: ''; position: absolute; inset-inline-start: 0; top: 7px; width: 13px; height: 13px; border-radius: 50%; background: var(--red); }
+.cmap-line li:not(:last-child)::after, .cmap-steps li:not(:last-child)::after { content: ''; position: absolute; inset-inline-start: 5.5px; top: 20px; bottom: -8px; border-inline-start: 2px solid var(--red); }
+.cmap-w { display: block; font-size: 14px; font-weight: 600; line-height: 1.8; color: var(--red); }
+.cmap-line strong { display: block; font-weight: 500; }
+.cmap-steps { counter-reset: step; }
+.cmap-steps li { counter-increment: step; padding-inline-start: 40px; }
+.cmap-steps li::before { content: counter(step); position: absolute; inset-inline-start: 0; top: 0; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--red); color: #fff; font: 600 14px/1 var(--ui); }
+.cmap-steps li:not(:last-child)::after { inset-inline-start: 13px; top: 28px; bottom: 0; }
+.cmap-chain { display: flex; flex-wrap: wrap; gap: 8px 0; }
+.cmap-chain li { display: flex; align-items: center; }
+.cmap-chain strong { padding: 4px 12px; border-radius: 99px; background: #fff; font-size: 15px; }
+.cmap-chain li:not(:last-child)::after { content: ''; width: 12px; border-top: 2px solid var(--red); }
+.cmap-bars { display: grid; gap: 14px; }
+.cmap-bar { display: flex; align-items: center; gap: 8px; margin: 4px 0; }
+.cmap-bar i { flex: none; max-width: calc(100% - 44px); min-width: 6px; height: 14px; border-radius: 4px; background: var(--red); }
+.cmap-bar em { font: 600 15px/1.4 var(--ui); }
+.cmap-note { margin: 16px 0 0; font-size: 14px; line-height: 1.8; color: var(--ink-2); }
+.cmap-stats { margin: 0 0 18px; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; text-align: center; }
+.cmap-stats dd { margin: 0; font: 700 30px/1.3 var(--head); color: var(--red); }
+.cmap-stats dt { font-size: 14px; color: var(--ink-2); }
+.cmap-stats div { display: flex; flex-direction: column; padding: 8px 0 10px; border-radius: 18px; background: var(--pink); }
+.cmap.cards { margin-top: 16px; padding: 0; background: none; }
+.cmap.cards figcaption { display: none; }
+.cmap-cards { counter-reset: card; display: grid; gap: 10px; }
+.cmap-cards li { counter-increment: card; position: relative; padding: 13px 18px; border: 1px solid var(--line); border-radius: 20px; }
+.cmap.ordered .cmap-cards li { padding-inline-start: 62px; }
+.cmap.ordered .cmap-cards li::before { content: counter(card); position: absolute; inset-inline-start: 14px; top: 14px; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--red); color: #fff; font: 700 16px/1 var(--head); }
+.cmap-cards strong { display: block; font: 700 18px/1.6 var(--head); }
+.cmap-cards small { font-size: 15.5px; line-height: 1.9; color: var(--ink); }
+.cmap-cards li.first { margin-top: 44px; }
+.cmap-g { position: absolute; inset-inline-start: 0; top: -40px; font: 700 16px/1.8 var(--head); color: var(--red); }
+.cmap-names { display: flex; flex-wrap: wrap; gap: 8px; }
+.cmap-names strong { display: block; padding: 5px 14px; border-radius: 99px; background: #fff; }
+.cmap-names .hi strong { background: var(--red); color: #fff; }
+.cmap.names .cmap-stats { justify-content: start; }
+.cmap.names .cmap-stats div { flex-direction: row; align-items: baseline; gap: 8px; padding: 0; }

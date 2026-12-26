@@ -117,3 +117,10 @@ export function hiddenAt(level: number, wordIndex: number): boolean {
 export function wordCount(text: string): number {
   return tokenize(text).filter(isWord).length;
 }
+
+/** كلمات البحث، بلا «ال» في أول الكلمة الطويلة. */
+export const searchWords = (q: string) =>
+  normalizeForSearch(q)
+    .split(' ')
+    .filter(Boolean)
+    .map((w) => (w.length > 4 ? w.replace(/^(وال|بال|لل|ال)/, '') : w));
