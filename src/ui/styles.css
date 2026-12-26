@@ -199,12 +199,6 @@ h2.h-head { font-size: 20px; }
 .time-own { min-height: 60px; padding: 0 14px; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .time-own input { min-height: 44px; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; color: var(--ink); font: 400 16px var(--ui); padding: 0 10px; }
 
-/* الخاطرة */
-.reflect-area {
-  flex-grow: 1; min-height: 180px; resize: none; border: 1.5px solid var(--line); border-radius: 22px; background: #fff; padding: 16px 18px;
-  font: 400 16px/1.85 var(--ui); color: var(--ink); width: 100%;
-}
-
 /* المراجعة */
 .review-title { font-size: 30px; overflow-wrap: anywhere; }
 .grade {

@@ -100,11 +100,6 @@ await shot('05-review-3-done');
 await open('/h/13/source');
 await shot('06-source');
 
-// 07 الخاطرة
-await seed({ items: [item(13, { card: emptyCard(new Date(Date.now() + 864e5).toISOString()) })], settings: settings() });
-await open('/reflect/13?first=0');
-await shot('07-reflection');
-
 // 08 المكتبة
 await seed({
   items: [item(1), item(3), item(7), item(13, { status: 'learning', card: null, memorizedAt: null, progress: { segment: 0, level: 1 } })],

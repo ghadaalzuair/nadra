@@ -23,7 +23,7 @@ export function Mine() {
 
   const backup = () => {
     saveBackup(data);
-    setMsg('حُفظت النسخة في ملف على جهازك. احتفظ به في مكان آمن، ففيه خواطرك.');
+    setMsg('حُفظت النسخة في ملف على جهازك. احتفظ به في مكان آمن، ففيه بياناتك كلها.');
   };
 
   return (
@@ -52,18 +52,14 @@ export function Mine() {
             </span>
           </div>
         ))}
-        <h2 style={{ margin: '28px 0 8px', fontSize: 16, fontWeight: 600, color: 'var(--red)' }}>آخر خاطرة</h2>
-        {last ? (
+        {last && (
           <>
+            <h2 style={{ margin: '28px 0 8px', fontSize: 16, fontWeight: 600, color: 'var(--red)' }}>آخر ما كتبته</h2>
             <p style={{ margin: 0, fontSize: 16, lineHeight: 1.8, whiteSpace: 'pre-line', overflowWrap: 'anywhere' }}>{last.text}</p>
             <p style={{ margin: '4px 0 0', fontSize: 14 }} className="muted">
               {textById(last.hid)?.shortName ?? SUNAN.find((s) => s.id === last.hid)?.title}، {ago(last.at, new Date())}
             </p>
           </>
-        ) : (
-          <p style={{ margin: 0, fontSize: 15.5, lineHeight: 1.8 }} className="muted">
-            لم تكتب خاطرة بعد. تكتبها بعد الحفظ أو من صفحة أي سنّة، ولا يراها غيرك.
-          </p>
         )}
         <div style={{ flexGrow: 1, minHeight: 24 }} />
         {msg && (

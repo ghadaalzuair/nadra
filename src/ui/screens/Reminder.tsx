@@ -14,7 +14,7 @@ const TIMES: [string, string][] = [
   ['المساء', '21:00'],
 ];
 
-export function Reminder({ first, fromSettings }: { first: boolean; fromSettings: boolean }) {
+export function Reminder({ fromSettings }: { fromSettings: boolean }) {
   usePageColor('#FFFFFF');
   useTitle('التذكير');
   const { data, updateSettings } = useStore();
@@ -79,11 +79,6 @@ export function Reminder({ first, fromSettings }: { first: boolean; fromSettings
         )}
       </SceneTop>
       <div className="pad" style={{ paddingTop: 20, paddingBottom: 30, display: 'flex', flexDirection: 'column', flexGrow: 1 }}>
-        {first && (
-          <p style={{ margin: '0 0 4px', fontSize: 15, lineHeight: 1.8 }} className="muted">
-            حفظت أول حديث.
-          </p>
-        )}
         <h1 className="h-head">
           {fromSettings ? 'متى نذكّرك بالمراجعة؟' : 'متى نذكّرك بمراجعته؟'}
         </h1>

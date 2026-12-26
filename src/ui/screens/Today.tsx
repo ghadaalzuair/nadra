@@ -1,6 +1,6 @@
-import { minutesLabel, weekday } from '../../core/arabic';
+import { minutesLabel, weekday, whenDue } from '../../core/arabic';
 import { hadithById } from '../../core/content';
-import { MEMORIZABLE, textById } from '../../core/memorizable';
+import { MEMORIZABLE, textById, textByN } from '../../core/memorizable';
 import { isSaying, sunnahNumber, sunnahOfWeek } from '../../core/sunnah';
 import { planToday } from '../../core/plan';
 import { useStore, writeSession } from '../../data/store';
@@ -11,7 +11,7 @@ import { sceneOf } from '../scenes';
 import { sunnahScene } from '../sunnahScenes';
 import { ChapterTiles } from './Sira';
 
-export function Today() {
+export function Today({ saved }: { saved?: number }) {
   usePageColor('#FFFFFF');
   useTitle('اليوم');
   const { data, ackTextChange } = useStore();
@@ -20,6 +20,8 @@ export function Today() {
   const plan = planToday(data.items, MEMORIZABLE, data.settings.pace, now);
   const n = plan.reviews.length;
   const week = sunnahOfWeek(now);
+  const done = saved ? textByN(saved) : undefined;
+  const doneDue = done && data.items.find((i) => i.hid === done.id)?.card?.due;
   const learnedAny = data.items.some((i) => i.status === 'review');
 
   const startReview = () => {
@@ -31,6 +33,11 @@ export function Today() {
   return (
     <Screen>
       <div className="pad grow" style={{ paddingTop: 34, paddingBottom: 30 }}>
+        {done && doneDue && (
+          <p className="status-msg" role="status">
+            حفظت «{done.shortName}». موعد مراجعته {whenDue(doneDue, now)}.
+          </p>
+        )}
         {changes.map((i) => {
           const h = hadithById(i.hid)!;
           const tc = i.textChange!;

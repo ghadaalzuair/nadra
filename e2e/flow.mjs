@@ -1,5 +1,5 @@
 // تجربة الاستخدام كاملًا في متصفح حقيقي بمقاس الجوال:
-// أول فتح ← حفظ أول حديث ← الخاطرة ← التذكير ← مراجعة الغد ← النسخ والحذف والاسترجاع ← بلا إنترنت.
+// أول فتح ← حفظ أول حديث ← التذكير ← مراجعة الغد ← النسخ والحذف والاسترجاع ← بلا إنترنت.
 // التشغيل: node e2e/flow.mjs [رابط]
 import { chromium } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
@@ -52,9 +52,9 @@ step('صفحة المصدر وتنبيه «لم يراجعه مختص بعد»')
 // 3. الحفظ أربع خطوات لكل مقطع
 await btn('احفظ هذا الحديث').click();
 let guard = 0;
-while (!page.url().includes('/reflect/') && guard++ < 200) {
+while (!page.url().includes('/today?saved=') && guard++ < 200) {
   await btn('أخفِ كلمات أكثر').or(btn('تذكّرته كاملًا')).or(btn('احفظها')).first().waitFor();
-  if (page.url().includes('/reflect/')) break;
+  if (page.url().includes('/today?saved=')) break;
   if (await btn('أخفِ كلمات أكثر').isVisible()) {
     await btn('أخفِ كلمات أكثر').click();
   } else {
@@ -68,17 +68,29 @@ while (!page.url().includes('/reflect/') && guard++ < 200) {
   }
   await page.waitForTimeout(120);
 }
-assert.ok(page.url().includes('/reflect/1'));
+assert.ok(page.url().includes('/today?saved=1'));
 await page.getByText('موعد مراجعته غدًا').waitFor();
 step('الحفظ بخطواته الأربع، ثم «موعد مراجعته غدًا»');
 
-// 4. الخاطرة
-await page.getByLabel('خاطرتك، ولا يراها غيرك').fill('أصحّح نيتي قبل عملي.');
-await btn('احفظها').click();
-step('الخاطرة حُفظت');
+// 4. لا أسئلة ولا مربعات كتابة بعد الحفظ
+assert.equal(await page.locator('textarea').count(), 0);
+await page.goto(BASE + '#/sunnah/1');
+await page.getByRole('heading', { level: 1 }).waitFor();
+assert.equal(await page.locator('textarea').count(), 0);
+step('لا مربعات كتابة بعد الحفظ ولا في صفحة السنّة');
+// خاطرة من نسخة سابقة تبقى في البيانات
+await page.evaluate(async () => {
+  const db = await new Promise((res) => { const r = indexedDB.open('nadra', 1); r.onsuccess = () => res(r.result); });
+  const [hid] = await new Promise((res) => { const r = db.transaction('items').objectStore('items').getAllKeys(); r.onsuccess = () => res(r.result); });
+  const tx = db.transaction('reflections', 'readwrite');
+  tx.objectStore('reflections').add({ hid, text: 'أصحّح نيتي قبل عملي.', prompt: '', at: new Date().toISOString() });
+  await new Promise((r) => (tx.oncomplete = r));
+  db.close();
+});
+await page.reload();
 
-// 5. التذكير بعد أول حديث، وملف التقويم
-await page.getByText('حفظت أول حديث.').waitFor();
+// 5. التذكير من الإعدادات، وملف التقويم
+await page.goto(BASE + '#/reminder?from=settings');
 await page.getByRole('button', { name: /^الصباح/ }).click();
 await btn('15').click();
 const dl = page.waitForEvent('download');
@@ -87,7 +99,7 @@ const ics = await readFile(await (await dl).path(), 'utf8');
 assert.ok(ics.includes('RRULE:FREQ=DAILY') && ics.includes('T060000'));
 await page.getByText(/نذكّرك غدًا، 6:00 ص/).waitFor();
 step('«ذكّرني» ينزّل ملف تقويم يومي في 6:00 ص');
-await btn('إلى صفحة اليوم').click();
+await page.goto(BASE + '#/today');
 await page.getByText('احفظ من حديثه').waitFor();
 assert.equal(await page.getByRole('button', { name: /ابدأ المراجعة/ }).count(), 0);
 step('اليوم: لا مراجعة اليوم، والحديث التالي معروض');

@@ -164,7 +164,7 @@ export function Settings() {
         <p style={{ margin: 0, fontSize: 15, lineHeight: 1.8 }} className="muted">
           كل شيء محفوظ في جوالك فقط.
         </p>
-        <button type="button" className="row-btn" onClick={() => { saveBackup(data); setDataMsg('حُفظت النسخة في ملف على جهازك. احتفظ به في مكان آمن، ففيه خواطرك.'); }}>
+        <button type="button" className="row-btn" onClick={() => { saveBackup(data); setDataMsg('حُفظت النسخة في ملف على جهازك. احتفظ به في مكان آمن، ففيه بياناتك كلها.'); }}>
           حفظ نسخة احتياطية
         </button>
         <button type="button" className="row-btn" onClick={() => fileRef.current?.click()}>
@@ -173,7 +173,7 @@ export function Settings() {
         <input ref={fileRef} type="file" accept="application/json,.json" className="sr-only" tabIndex={-1} aria-hidden="true" onChange={(e) => pickFile(e.target.files?.[0])} />
         {pending && (
           <div className="note">
-            <p style={{ margin: 0 }}>سيحل ما في الملف محل بياناتك الحالية: حفظك ومراجعاتك وخواطرك.</p>
+            <p style={{ margin: 0 }}>سيحل ما في الملف محل بياناتك الحالية: حفظك ومراجعاتك.</p>
             <div className="two">
               <button type="button" className="btn" style={{ minHeight: 48, fontSize: 15 }} onClick={doRestore}>
                 استرجعها
@@ -194,7 +194,7 @@ export function Settings() {
         </button>
         {del && (
           <div className="note">
-            <p style={{ margin: 0 }}>سيُحذف حفظك ومراجعاتك وخواطرك، ولا يمكن استرجاعها إلا من نسخة احتياطية.</p>
+            <p style={{ margin: 0 }}>سيُحذف حفظك ومراجعاتك، ولا يمكن استرجاعها إلا من نسخة احتياطية.</p>
             <div className="two">
               <button type="button" className="btn" style={{ minHeight: 48, fontSize: 15 }} onClick={() => setDel(false)}>
                 أبقِ بياناتي

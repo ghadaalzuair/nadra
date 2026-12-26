@@ -9,7 +9,6 @@ import { Library } from './screens/Library';
 import { Memorize } from './screens/Memorize';
 import { Mine } from './screens/Mine';
 import { NotFound } from './screens/NotFound';
-import { Reflect } from './screens/Reflect';
 import { Reminder } from './screens/Reminder';
 import { Review } from './screens/Review';
 import { KnowPart, SeerahPage, SiraKnow, SiraLive } from './screens/Seerah';
@@ -35,7 +34,7 @@ export function App() {
 
   if (route === '/' || route === '') return started ? <Today /> : <Welcome />;
   if (route === '/welcome') return <Welcome />;
-  if (route === '/today') return <Today />;
+  if (route === '/today') return <Today saved={Number(q.get('saved'))} />;
   if (route === '/sira') return <SiraHome />;
   if (route === '/sira/follow') return <SiraFollow />;
   if (route === '/sira/know') return <SiraKnow />;
@@ -45,7 +44,7 @@ export function App() {
   if (route === '/known') return <Known />;
   if (route === '/review') return <Review />;
   if (route === '/settings') return <Settings />;
-  if (route === '/reminder') return <Reminder first={q.get('first') === '1'} fromSettings={q.get('from') === 'settings'} />;
+  if (route === '/reminder') return <Reminder fromSettings={q.get('from') === 'settings'} />;
   if (route === '/about/sources') return <AboutSources />;
   if (route === '/about/privacy') return <AboutPrivacy />;
   if (route === '/about/contact') return <AboutContact />;
@@ -58,6 +57,5 @@ export function App() {
   if ((m = match('/h/:n', route))) return <HadithPage key={m.n} n={Number(m.n)} />;
   if ((m = match('/memorize/:n', route)))
     return <Memorize key={path} n={Number(m.n)} from={q.get('from')} startLevel={Math.min(3, Math.max(0, Number(q.get('start') ?? 0) || 0))} relearn={q.get('relearn') === '1'} />;
-  if ((m = match('/reflect/:n', route))) return <Reflect n={Number(m.n)} first={q.get('first') === '1'} />;
   return <NotFound />;
 }

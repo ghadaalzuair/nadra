@@ -78,10 +78,6 @@ export async function putItems(list: LearningItem[]) {
   await tx.done;
 }
 
-export async function addReflection(r: Reflection): Promise<number> {
-  return (await db()).add('reflections', r);
-}
-
 export async function saveSettings(s: Settings) {
   await (await db()).put('kv', s, 'settings');
 }

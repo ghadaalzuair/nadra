@@ -8,7 +8,6 @@ import { DEFAULT_SETTINGS, previousReviewAt, type LearningItem, type Settings, t
 import { cardAfterMemorizing, cardForKnown, review, type Choice, type ReviewEvent } from '../core/schedule';
 import * as DB from './db';
 
-export const REFLECTION_PROMPT = 'ما الذي ستعمل به من هذا الحديث اليوم؟';
 
 interface Store {
   ready: boolean;
@@ -19,7 +18,6 @@ interface Store {
   finishMemorizing: (hid: string) => Promise<{ firstTime: boolean; due: string | null }>;
   markKnown: (hids: string[]) => Promise<void>;
   applyReview: (hid: string, choice: Choice) => Promise<ReviewEvent>;
-  saveReflection: (hid: string, text: string, prompt?: string) => Promise<void>;
   updateSettings: (patch: Partial<Settings>) => Promise<Settings>;
   restore: (data: UserData) => Promise<void>;
   wipe: () => Promise<void>;
@@ -137,12 +135,6 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     return ev;
   };
 
-  const saveReflection = async (hid: string, text: string, prompt = REFLECTION_PROMPT) => {
-    const r = { hid, text, prompt, at: new Date().toISOString() };
-    const id = await DB.addReflection(r);
-    setData((d) => ({ ...d, reflections: [...d.reflections, { ...r, id }] }));
-  };
-
   const updateSettings = async (patch: Partial<Settings>) => {
     const s: Settings = {
       ...data.settings,
@@ -189,7 +181,6 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     finishMemorizing,
     markKnown,
     applyReview,
-    saveReflection,
     updateSettings,
     restore,
     wipe,

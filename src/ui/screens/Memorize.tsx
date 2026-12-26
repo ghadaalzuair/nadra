@@ -77,9 +77,9 @@ export function Memorize({ n, from, startLevel, relearn = false }: { n: number; 
     if (multi && !joining) return moveTo(segs.length, 3);
     if (from === 'review') return go('/review', { replace: true });
     const wasReview = it?.status === 'review';
-    const res = await finishMemorizing(h.id);
+    await finishMemorizing(h.id);
     if (wasReview) return go(isSaying(h.n) ? `/sunnah/${sunnahNumber(sunnahOfSaying(h.n)!)}` : `/h/${h.n}`, { replace: true });
-    go(`/reflect/${h.n}?first=${res.firstTime ? 1 : 0}`, { replace: true });
+    go(`/today?saved=${h.n}`, { replace: true });
   };
 
   const stop = () => go(from === 'review' ? '/review' : '/today', { replace: true });
