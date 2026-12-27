@@ -6,9 +6,9 @@ import type { SceneName } from './scenes';
 const PLAYER = 'https://www.youtube-nocookie.com';
 
 /** المقطع وحده: المشغّل بلا شريط الدرس الكامل، ويُغلق عند نهاية المقطع. لا يتصل بيوتيوب إلا بعد اللمس. */
-export function ClipCard({ clip, scene }: { clip: Clip; scene: SceneName }) {
+export function ClipCard({ clip, scene, small }: { clip: Clip; scene: SceneName; small?: boolean }) {
   const [on, setOn] = useState(false);
-  const { by, title } = seriesOf(clip);
+  const { by, title, unit = 'الدرس' } = seriesOf(clip);
   const [seen, setSeen] = useState(false);
   const frame = useRef<HTMLIFrameElement>(null);
 
@@ -32,7 +32,7 @@ export function ClipCard({ clip, scene }: { clip: Clip; scene: SceneName }) {
   }, [on, clip.to]);
 
   return (
-    <section className="clip" aria-label="مقطع الشرح">
+    <section className={small && !on ? 'clip clip-small' : 'clip'} aria-label="مقطع الشرح">
       {on ? (
         <iframe
           ref={frame}
@@ -56,7 +56,7 @@ export function ClipCard({ clip, scene }: { clip: Clip; scene: SceneName }) {
       )}
       <b>{clip.about}</b>
       <small className="muted">
-        {by}، {title}، الدرس {clip.lesson}
+        {by}، {title}، {unit} {clip.lesson}
       </small>
     </section>
   );

@@ -52,6 +52,8 @@ export interface SeerahItem {
   map?: ConceptMap;
   /** بلا مقطع إن لم نصل إلى تفريغ الدرس. */
   clip?: Clip;
+  /** مقطع ثانٍ للموضع نفسه، يظهر أصغر تحت الأول. */
+  more?: Clip;
 }
 
 export interface SeerahPart {
@@ -63,6 +65,8 @@ export interface SeerahPart {
 interface Series {
   title: string;
   by: string;
+  /** «الدرس» إن غاب. */
+  unit?: string;
 }
 
 const file = raw as unknown as {
@@ -79,6 +83,8 @@ const file = raw as unknown as {
 export const SERIES = file.series;
 export const OTHER_SERIES = Object.values(file.others);
 export const seriesOf = (c: Clip): Series => (c.series ? file.others[c.series] : SERIES);
+/** ضيف البودكاست مدرب لا شيخ، فلا نأخذ منه الخلاصة، بل من الكتاب. */
+export const byScholar = (c?: Clip) => !!c && !seriesOf(c).unit;
 export const bookOf = (u: string) => file.books[u.split('/')[0]];
 export const BOOKS = Object.values(file.books);
 export const KNOW = file.know;

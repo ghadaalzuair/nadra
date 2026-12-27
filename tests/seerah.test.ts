@@ -13,13 +13,13 @@ describe('أعرفه وأعيش معه', () => {
       expect(i.texts.length).toBeGreaterThan(0);
       for (const t of i.texts) {
         expect(bookOf(t.u)).toBeTruthy();
-        expect(t.p).toMatch(/^(زاد المعاد [123]\/|مختصر الشمائل |صحيح (مسلم|البخاري) \d\/)\d+$/);
+        expect(t.p).toMatch(/^(زاد المعاد [123]\/|مختصر الشمائل |صحيح (مسلم|البخاري) \d\/|سنن (أبي داود|الترمذي|ابن ماجه) \d\/|مسند أحمد \d+\/|البحر المحيط \d\/)\d+$/);
         expect(t.v).not.toMatch(/صلى الله عليه وسلم|¬/);
       }
     }
   });
   it('المقاطع قصيرة، ولها بداية قبل نهايتها', () => {
-    for (const c of [...all.flatMap((i) => i.clip ?? []), ...Object.values(SUNNAH_CLIPS)]) {
+    for (const c of [...all.flatMap((i) => [i.clip ?? [], i.more ?? []].flat()), ...Object.values(SUNNAH_CLIPS)]) {
       expect(c.v).toMatch(/^[\w-]{11}$/);
       expect(seriesOf(c)).toBeTruthy();
       expect(c.to - c.from).toBeGreaterThan(20);

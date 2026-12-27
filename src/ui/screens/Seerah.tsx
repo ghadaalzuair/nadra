@@ -1,4 +1,4 @@
-import { KNOW, LIVE, WORSHIP, bookOf, listPath, nextItem, quotesOf, seerahItem, type SeerahItem, type SeerahPart } from '../../core/seerah';
+import { byScholar, KNOW, LIVE, WORSHIP, bookOf, listPath, nextItem, quotesOf, seerahItem, type SeerahItem, type SeerahPart } from '../../core/seerah';
 import { ClipCard } from '../Clip';
 import { MapCard, Points } from '../Learn';
 import { Back, Nav, Screen, usePageColor, useShow, useTitle } from '../common';
@@ -131,6 +131,7 @@ export function SeerahPage({ id }: { id: string }) {
         ))}
         {i.map && <MapCard map={i.map} />}
         {i.clip && <ClipCard clip={i.clip} scene={i.scene as SceneName} />}
+        {i.more && <ClipCard clip={i.more} scene={i.scene as SceneName} small />}
         <details className="facts">
           <summary>
             نص الكتاب ومصدره
@@ -152,7 +153,7 @@ export function SeerahPage({ id }: { id: string }) {
             </span>
           </div>
           <p className="muted" style={{ margin: '12px 0 16px', fontSize: 12.5, lineHeight: 1.7 }}>
-            لم يراجعه مختص بعد. النص منقول بلفظه من {books}، وطوبق على نسخته الرقمية. ما فوقه رتّبناه نحن من الكتاب{i.clip ? ' ومن شرح الشيخ' : ''}، وليس بلفظهما.
+            لم يراجعه مختص بعد. النص منقول بلفظه من {books}، وطوبق على نسخته الرقمية. ما فوقه رتّبناه نحن من الكتاب{byScholar(i.clip) ? ' ومن شرح الشيخ، وليس بلفظهما' : '، وليس بلفظه'}.
           </p>
         </details>
         {next && (
