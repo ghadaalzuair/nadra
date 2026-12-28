@@ -1,6 +1,7 @@
 import { hadithByN } from '../../core/content';
 import { useStore } from '../../data/store';
-import { Back, Screen, SearchLink, usePageColor, useShow, useTitle } from '../common';
+import { Back, usePageColor, useShow, useTitle } from '../common';
+import { LensScreen, SearchLink } from '../Find';
 import { back, go } from '../router';
 import { SceneTop } from '../Scene';
 import { sceneOf } from '../scenes';
@@ -22,7 +23,7 @@ export function HadithPage({ n }: { n: number }) {
   };
 
   return (
-    <Screen>
+    <LensScreen>
       <SceneTop name={sceneOf(h.n)}>
         <Back onClick={() => back('/library')} />
         <button type="button" className="pill" onClick={() => updateSettings({ diacritics: !marks })}>
@@ -93,6 +94,6 @@ export function HadithPage({ n }: { n: number }) {
           </button>
         </div>
       </div>
-    </Screen>
+    </LensScreen>
   );
 }

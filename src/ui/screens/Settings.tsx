@@ -5,7 +5,8 @@ import { FONT_MAX, FONT_MIN, readingSize, type Pace, type UserData } from '../..
 import { splitToken, tokenize } from '../../core/text';
 import { useStore } from '../../data/store';
 import { saveBackup, readBackupFile } from '../backup';
-import { Back, Screen, SearchLink, Switch, usePageColor, useShow, useTitle } from '../common';
+import { Back, Switch, usePageColor, useShow, useTitle } from '../common';
+import { LensScreen, SearchLink } from '../Find';
 import { deliverReminder } from '../reminder';
 import { back, go } from '../router';
 
@@ -88,7 +89,7 @@ export function Settings() {
   const setSize = (d: number) => updateSettings({ fontSize: Math.min(FONT_MAX, Math.max(FONT_MIN, s.fontSize + d)) });
 
   return (
-    <Screen>
+    <LensScreen>
       <div className="pad" style={{ paddingTop: 18 }}>
         <Back onClick={() => back('/mine')} />
         <SearchLink />
@@ -216,6 +217,6 @@ export function Settings() {
           راسلنا
         </a>
       </div>
-    </Screen>
+    </LensScreen>
   );
 }

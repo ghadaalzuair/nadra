@@ -3,7 +3,8 @@ import { formatTime, whenDue } from '../../core/arabic';
 import { firstDay } from '../../core/ics';
 import type { Pace } from '../../core/model';
 import { useStore } from '../../data/store';
-import { Screen, SearchLink, usePageColor, useTitle } from '../common';
+import { usePageColor, useTitle } from '../common';
+import { LensScreen, SearchLink } from '../Find';
 import { deliverReminder } from '../reminder';
 import { go } from '../router';
 import { SceneTop } from '../Scene';
@@ -43,7 +44,7 @@ export function Reminder({ fromSettings }: { fromSettings: boolean }) {
   if (end) {
     const startsIn = whenDue(firstDay(new Date(), time).toISOString(), new Date());
     return (
-      <Screen>
+      <LensScreen>
         <SceneTop name="moon" />
         <div className="pad" style={{ paddingTop: 24, paddingBottom: 40, display: 'flex', flexDirection: 'column', flexGrow: 1 }}>
           <div style={{ flexGrow: 1, display: 'flex', flexDirection: 'column', justifyContent: 'flex-start' }}>
@@ -65,12 +66,12 @@ export function Reminder({ fromSettings }: { fromSettings: boolean }) {
             {fromSettings ? 'رجوع إلى الإعدادات' : 'إلى «حفظي»'}
           </button>
         </div>
-      </Screen>
+      </LensScreen>
     );
   }
 
   return (
-    <Screen>
+    <LensScreen>
       <SceneTop name="moon">
         {fromSettings && (
           <button type="button" className="pill" onClick={leave}>
@@ -135,6 +136,6 @@ export function Reminder({ fromSettings }: { fromSettings: boolean }) {
           ليس الآن
         </button>
       </div>
-    </Screen>
+    </LensScreen>
   );
 }

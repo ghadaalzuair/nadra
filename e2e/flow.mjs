@@ -25,12 +25,12 @@ step('أول فتح يعرض صفحة البداية');
 // 2. «ابدأ» يفتح السيرة، ومن «حفظي» أول حديث
 await btn('ابدأ').click();
 await page.waitForURL(/#\/sira/);
-assert.equal(await page.getByRole('navigation').getByRole('link').count(), 4);
+assert.equal(await page.getByRole('navigation').getByRole('link').count(), 3);
 await page.getByRole('link', { name: 'حفظي', exact: true }).click();
 await page.getByRole('button', { name: /ابدأ أول حديث/ }).click();
 await page.getByRole('link', { name: /المصدر/ }).waitFor();
 assert.match(await page.url(), /#\/h\/1$/);
-step('ثلاثة أقسام وبحث، ومن «حفظي» الحديث الأول بلا أسئلة');
+step('ثلاثة أقسام، ومن «حفظي» الحديث الأول بلا أسئلة');
 
 // إخفاء التشكيل يعمل
 const textWith = await page.locator('p.hadith-text').innerText();
@@ -122,14 +122,14 @@ step('مراجعة الغد: كشف النص، «بطلاقة»، ثم يبتع�
 
 // 7. المكتبة والبحث بلا تشكيل
 await page.getByRole('link', { name: 'الأحاديث', exact: true }).click();
-await page.getByLabel('ابحث بكلمة تتذكرها، بلا تشكيل').fill('النصيحة');
-await page.getByRole('link', { name: /النصيحة/ }).waitFor();
-await page.getByLabel('ابحث بكلمة تتذكرها، بلا تشكيل').fill('السواك');
-await page.getByText('لم نجده في مجموعتنا').waitFor();
+await page.getByLabel('ابحث في الأحاديث').fill('النصيحة');
+await page.getByRole('link', { name: 'الحديث 7' }).waitFor();
+await page.getByLabel('ابحث في الأحاديث').fill('السواك');
+await page.getByRole('heading', { name: 'في السيرة' }).waitFor();
 await btn('امسح البحث').click();
 assert.equal(await page.locator('.lib-row').count(), 42);
 assert.equal((await page.locator('.lib-row').first().locator('.lib-s').innerText()).trim(), 'حُفظ');
-step('البحث بلا تشكيل، وحالة «لم نجده»، والمكتبة فيها 42 حديثًا');
+step('البحث بلا تشكيل، وما ليس في الأحاديث يظهر من السيرة، والمكتبة فيها 42 حديثًا');
 
 // 8. أحاديثي والنسخة الاحتياطية
 await page.getByRole('link', { name: 'حفظي', exact: true }).click();

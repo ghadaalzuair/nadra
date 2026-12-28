@@ -137,10 +137,10 @@ await shot('11-reminder-2-done-no');
 
 // 12 حديث غير موجود
 await open('/library');
-await page.getByLabel('ابحث بكلمة تتذكرها، بلا تشكيل').fill('السواك');
+await page.getByLabel('ابحث في الأحاديث').fill('زززز');
 await page.waitForTimeout(150);
 await shot('12-not-found');
-await page.getByLabel('ابحث بكلمة تتذكرها، بلا تشكيل').fill('');
+await page.getByLabel('ابحث في الأحاديث').fill('');
 
 // 13 الإعدادات
 await seed({ items: [item(1)], settings: settings() });

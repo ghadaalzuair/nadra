@@ -52,12 +52,19 @@ export function back(fallback: string) {
   else go(fallback, { replace: true });
 }
 
+/** كلمة البحث في عنوان الصفحة الحالية. */
+export const currentQuery = () => query(current()).get('q') ?? '';
+
 /** يحفظ كلمة البحث في عنوان الصفحة نفسها، فيعيدها زر الرجوع. */
-export function rememberQuery(path: string, q: string) {
-  if (current().split('?')[0] !== path) return;
+export function rememberQuery(q: string) {
+  const path = current();
+  const rest = query(path);
+  if ((rest.get('q') ?? '') === q.trim()) return;
+  if (q.trim()) rest.set('q', q.trim());
+  else rest.delete('q');
   const url = new URL(window.location.href);
-  url.hash = q.trim() ? `${path}?q=${encodeURIComponent(q.trim())}` : path;
-  if (url.href !== window.location.href) stamp(at, url);
+  url.hash = path.split('?')[0] + (rest.size ? `?${rest}` : '');
+  stamp(at, url);
 }
 
 export function match(pattern: string, path: string): Record<string, string> | null {

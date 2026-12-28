@@ -4,7 +4,8 @@ import { SUNNAH_CLIPS } from '../../core/seerah';
 import { useStore } from '../../data/store';
 import { ClipCard } from '../Clip';
 import { Points } from '../Learn';
-import { Back, Nav, Screen, usePageColor, useShow, useTitle } from '../common';
+import { Back, Nav, usePageColor, useShow, useTitle } from '../common';
+import { LensScreen, SearchLink } from '../Find';
 import { back, go } from '../router';
 import { Scene, SceneTop } from '../Scene';
 import { sunnahScene } from '../sunnahScenes';
@@ -28,9 +29,10 @@ export function SunnahPage({ n }: { n: number }) {
   };
 
   return (
-    <Screen>
+    <LensScreen>
       <SceneTop name={sunnahScene(n)}>
         <Back onClick={() => back(`/sira/follow/${chapterOf(s)}`)} />
+        <SearchLink />
       </SceneTop>
       <div className="pad grow" style={{ paddingTop: 20, paddingBottom: 30 }}>
         <h1 className="h-head">{s.title}</h1>
@@ -93,6 +95,6 @@ export function SunnahPage({ n }: { n: number }) {
         )}
       </div>
       <Nav active="sira" />
-    </Screen>
+    </LensScreen>
   );
 }

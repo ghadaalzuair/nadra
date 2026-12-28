@@ -1,5 +1,6 @@
 import { byScholar, KNOW, LIVE, WORSHIP, bookOf, listPath, nextItem, quotesOf, seerahItem, type SeerahItem, type SeerahPart } from '../../core/seerah';
 import { ClipCard } from '../Clip';
+import { Finder, LensScreen, SearchLink, itemsScope } from '../Find';
 import { MapCard, Points } from '../Learn';
 import { Back, Nav, Screen, usePageColor, useShow, useTitle } from '../common';
 import { back } from '../router';
@@ -21,34 +22,50 @@ export function ItemRow({ i }: { i: SeerahItem }) {
   );
 }
 
+const KNOW_SCOPE = itemsScope(
+  KNOW.flatMap((p) => p.items),
+  'أعرفه',
+);
+const LIVE_SCOPE = itemsScope(
+  LIVE.flatMap((p) => p.items),
+  'أعيش معه',
+);
+
 export function SiraKnow() {
   usePageColor('#FFFFFF');
   useTitle('أعرفه');
   return (
     <Screen>
-      <div className="pad" style={{ paddingTop: 18 }}>
-        <Back onClick={() => back('/sira')} />
-        <h1 className="h-head">أعرفه</h1>
-      </div>
-      <div className="pad grow" style={{ paddingTop: 18, paddingBottom: 24 }}>
-        <div className="tiles">
-          {KNOW.map((p, n) =>
-            p.items.length ? (
-              <a key={p.title} href={`#/sira/know/${n}`} className="tile">
-                <Scene name={p.scene as SceneName} className="tile-scene" />
-                <b>{p.title}</b>
-                <small>{countLabel(p.items.length)}</small>
-              </a>
-            ) : (
-              <div key={p.title} className="tile soon">
-                <Scene name={p.scene as SceneName} className="tile-scene" />
-                <b>{p.title}</b>
-                <small>لم يُجمع بعد</small>
-              </div>
-            ),
-          )}
+      <Finder
+        placeholder="ابحث في «أعرفه»"
+        scope={KNOW_SCOPE}
+        top={
+          <div className="pad" style={{ paddingTop: 18 }}>
+            <Back onClick={() => back('/sira')} />
+            <h1 className="h-head">أعرفه</h1>
+          </div>
+        }
+      >
+        <div className="pad grow" style={{ paddingTop: 12, paddingBottom: 24 }}>
+          <div className="tiles">
+            {KNOW.map((p, n) =>
+              p.items.length ? (
+                <a key={p.title} href={`#/sira/know/${n}`} className="tile">
+                  <Scene name={p.scene as SceneName} className="tile-scene" />
+                  <b>{p.title}</b>
+                  <small>{countLabel(p.items.length)}</small>
+                </a>
+              ) : (
+                <div key={p.title} className="tile soon">
+                  <Scene name={p.scene as SceneName} className="tile-scene" />
+                  <b>{p.title}</b>
+                  <small>لم يُجمع بعد</small>
+                </div>
+              ),
+            )}
+          </div>
         </div>
-      </div>
+      </Finder>
       <Nav active="sira" />
     </Screen>
   );
@@ -63,17 +80,26 @@ function Part({ p, up }: { p?: SeerahPart; up: string }) {
   if (!p?.items.length) return <NotFound />;
   return (
     <Screen>
-      <SceneTop name={p.scene as SceneName}>
-        <Back onClick={() => back(up)} />
-      </SceneTop>
-      <div className="pad grow" style={{ paddingTop: 18, paddingBottom: 24 }}>
-        <h1 className="h-head" style={{ marginBottom: 6 }}>
-          {p.title}
-        </h1>
-        {p.items.map((i) => (
-          <ItemRow key={i.id} i={i} />
-        ))}
-      </div>
+      <Finder
+        placeholder={`ابحث في «${p.title}»`}
+        scope={itemsScope(p.items, p.title)}
+        top={
+          <>
+            <SceneTop name={p.scene as SceneName}>
+              <Back onClick={() => back(up)} />
+            </SceneTop>
+            <div className="pad" style={{ paddingTop: 18 }}>
+              <h1 className="h-head">{p.title}</h1>
+            </div>
+          </>
+        }
+      >
+        <div className="pad grow" style={{ paddingBottom: 24 }}>
+          {p.items.map((i) => (
+            <ItemRow key={i.id} i={i} />
+          ))}
+        </div>
+      </Finder>
       <Nav active="sira" />
     </Screen>
   );
@@ -84,23 +110,34 @@ export function SiraLive() {
   useTitle('أعيش معه');
   return (
     <Screen>
-      <SceneTop name="SRH">
-        <Back onClick={() => back('/sira')} />
-      </SceneTop>
-      <div className="pad grow" style={{ paddingTop: 18, paddingBottom: 24 }}>
-        <h1 className="h-head">أعيش معه</h1>
-        <p className="muted" style={{ margin: '4px 0 0', fontSize: 14, lineHeight: 1.8 }}>
-          أحداث السيرة بترتيبها، من مولده ﷺ إلى وفاته.
-        </p>
-        {LIVE.map((p) => (
-          <section key={p.title}>
-            <h2 className="day-h">{p.title}</h2>
-            {p.items.map((i) => (
-              <ItemRow key={i.id} i={i} />
-            ))}
-          </section>
-        ))}
-      </div>
+      <Finder
+        placeholder="ابحث في «أعيش معه»"
+        scope={LIVE_SCOPE}
+        top={
+          <>
+            <SceneTop name="SRH">
+              <Back onClick={() => back('/sira')} />
+            </SceneTop>
+            <div className="pad" style={{ paddingTop: 18 }}>
+              <h1 className="h-head">أعيش معه</h1>
+              <p className="muted" style={{ margin: '4px 0 0', fontSize: 14, lineHeight: 1.8 }}>
+                أحداث السيرة بترتيبها، من مولده ﷺ إلى وفاته.
+              </p>
+            </div>
+          </>
+        }
+      >
+        <div className="pad grow" style={{ paddingBottom: 24 }}>
+          {LIVE.map((p) => (
+            <section key={p.title}>
+              <h2 className="day-h">{p.title}</h2>
+              {p.items.map((i) => (
+                <ItemRow key={i.id} i={i} />
+              ))}
+            </section>
+          ))}
+        </div>
+      </Finder>
       <Nav active="sira" />
     </Screen>
   );
@@ -117,9 +154,10 @@ export function SeerahPage({ id }: { id: string }) {
   const places = refs.filter((t, k) => refs.findIndex((x) => x.u === t.u) === k);
   const books = [...new Set(places.map((t) => bookOf(t.u)))].join('، و');
   return (
-    <Screen>
+    <LensScreen>
       <SceneTop name={i.scene as SceneName}>
         <Back onClick={() => back(listPath(i))} />
+        <SearchLink />
       </SceneTop>
       <div className="pad grow" style={{ paddingTop: 20, paddingBottom: 30 }}>
         <h1 className="h-head">{i.title}</h1>
@@ -167,6 +205,6 @@ export function SeerahPage({ id }: { id: string }) {
         )}
       </div>
       <Nav active="sira" />
-    </Screen>
+    </LensScreen>
   );
 }

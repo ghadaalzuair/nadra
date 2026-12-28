@@ -104,7 +104,7 @@ h2.h-head { font-size: 18px; }
 /* التنقل السفلي: ملتصق بنهاية الشاشة، والأسماء فوق خط الآيفون مباشرة */
 .nav {
   position: fixed; bottom: 0; left: 0; right: 0; z-index: 5; width: 100%; max-width: 480px; margin: 0 auto;
-  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
   background: #fff; border-top: 1px solid var(--line);
   padding: 0 12px var(--nav-end);
 }
@@ -380,18 +380,12 @@ h2.h-head { font-size: 18px; }
 .scene-bar > .pill + .search-link { order: 1; }
 .scene-bar:has(> .search-link) > .pill { margin-inline-start: auto; }
 .search-link { text-decoration: none; }
-.search-head { position: sticky; top: 0; z-index: 4; padding-top: calc(16px + env(safe-area-inset-top)); padding-bottom: 10px; background: #fff; }
-.search-head form { position: relative; }
-.search-head .search { padding-inline-end: 50px; }
+.find { position: sticky; top: 0; z-index: 4; padding-top: calc(10px + env(safe-area-inset-top)); padding-bottom: 8px; background: #fff; }
+.find form { position: relative; }
+.find .search { min-height: 46px; padding-inline: 44px 48px; }
+.find-lens { position: absolute; inset-inline-start: 14px; top: 13px; fill: none; stroke: var(--red); stroke-width: 1.8; stroke-linecap: round; pointer-events: none; }
 .search-clear { position: absolute; inset-inline-end: 2px; top: 2px; width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; background: none; color: var(--ink-2); cursor: pointer; }
 .search-clear svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
-.chips { display: flex; gap: 8px; margin-top: 10px; overflow-x: auto; scrollbar-width: none; }
-.chips::-webkit-scrollbar { display: none; }
-.chips.wrap { flex-wrap: wrap; margin-top: 4px; overflow: visible; }
-.chips button { flex: none; min-height: 40px; padding: 0 15px; border: 1px solid var(--line); border-radius: 99px; background: #fff; color: var(--ink); font: 500 13.5px var(--ui); cursor: pointer; }
-.chips button span { color: var(--ink-2); font-size: 12.5px; }
-.chips button[aria-pressed='true'] { border-color: var(--red); background: var(--red); color: #fff; }
-.chips button[aria-pressed='true'] span { color: var(--on-red-2); }
 .found { align-items: flex-start; }
 .found .thumb { margin-top: 3px; }
 .found em { display: block; font: 500 12px/1.6 var(--ui); color: var(--red); }

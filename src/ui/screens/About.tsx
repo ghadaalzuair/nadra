@@ -3,14 +3,15 @@ import logo from '../../assets/logo-red-for-white.svg';
 import { BOOKS, OTHER_SERIES, SERIES } from '../../core/seerah';
 import { CONTENT_FETCHED_AT, HADITHS } from '../../core/content';
 import { REPO_URL } from '../../config';
-import { Back, Screen, SearchLink, usePageColor, useTitle } from '../common';
+import { Back, usePageColor, useTitle } from '../common';
+import { LensScreen, SearchLink } from '../Find';
 import { back } from '../router';
 
 function Page({ title, children }: { title: string; children: ReactNode }) {
   usePageColor('#FFFFFF');
   useTitle(title);
   return (
-    <Screen>
+    <LensScreen>
       <div className="pad" style={{ paddingTop: 18 }}>
         <Back onClick={() => back('/settings')} />
         <SearchLink />
@@ -21,7 +22,7 @@ function Page({ title, children }: { title: string; children: ReactNode }) {
       <div className="pad prose grow" style={{ paddingTop: 12, paddingBottom: 40 }}>
         {children}
       </div>
-    </Screen>
+    </LensScreen>
   );
 }
 
