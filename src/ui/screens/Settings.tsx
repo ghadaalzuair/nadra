@@ -5,7 +5,7 @@ import { FONT_MAX, FONT_MIN, readingSize, type Pace, type UserData } from '../..
 import { splitToken, tokenize } from '../../core/text';
 import { useStore } from '../../data/store';
 import { saveBackup, readBackupFile } from '../backup';
-import { Back, Screen, Switch, usePageColor, useShow, useTitle } from '../common';
+import { Back, Screen, SearchLink, Switch, usePageColor, useShow, useTitle } from '../common';
 import { deliverReminder } from '../reminder';
 import { back, go } from '../router';
 
@@ -91,6 +91,7 @@ export function Settings() {
     <Screen>
       <div className="pad" style={{ paddingTop: 18 }}>
         <Back onClick={() => back('/mine')} />
+        <SearchLink />
         <h1 className="h-head">
           الإعدادات
         </h1>

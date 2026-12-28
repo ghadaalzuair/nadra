@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { hadithByN, numberRuns, referenceLines } from '../../core/content';
-import { Screen, usePageColor, useTitle } from '../common';
+import { Screen, SearchLink, usePageColor, useTitle } from '../common';
 import { back } from '../router';
 import { SceneTop } from '../Scene';
 import { sceneOf } from '../scenes';
@@ -25,6 +25,7 @@ export function Source({ n }: { n: number }) {
         <button type="button" className="pill" onClick={() => back(`/h/${h.n}`)}>
           رجوع إلى الحديث
         </button>
+        <SearchLink />
       </SceneTop>
       <div className="pad" style={{ paddingTop: 20, paddingBottom: 6 }}>
         <h1 className="h-head">

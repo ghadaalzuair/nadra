@@ -1,14 +1,13 @@
-import { useState } from 'react';
 import muhammad from '../../assets/muhammad-white-for-red.svg';
-import { CHAPTERS, SUNAN, SUNNAH_PENDING, searchSunan, sunnahNumber, type Sunnah } from '../../core/sunnah';
-import { LIVE_ITEMS, WORSHIP, searchWorship } from '../../core/seerah';
+import { CHAPTERS, SUNAN, SUNNAH_PENDING, sunnahNumber, type Sunnah } from '../../core/sunnah';
+import { LIVE_ITEMS, WORSHIP } from '../../core/seerah';
 import { Back, Nav, Screen, usePageColor, useTitle } from '../common';
 import { back } from '../router';
 import { Scene, SceneTop } from '../Scene';
 import type { SceneName } from '../scenes';
 import { CHAPTER_SCENES, sunnahScene } from '../sunnahScenes';
 import { NotFound } from './NotFound';
-import { ItemRow, countLabel } from './Seerah';
+import { countLabel } from './Seerah';
 
 const itemsLabel = (n: number) => (n === 2 ? 'سنّتان' : n <= 10 ? `${n} سنن` : `${n} سنّة`);
 
@@ -61,53 +60,30 @@ export function SunnahRow({ s }: { s: Sunnah }) {
 export function SiraFollow() {
   usePageColor('#FFFFFF');
   useTitle('أقتدي به');
-  const [q, setQ] = useState('');
-  const found = q.trim() ? searchSunan(q) : null;
-  const worship = q.trim() ? searchWorship(q) : [];
   return (
     <Screen>
       <div className="pad" style={{ paddingTop: 18 }}>
         <Back onClick={() => back('/sira')} />
         <h1 className="h-head">في أي حال أنت؟</h1>
-        <input type="search" className="search" style={{ marginTop: 12 }} aria-label="ابحث بالحال" placeholder="مثال: النوم، السفر، الصلاة" value={q} onChange={(e) => setQ(e.target.value)} autoComplete="off" enterKeyHint="search" />
       </div>
       <div className="pad grow" style={{ paddingTop: 18, paddingBottom: 24 }}>
-        {found ? (
-          found.length || worship.length ? (
-            <>
-              {found.map((s) => (
-                <SunnahRow key={s.id} s={s} />
-              ))}
-              {worship.map((i) => (
-                <ItemRow key={i.id} i={i} />
-              ))}
-            </>
-          ) : (
-            <p className="muted" style={{ margin: 0, fontSize: 14, lineHeight: 1.8 }}>
-              لا توجد سنّة بهذه الكلمة هنا بعد. جرّب كلمة أقصر، مثل: نوم، طعام، سفر.
-            </p>
-          )
-        ) : (
-          <>
-            <h2 className="day-h" style={{ marginTop: 6 }}>
-              في يومه
-            </h2>
-            <ChapterTiles />
-            <h2 className="day-h">في عبادته</h2>
-            <div className="tiles">
-              {WORSHIP.map((p, i) => (
-                <a key={p.title} href={`#/sira/worship/${i}`} className="tile">
-                  <Scene name={p.scene as SceneName} className="tile-scene" />
-                  <b>{p.title}</b>
-                  <small>{countLabel(p.items.length)}</small>
-                </a>
-              ))}
-            </div>
-            <p className="muted" style={{ margin: '24px 0 0', fontSize: 12.5, lineHeight: 1.8 }}>
-              لم يُجمع بعد: {SUNNAH_PENDING.join('، ')}.
-            </p>
-          </>
-        )}
+        <h2 className="day-h" style={{ marginTop: 6 }}>
+          في يومه
+        </h2>
+        <ChapterTiles />
+        <h2 className="day-h">في عبادته</h2>
+        <div className="tiles">
+          {WORSHIP.map((p, i) => (
+            <a key={p.title} href={`#/sira/worship/${i}`} className="tile">
+              <Scene name={p.scene as SceneName} className="tile-scene" />
+              <b>{p.title}</b>
+              <small>{countLabel(p.items.length)}</small>
+            </a>
+          ))}
+        </div>
+        <p className="muted" style={{ margin: '24px 0 0', fontSize: 12.5, lineHeight: 1.8 }}>
+          لم يُجمع بعد: {SUNNAH_PENDING.join('، ')}.
+        </p>
       </div>
       <Nav active="sira" />
     </Screen>

@@ -1,6 +1,6 @@
 import { hadithByN } from '../../core/content';
 import { useStore } from '../../data/store';
-import { Back, Screen, usePageColor, useShow, useTitle } from '../common';
+import { Back, Screen, SearchLink, usePageColor, useShow, useTitle } from '../common';
 import { back, go } from '../router';
 import { SceneTop } from '../Scene';
 import { sceneOf } from '../scenes';
@@ -28,6 +28,7 @@ export function HadithPage({ n }: { n: number }) {
         <button type="button" className="pill" onClick={() => updateSettings({ diacritics: !marks })}>
           {marks ? 'إخفاء التشكيل' : 'إظهار التشكيل'}
         </button>
+        <SearchLink />
       </SceneTop>
       <div className="pad" style={{ paddingTop: 20, paddingBottom: 26 }}>
         <h1 className="h-head">{h.shortName}</h1>

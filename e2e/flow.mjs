@@ -25,12 +25,12 @@ step('أول فتح يعرض صفحة البداية');
 // 2. «ابدأ» يفتح السيرة، ومن «حفظي» أول حديث
 await btn('ابدأ').click();
 await page.waitForURL(/#\/sira/);
-assert.equal(await page.getByRole('navigation').getByRole('link').count(), 3);
+assert.equal(await page.getByRole('navigation').getByRole('link').count(), 4);
 await page.getByRole('link', { name: 'حفظي', exact: true }).click();
 await page.getByRole('button', { name: /ابدأ أول حديث/ }).click();
 await page.getByRole('link', { name: /المصدر/ }).waitFor();
 assert.match(await page.url(), /#\/h\/1$/);
-step('ثلاثة أقسام، ومن «حفظي» الحديث الأول بلا أسئلة');
+step('ثلاثة أقسام وبحث، ومن «حفظي» الحديث الأول بلا أسئلة');
 
 // إخفاء التشكيل يعمل
 const textWith = await page.locator('p.hadith-text').innerText();

@@ -3,7 +3,7 @@ import logo from '../../assets/logo-red-for-white.svg';
 import { BOOKS, OTHER_SERIES, SERIES } from '../../core/seerah';
 import { CONTENT_FETCHED_AT, HADITHS } from '../../core/content';
 import { REPO_URL } from '../../config';
-import { Back, Screen, usePageColor, useTitle } from '../common';
+import { Back, Screen, SearchLink, usePageColor, useTitle } from '../common';
 import { back } from '../router';
 
 function Page({ title, children }: { title: string; children: ReactNode }) {
@@ -13,6 +13,7 @@ function Page({ title, children }: { title: string; children: ReactNode }) {
     <Screen>
       <div className="pad" style={{ paddingTop: 18 }}>
         <Back onClick={() => back('/settings')} />
+        <SearchLink />
         <h1 className="h-head">
           {title}
         </h1>

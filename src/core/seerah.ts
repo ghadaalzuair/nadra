@@ -3,7 +3,6 @@
 // المقطع موضع بداية ونهاية في درس على يوتيوب. لا ننسخ المقطع ولا نرفعه.
 
 import raw from '../content/seerah.json';
-import { normalizeForSearch, searchWords } from './text';
 
 export interface Clip {
   v: string;
@@ -122,17 +121,6 @@ export const quotesOf = (i: SeerahItem) =>
 
 /** يقسم النقطة عند ** **: المواضع الفردية هي المهم. */
 export const boldParts = (s: string) => s.split('**');
-
-/** بحث في العبادات بالكلمة، بلا تشكيل ولا «ال». */
-export function searchWorship(q: string): SeerahItem[] {
-  const words = searchWords(q);
-  return WORSHIP.flatMap((p) =>
-    p.items.filter((i) => {
-      const all = normalizeForSearch([p.title, i.title, ...i.texts.map((t) => t.v), ...i.points].join(' ').replaceAll('**', ''));
-      return words.every((w) => all.includes(w));
-    }),
-  );
-}
 
 /** controls=0 يخفي شريط الدرس الكامل، فلا يظهر إلا المقطع. */
 export const embedUrl = (c: Clip, origin: string) =>

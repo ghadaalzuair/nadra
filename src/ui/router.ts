@@ -52,6 +52,14 @@ export function back(fallback: string) {
   else go(fallback, { replace: true });
 }
 
+/** يحفظ كلمة البحث في عنوان الصفحة نفسها، فيعيدها زر الرجوع. */
+export function rememberQuery(path: string, q: string) {
+  if (current().split('?')[0] !== path) return;
+  const url = new URL(window.location.href);
+  url.hash = q.trim() ? `${path}?q=${encodeURIComponent(q.trim())}` : path;
+  if (url.href !== window.location.href) stamp(at, url);
+}
+
 export function match(pattern: string, path: string): Record<string, string> | null {
   const p = pattern.split('/');
   const a = path.split('?')[0].split('/');

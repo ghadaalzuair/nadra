@@ -12,6 +12,7 @@ import { NotFound } from './screens/NotFound';
 import { Reminder } from './screens/Reminder';
 import { Review } from './screens/Review';
 import { KnowPart, SeerahPage, SiraKnow, SiraLive, WorshipPart } from './screens/Seerah';
+import { Search } from './screens/Search';
 import { Settings } from './screens/Settings';
 import { SiraFollow, SiraHome, SunnahChapter } from './screens/Sira';
 import { Source } from './screens/Source';
@@ -38,6 +39,7 @@ export function App() {
   if (route === '/sira/know') return <SiraKnow />;
   if (route === '/sira/live') return <SiraLive />;
   if (route === '/library') return <Library initial={q.get('q') ?? ''} />;
+  if (route === '/search') return <Search initial={q.get('q') ?? ''} />;
   // «اليوم» حُذفت، وروابطها القديمة تفتح «حفظي»
   if (route === '/mine' || route === '/today') return <Mine saved={Number(q.get('saved'))} />;
   if (route === '/known') return <Known />;

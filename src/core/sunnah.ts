@@ -4,7 +4,7 @@
 import raw from '../content/sunnah.json';
 import type { Hadith } from './content';
 import { hashText } from './model';
-import { normalizeForSearch, searchWords, segment, wordCount } from './text';
+import { normalizeForSearch, segment, wordCount } from './text';
 
 export interface SunnahText {
   k: string;
@@ -74,16 +74,3 @@ function sayingsOf(s: Sunnah): Hadith[] {
 
 export const SAYINGS: Hadith[] = SUNAN.flatMap(sayingsOf);
 export const sayingOf = (s: Sunnah, textIndex: number) => SAYINGS.find((h) => h.id === `${s.id}/${textIndex}`);
-
-/** بحث بالحال، بلا تشكيل ولا «ال». */
-export function searchSunan(q: string): Sunnah[] {
-  const parts = searchWords(q);
-  return SUNAN.map((s) => {
-    const head = normalizeForSearch(`${s.title} ${CHAPTERS[chapterOf(s)].title}`);
-    const all = `${head} ${normalizeForSearch([...s.texts.map((t) => `${t.k} ${t.v}`), s.practice, ...s.facts.map((f) => f[1])].join(' '))}`;
-    return { s, score: parts.every((p) => all.includes(p)) ? 1 + parts.filter((p) => head.includes(p)).length : 0 };
-  })
-    .filter((x) => x.score)
-    .sort((a, b) => b.score - a.score)
-    .map((x) => x.s);
-}

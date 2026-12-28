@@ -3,7 +3,6 @@ import { HADITHS, searchHadiths } from '../../core/content';
 import { STATUS_LABEL, statusOf } from '../../core/model';
 import { useStore } from '../../data/store';
 import { Nav, Screen, usePageColor, useTitle } from '../common';
-import { go } from '../router';
 import { Scene } from '../Scene';
 import { sceneOf } from '../scenes';
 
@@ -59,7 +58,10 @@ export function Library({ initial }: { initial: string }) {
             >
               ابحث في الدرر السنية
             </a>
-            <button type="button" className="link-btn" style={{ marginTop: 6 }} onClick={() => setQ('')}>
+            <a className="link-btn" style={{ marginTop: 6 }} href={`#/search?q=${encodeURIComponent(q.trim())}`}>
+              ابحث في السيرة أيضًا
+            </a>
+            <button type="button" className="link-btn" onClick={() => setQ('')}>
               امسح البحث
             </button>
           </div>
@@ -68,8 +70,4 @@ export function Library({ initial }: { initial: string }) {
       <Nav active="library" />
     </Screen>
   );
-}
-
-export function libraryGo(q: string) {
-  go(`/library?q=${encodeURIComponent(q)}`);
 }

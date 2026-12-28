@@ -10,6 +10,13 @@ export function waitingTitle(n: number): string {
   return `${n} حديثًا تنتظر أن تتذكرها`;
 }
 
+/** «نتيجتان»، «7 نتائج» */
+export function resultCount(n: number): string {
+  if (n === 1) return 'نتيجة واحدة';
+  if (n === 2) return 'نتيجتان';
+  return n <= 10 || (n % 100 >= 3 && n % 100 <= 10) ? `${n} نتائج` : `${n} نتيجة`;
+}
+
 /** «4 أحاديث»، «حديثان»، «حديث واحد» */
 export function hadithCount(n: number): string {
   if (n === 1) return 'حديث واحد';

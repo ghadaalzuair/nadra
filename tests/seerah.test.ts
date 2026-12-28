@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { bookOf, KNOW, KNOW_ITEMS, LIVE_ITEMS, SUNNAH_CLIPS, WORSHIP, WORSHIP_ITEMS, boldParts, clipLength, listPath, nextItem, searchWorship, seerahItem, seriesOf } from '../src/core/seerah';
+import { bookOf, KNOW, KNOW_ITEMS, LIVE_ITEMS, SUNNAH_CLIPS, WORSHIP, WORSHIP_ITEMS, boldParts, clipLength, listPath, nextItem, seerahItem, seriesOf } from '../src/core/seerah';
 import { SUNAN } from '../src/core/sunnah';
 import { sceneSvg, type SceneName } from '../src/ui/scenes';
 
@@ -46,11 +46,10 @@ describe('أعرفه وأعيش معه', () => {
       expect(m.kind !== 'tree' || !!m.root).toBe(true);
     }
   });
-  it('العبادات: لها أبواب، ويصل إليها البحث', () => {
+  it('العبادات: لها أبواب', () => {
     expect(WORSHIP.every((p) => p.items.length > 0)).toBe(true);
     expect(listPath(WORSHIP[1].items[0])).toBe('/sira/worship/1');
     expect(listPath(KNOW[0].items[0])).toBe('/sira/know/0');
-    expect(searchWorship('الكسوف').length).toBeGreaterThan(0);
     expect(nextItem(WORSHIP[0].items[0])).toBe(WORSHIP[0].items[1]);
   });
   it('التالي بترتيب الأحداث، ويقف عند آخر الباب', () => {

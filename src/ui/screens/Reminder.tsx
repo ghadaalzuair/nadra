@@ -3,7 +3,7 @@ import { formatTime, whenDue } from '../../core/arabic';
 import { firstDay } from '../../core/ics';
 import type { Pace } from '../../core/model';
 import { useStore } from '../../data/store';
-import { Screen, usePageColor, useTitle } from '../common';
+import { Screen, SearchLink, usePageColor, useTitle } from '../common';
 import { deliverReminder } from '../reminder';
 import { go } from '../router';
 import { SceneTop } from '../Scene';
@@ -77,6 +77,7 @@ export function Reminder({ fromSettings }: { fromSettings: boolean }) {
             رجوع
           </button>
         )}
+        {fromSettings && <SearchLink />}
       </SceneTop>
       <div className="pad" style={{ paddingTop: 20, paddingBottom: 30, display: 'flex', flexDirection: 'column', flexGrow: 1 }}>
         <h1 className="h-head">
