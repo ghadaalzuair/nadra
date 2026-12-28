@@ -54,7 +54,7 @@ describe('أعرفه وأعيش معه', () => {
     expect(nextItem(WORSHIP[0].items[0])).toBe(WORSHIP[0].items[1]);
   });
   it('التالي بترتيب الأحداث، ويقف عند آخر الباب', () => {
-    expect(nextItem(seerahItem('LIV-01')!)!.id).toBe('LIV-02');
+    expect(nextItem(seerahItem('LIV-01')!)!.id).toBe('LIV-77');
     expect(nextItem(LIVE_ITEMS[LIVE_ITEMS.length - 1])).toBeUndefined();
     expect(nextItem(KNOW[0].items[KNOW[0].items.length - 1])).toBeUndefined();
   });
