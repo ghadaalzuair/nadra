@@ -194,8 +194,12 @@ export interface SearchResult {
 export function searchAll(q: string): SearchResult {
   const words = queryWords(q);
   if (!words.length) return { hits: [], partial: false };
-  const exact = run(q, words, words.length > 1);
-  return exact.hits.length ? exact : run(q, words, true);
+  const near = run(q, words, true);
+  if (words.length > 1) return near;
+  // الكلمة الواحدة: ما وافقها أولًا، ثم ما لا يفرقه إلا الألف
+  const exact = run(q, words, false);
+  const seen = new Set(exact.hits.map((h) => h.id));
+  return { ...near, hits: [...exact.hits, ...near.hits.filter((h) => !seen.has(h.id))] };
 }
 
 function run(q: string, words: string[], loose: boolean): SearchResult {
