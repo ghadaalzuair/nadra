@@ -285,6 +285,9 @@ h2.h-head { font-size: 18px; }
 .facts summary::-webkit-details-marker { display: none; }
 .facts summary span { color: var(--red); font-weight: 500; flex: none; }
 .facts .src-row { border-bottom: 0; border-top: 1px solid var(--line); padding: 11px 0; }
+/* مساحة لمس أوسع لروابط المصدر بلا تغيير في الشكل */
+.src-val a { position: relative; }
+.src-val a::after { content: ""; position: absolute; inset: -12px -8px; }
 .next-row { margin-top: 26px; display: flex; align-items: center; gap: 16px; background: var(--pink); border-radius: 24px; overflow: hidden; color: var(--ink); text-decoration: none; }
 .next-scene { width: 116px; height: 96px; }
 .next-row small, .next-row b { display: block; line-height: 1.6; }

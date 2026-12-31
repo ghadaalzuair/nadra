@@ -233,10 +233,27 @@ function run(q: string, words: string[], loose: boolean): SearchResult {
     .sort((a, b) => b.score - a.score || a.order - b.order)
     .map(({ d }): SearchHit => {
       // المقتطف من النص الذي يجمع أكثر الكلمات، بعد العنوان
-      const count = (f: { words: string[] }) => near.filter((n) => f.words.some((x) => n(x))).length;
-      const body = d.norm.slice(1).filter((f) => f.text !== d.place);
-      const best = body.reduce((a, b) => (count(b) > count(a) ? b : a), body[0]);
-      return { id: d.id, kind: d.kind, title: mark(d.title, words, loose), place: d.place, path: d.path, snippet: cut(best.text, words, loose) };
+      const excerpt = () => {
+        const count = (f: { words: string[] }) => near.filter((n) => f.words.some((x) => n(x))).length;
+        const body = d.norm.slice(1).filter((f) => f.text !== d.place);
+        const best = body.reduce((a, b) => (count(b) > count(a) ? b : a), body[0]);
+        return cut(best.text, words, loose);
+      };
+      // لا يُحسبان إلا لما يظهر على الشاشة، فالكتابة تبقى سريعة مهما كثرت النتائج
+      let title: SnippetPart[] | undefined;
+      let snippet: SnippetPart[] | undefined;
+      return {
+        id: d.id,
+        kind: d.kind,
+        place: d.place,
+        path: d.path,
+        get title() {
+          return (title ??= mark(d.title, words, loose));
+        },
+        get snippet() {
+          return (snippet ??= excerpt());
+        },
+      };
     });
   return { hits, partial: most < words.length };
 }
