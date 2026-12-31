@@ -388,17 +388,20 @@ h2.h-head { font-size: 18px; }
 .found small { line-height: 1.75; }
 .found mark { padding: 0 2px; border-radius: 5px; background: #fdebe5; color: var(--red-dark); font-weight: 600; }
 
-/* مقدمة الفتح: الاسم وحده، ثم يطلع شعاع الشعار (Intro.tsx)، وتحته الحديث ومعناه. المقاسات بالنسبة لعرض الجوال */
+/* مقدمة الفتح: الاسم حوله نور وردي هادئ، وتحته الحديث ومعناه. المقاسات بالنسبة لعرض الجوال */
 .intro { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; width: 100%; padding: 0; border: 0; background: #fff; color: var(--ink); text-align: center; font-size: calc(min(100vw, 460px) / 40.2); cursor: pointer; touch-action: none; transition: opacity .3s ease; }
 .intro.out { opacity: 0; pointer-events: none; }
-.intro-logo { position: relative; display: block; width: 23em; aspect-ratio: 2248 / 1200; animation: intro-in .45s ease-out both; }
-.intro-logo svg { position: absolute; top: 0; left: -1.4em; width: 100%; aspect-ratio: 2248 / 1449; overflow: visible; }
-.intro-halo { position: absolute; inset: -16em -9em; background: radial-gradient(closest-side, #f7b8a88c, #fbd9ce66 45%, #fce9e300); animation: intro-halo 2.6s .75s ease-out both; }
-.intro-text { position: relative; display: block; width: 27em; margin-top: 1.6em; }
-.intro-hadith, .intro-mean { display: block; text-wrap: balance; animation: intro-up .6s 1s ease-out both; }
+.intro-logo { position: relative; display: block; width: 22em; aspect-ratio: 2248 / 1100; }
+.intro-logo svg { position: absolute; top: 0; left: -2.6em; width: 100%; aspect-ratio: 2248 / 1449; overflow: visible; fill: var(--red); }
+.intro-word { animation: intro-in .7s ease-out both; }
+.intro-logo .intro-near { fill: #e8506f; filter: blur(1.1em); opacity: .35; animation: intro-near 4.2s ease-out both; }
+.intro-halo { position: absolute; inset: -17em -10em; background: radial-gradient(closest-side, #f7b8a8b8, #fbd9ce80 45%, #fce9e300); animation: intro-halo 4.2s ease-out both; }
+.intro-text { position: relative; display: block; width: 27em; margin-top: 1.4em; }
+.intro-hadith, .intro-mean { display: block; text-wrap: balance; animation: intro-up .5s .45s ease-out both; }
 .intro-hadith { font: 600 1.45em/1.95 var(--text); }
-.intro-mean { margin-top: .5em; font: 400 1.2em/1.8 var(--ui); color: var(--ink-2); animation-delay: 1.35s; }
+.intro-mean { margin-top: .5em; font: 400 1.2em/1.8 var(--ui); color: var(--ink-2); animation-delay: .75s; }
 @keyframes intro-in { from { opacity: 0; } }
-@keyframes intro-halo { from { opacity: 0; transform: scale(.4); } }
+@keyframes intro-near { 0% { opacity: 0; } 35% { opacity: .6; } 100% { opacity: .35; } }
+@keyframes intro-halo { 0% { opacity: 0; transform: scale(.35); } 45% { opacity: 1; } 100% { opacity: .85; transform: scale(1.08); } }
 @keyframes intro-up { from { opacity: 0; transform: translateY(.6em); } }
 @media (prefers-reduced-motion: reduce) { .intro * { animation: none !important; } }
