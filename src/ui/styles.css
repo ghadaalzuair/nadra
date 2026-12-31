@@ -394,3 +394,29 @@ h2.h-head { font-size: 18px; }
 .found em { display: block; font: 500 12px/1.6 var(--ui); color: var(--red); }
 .found small { line-height: 1.75; }
 .found mark { padding: 0 2px; border-radius: 5px; background: #fdebe5; color: var(--red-dark); font-weight: 600; }
+
+/* مقدمة الفتح: يُكتب الاسم، ثم ينزل ضوؤه، ثم الحديث ومعناه */
+.intro { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; width: 100%; padding: 24px 32px calc(24px + env(safe-area-inset-bottom)); border: 0; background: var(--red); color: #fff; text-align: center; cursor: pointer; touch-action: none; transition: opacity .3s ease; }
+.intro.out { opacity: 0; pointer-events: none; }
+.intro-logo { position: relative; display: block; width: min(264px, 72vw); aspect-ratio: 2248 / 1449; }
+.intro-logo svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.intro-light { animation: intro-light .9s .75s ease-out both; }
+.intro-pen { stroke-dasharray: 1 2; animation: intro-pen .6s .1s cubic-bezier(.5, 0, .4, 1) both; }
+.intro-pen:nth-child(2) { animation-duration: .28s; animation-delay: .66s; }
+.intro-pen:nth-child(3) { animation-duration: .32s; animation-delay: .88s; }
+.intro-full { animation: intro-in .1s 1.18s both; }
+.intro-dot { transform-box: fill-box; transform-origin: center; animation: intro-dot .26s .86s cubic-bezier(.3, 1.5, .6, 1) both; }
+.intro-dot:nth-of-type(3) { animation-delay: .96s; }
+.intro-dot:nth-of-type(4) { animation-delay: 1.14s; }
+.intro-dot:nth-of-type(5) { animation-delay: 1.2s; }
+.intro-text { display: flex; flex-direction: column; gap: 10px; max-width: 330px; }
+.intro-text > * { animation: intro-up .45s .6s ease-out both; }
+.intro-hadith { font: 600 18px/1.95 var(--text); text-wrap: balance; }
+.intro-text > .intro-mean { font: 400 14px/1.8 var(--ui); color: var(--on-red-2); text-wrap: balance; animation-delay: .9s; }
+.intro-text > .intro-src { font: 400 12px/1.6 var(--ui); color: var(--on-red-2); animation-delay: .9s; }
+@keyframes intro-pen { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes intro-light { from { clip-path: inset(0 0 100% 0); opacity: 0; } to { clip-path: inset(0); opacity: 1; } }
+@keyframes intro-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes intro-dot { from { opacity: 0; transform: translateY(-60%) scale(.5); } to { opacity: 1; transform: none; } }
+@keyframes intro-up { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .intro * { animation: none !important; } }

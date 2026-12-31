@@ -13,12 +13,14 @@ import { createRoot } from 'react-dom/client';
 import { registerSW } from 'virtual:pwa-register';
 import { StoreProvider } from './data/store';
 import { App } from './ui/App';
+import { Intro } from './ui/Intro';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <StoreProvider>
       <App />
     </StoreProvider>
+    <Intro />
   </StrictMode>,
 );
 
