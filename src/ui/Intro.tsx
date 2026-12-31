@@ -1,7 +1,7 @@
 // مقدمة قصيرة عند فتح التطبيق: اسم نضرة حوله نور وردي هادئ، وتحته الحديث الذي منه الاسم ومعناه.
 // نحو أربع ثوانٍ ونصف، ولمسة تتخطاها.
 
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import logo from '../assets/logo-red-for-white.svg?raw';
 import { seerahItem } from '../core/seerah';
 
@@ -38,6 +38,28 @@ export function Intro() {
     return () => clearTimeout(t);
   }, [on]);
 
+  // الحديث ومعناه يبدآن مع كلمة «نضرة» وينتهيان معها، أيًّا كان رسم الخط على الجهاز
+  const text = useRef<HTMLSpanElement>(null);
+  useLayoutEffect(() => {
+    const fit = () => {
+      const box = text.current;
+      for (const line of box ? ([...box.children] as HTMLElement[]) : []) {
+        line.style.fontSize = '';
+        // مرتان: بعض المتصفحات تقرّب عرض الحروف عند كل حجم
+        for (let i = 0; i < 2; i++) {
+          const size = parseFloat(getComputedStyle(line).fontSize);
+          line.style.fontSize = `${(size * box!.clientWidth) / line.offsetWidth}px`;
+        }
+      }
+    };
+    fit();
+    // قد يصل الخط بعد أول رسم
+    document.fonts?.load('400 12px "IBM Plex Sans Arabic"', 'نضر').then(fit, () => {});
+    document.fonts?.ready.then(fit);
+    addEventListener('resize', fit);
+    return () => removeEventListener('resize', fit);
+  }, []);
+
   if (on === 'gone') return null;
   const q = seerahItem('KNW-96')?.texts[0];
   return (
@@ -48,7 +70,7 @@ export function Intro() {
         <Word className="intro-word" />
       </span>
       {q && (
-        <span className="intro-text">
+        <span className="intro-text" ref={text}>
           <span className="intro-hadith">«{q.v}»</span>
           <span className="intro-mean">دعا ﷺ بنضارة الوجه وحُسنه لمن حفظ حديثه وبلّغه.</span>
         </span>

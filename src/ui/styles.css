@@ -391,15 +391,16 @@ h2.h-head { font-size: 18px; }
 /* مقدمة الفتح: الاسم حوله نور وردي هادئ، وتحته الحديث ومعناه. المقاسات بالنسبة لعرض الجوال */
 .intro { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; width: 100%; padding: 0; border: 0; background: #fff; color: var(--ink); text-align: center; font-size: calc(min(100vw, 460px) / 40.2); cursor: pointer; touch-action: none; transition: opacity .3s ease; }
 .intro.out { opacity: 0; pointer-events: none; }
-.intro-logo { position: relative; display: block; width: 22em; aspect-ratio: 2248 / 1100; }
-.intro-logo svg { position: absolute; top: 0; left: -2.6em; width: 100%; aspect-ratio: 2248 / 1449; overflow: visible; fill: var(--red); }
+.intro-logo { position: relative; display: block; width: 28.4em; aspect-ratio: 2248 / 1100; }
+.intro-logo svg { position: absolute; top: 0; left: -3.32em; width: 100%; aspect-ratio: 2248 / 1449; overflow: visible; fill: var(--red); }
 .intro-word { animation: intro-in .7s ease-out both; }
 .intro-logo .intro-near { fill: #e8506f; filter: blur(1.1em); opacity: .35; animation: intro-near 4.2s ease-out both; }
 .intro-halo { position: absolute; inset: -17em -10em; background: radial-gradient(closest-side, #f7b8a8b8, #fbd9ce80 45%, #fce9e300); animation: intro-halo 4.2s ease-out both; }
-.intro-text { position: relative; display: block; width: 27em; margin-top: 2em; }
-.intro-hadith, .intro-mean { display: block; text-wrap: balance; animation: intro-up .5s .45s ease-out both; }
-.intro-hadith { font: 400 1.25em/2.05 var(--text); }
-.intro-mean { margin-top: .55em; font: 400 1.05em/1.8 var(--ui); color: var(--ink-2); animation-delay: .75s; }
+.intro-text { position: relative; display: block; width: 21.6em; margin-top: 2.2em; }
+/* كل سطر بعرض كلمة «نضرة» بالضبط (Intro.tsx) */
+.intro-hadith, .intro-mean { display: block; width: max-content; margin-inline: auto; white-space: nowrap; animation: intro-up .5s .45s ease-out both; }
+.intro-hadith { font: 400 1.2em/2.05 var(--text); }
+.intro-mean { margin-top: .4em; font: 400 1.1em/1.8 var(--ui); color: var(--ink-2); animation-delay: .75s; }
 @keyframes intro-in { from { opacity: 0; } }
 @keyframes intro-near { 0% { opacity: 0; } 35% { opacity: .6; } 100% { opacity: .35; } }
 @keyframes intro-halo { 0% { opacity: 0; transform: scale(.35); } 45% { opacity: 1; } 100% { opacity: .85; transform: scale(1.08); } }
