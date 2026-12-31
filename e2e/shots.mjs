@@ -62,7 +62,7 @@ const shot = (name, full = false) => page.screenshot({ path: `${OUT}/${name}.png
 
 // 01 البداية (أول فتح)
 await open('/');
-await shot('01-welcome');
+await shot('01-intro');
 
 // 02 اليوم وفيه ثلاث مراجعات
 const future = new Date(Date.now() + 5 * 864e5).toISOString();

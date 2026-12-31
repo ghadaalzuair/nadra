@@ -30,7 +30,7 @@ const step = (s) => console.log('✓', s);
 const btn = (name) => page.getByRole('button', { name, exact: true });
 
 await page.goto(BASE);
-await page.getByRole('button', { name: 'ابدأ', exact: true }).waitFor();
+await page.getByRole('link', { name: /أعرفه/ }).waitFor();
 const day = 864e5;
 const card = (due) => ({ due, stability: 3, difficulty: 5, scheduled_days: 3, learning_steps: 0, reps: 2, lapses: 0, state: 2, last_review: new Date(Date.now() - 2 * day).toISOString() });
 const future = new Date(Date.now() + 20 * day).toISOString();

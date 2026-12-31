@@ -110,6 +110,11 @@ export function Mine({ saved }: { saved?: number }) {
               <button type="button" className={`btn${plan.reviews.length ? ' outline' : ''}`} onClick={openNext}>
                 {plan.continuing ? 'أكمل حفظه' : learnedAny ? 'احفظه' : 'ابدأ أول حديث'}
               </button>
+              {!learnedAny && (
+                <button type="button" className="link-btn" style={{ marginTop: 6 }} onClick={() => go('/known')}>
+                  حفظت أحاديث من قبل
+                </button>
+              )}
             </section>
           ) : (
             plan.reviews.length === 0 && (

@@ -16,7 +16,6 @@ import { Settings } from './screens/Settings';
 import { SiraFollow, SiraHome, SunnahChapter } from './screens/Sira';
 import { Source } from './screens/Source';
 import { SunnahPage } from './screens/SunnahPage';
-import { Welcome } from './screens/Welcome';
 
 export function App() {
   const { ready, data } = useStore();
@@ -29,11 +28,9 @@ export function App() {
   if (!ready) return null;
   const q = query(path);
   const route = path.split('?')[0];
-  const started = data.settings.welcomed || data.items.length > 0;
 
-  if (route === '/' || route === '') return started ? <SiraHome /> : <Welcome />;
-  if (route === '/welcome') return <Welcome />;
-  if (route === '/sira') return <SiraHome />;
+  // صفحة البداية حُذفت، والمقدمة (Intro) تكفي عنها
+  if (route === '/' || route === '' || route === '/welcome' || route === '/sira') return <SiraHome />;
   if (route === '/sira/follow') return <SiraFollow />;
   if (route === '/sira/know') return <SiraKnow />;
   if (route === '/sira/live') return <SiraLive />;

@@ -19,12 +19,11 @@ const btn = (name) => page.getByRole('button', { name, exact: true });
 
 // 1. أول فتح
 await page.goto(BASE);
-await page.getByRole('button', { name: 'ابدأ', exact: true }).waitFor();
-step('أول فتح يعرض صفحة البداية');
+await btn('تخطَّ المقدمة').waitFor();
+await btn('تخطَّ المقدمة').waitFor({ state: 'detached' });
+step('المقدمة تظهر عند الفتح وتختفي وحدها');
 
-// 2. «ابدأ» يفتح السيرة، ومن «حفظي» أول حديث
-await btn('ابدأ').click();
-await page.waitForURL(/#\/sira/);
+// 2. السيرة أول ما يظهر، ومن «حفظي» أول حديث
 assert.equal(await page.getByRole('navigation').getByRole('link').count(), 3);
 await page.getByRole('link', { name: 'حفظي', exact: true }).click();
 await page.getByRole('button', { name: /ابدأ أول حديث/ }).click();
@@ -174,12 +173,10 @@ await btn('حذف كل بياناتي').click();
 await btn('أبقِ بياناتي').click();
 await btn('حذف كل بياناتي').click();
 await btn('احذفها').click();
-await page.getByRole('button', { name: 'ابدأ', exact: true }).waitFor();
+await page.getByRole('link', { name: /أعرفه/ }).waitFor();
 step('الحذف بعد التأكيد يعيد إلى البداية');
 
 // 11. الاسترجاع
-await btn('ابدأ').click();
-await page.waitForURL(/#\/sira/);
 await page.goto(BASE + '#/settings');
 await btn('استرجاع نسخة').waitFor();
 const chooser2 = page.waitForEvent('filechooser');
