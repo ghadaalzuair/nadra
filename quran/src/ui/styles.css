@@ -10,6 +10,9 @@
   --line: #d5e1f4;
   --on-blue-2: #dbe8fc;
   --placeholder: #51657f;
+  --off: #6f83a8;
+  --mark: #d9e7fc;
+  --ring: #9db6dd;
   --ui: 'IBM Plex Sans Arabic', system-ui, sans-serif;
   --head: 'Cairo', 'IBM Plex Sans Arabic', sans-serif;
   --text: Quran, serif;
@@ -139,7 +142,7 @@ h2.h-head { font-size: 18px; }
 
 /* مفتاح تشغيل */
 .switch { width: 56px; height: 44px; padding: 7px 0; border: 0; background: none; cursor: pointer; flex: none; }
-.switch .track { display: flex; justify-content: flex-start; width: 56px; height: 30px; padding: 4px; border-radius: 15px; background: #6f83a8; }
+.switch .track { display: flex; justify-content: flex-start; width: 56px; height: 30px; padding: 4px; border-radius: 15px; background: var(--off); }
 .switch[aria-checked='true'] .track { justify-content: flex-end; background: var(--blue); }
 .switch .knob { width: 22px; height: 22px; border-radius: 11px; background: #fff; }
 
@@ -275,13 +278,13 @@ h2.h-head { font-size: 18px; }
 .found .thumb { margin-top: 3px; }
 .found em { display: block; font: 500 12px/1.6 var(--ui); color: var(--blue); }
 .found small { line-height: 1.75; }
-.found mark { padding: 0 2px; border-radius: 5px; background: #d9e7fc; color: var(--blue-dark); font-weight: 600; }
+.found mark { padding: 0 2px; border-radius: 5px; background: var(--mark); color: var(--blue-dark); font-weight: 600; }
 
 
 /* ما يخص القرآن */
 .day-h { margin: 28px 0 10px; font: 700 16px/1.6 var(--head); color: var(--blue); }
 .day-h small { display: block; font: 400 13px/1.7 var(--ui); color: var(--ink-2); }
-.scene-top.zellij { background: url(../assets/wall1.jpg) center top/402px; }
+.scene-top.zellij { background: var(--wall, url(../assets/wall1.jpg)) center top/402px; }
 @media (min-width: 403px) { .scene-top.zellij { background-size: 520px; } }
 .home-top + .find { position: sticky; margin-top: 0; }
 .home-top + .sheet { position: relative; margin-top: -26px; border-radius: 26px 26px 0 0; background: #fff; padding-top: 20px; }
@@ -342,7 +345,7 @@ h2.h-head { font-size: 18px; }
 .hifz small { display: block; font-size: 12.5px; color: var(--ink-2); }
 .hifz .q { font-size: 16px; line-height: 1.9; }
 .tick { flex: none; width: 52px; height: 56px; margin-inline-start: -12px; display: grid; place-items: center; padding: 0; border: 0; background: none; cursor: pointer; }
-.tick i { width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid #9db6dd; display: grid; place-items: center; }
+.tick i { width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid var(--ring); display: grid; place-items: center; }
 .tick svg { width: 17px; fill: none; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; visibility: hidden; }
 .tick[aria-pressed='true'] i { background: var(--blue); border-color: var(--blue); }
 .tick[aria-pressed='true'] svg { visibility: visible; }
@@ -354,3 +357,10 @@ h2.h-head { font-size: 18px; }
 .page-head { padding-top: calc(18px + env(safe-area-inset-top)); }
 .page-head .back { background: var(--pale); }
 .scene-bar .back { background: #fff; }
+/* اختيار اللون في نسخة التجربة */
+.try { position: fixed; z-index: 6; inset: auto 0 calc(53px + var(--nav-end)); width: 100%; max-width: 480px; margin: 0 auto; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 6px 12px; background: #fff; border-top: 1px solid var(--line); }
+.try button { min-height: 50px; padding: 0; border: 0; background: none; color: var(--ink-2); font: 400 12px/1.5 var(--ui); display: grid; justify-items: center; align-content: center; gap: 3px; cursor: pointer; }
+.try i { width: 24px; height: 24px; border-radius: 50%; }
+.try [aria-pressed='true'] { color: var(--ink); font-weight: 600; }
+.try [aria-pressed='true'] i { outline: 2px solid currentColor; outline-offset: 2px; }
+.screen:has(> .try) { padding-bottom: calc(116px + var(--nav-end)); }

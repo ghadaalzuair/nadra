@@ -5,6 +5,7 @@ import { planToday } from '../core/model';
 import { useStore } from '../data/store';
 import { back } from './router';
 import { SCENES } from './scenes';
+import { setTheme, THEMES, tint, tintScene, useTheme } from './theme';
 
 export function useTitle(t: string) {
   useEffect(() => {
@@ -14,11 +15,29 @@ export function useTitle(t: string) {
 
 export const noDot = (s: string) => s.replace(/\.$/, '');
 
-export const Scene = ({ name, className = '' }: { name: string; className?: string }) => (
-  <span className={`scene ${className}`} aria-hidden="true">
-    <svg viewBox="0 0 320 240" preserveAspectRatio="xMidYMid slice" dangerouslySetInnerHTML={{ __html: SCENES[name] }} />
-  </span>
-);
+export function Scene({ name, className = '' }: { name: string; className?: string }) {
+  if (__PREVIEW__) useTheme();
+  return (
+    <span className={`scene ${className}`} aria-hidden="true">
+      <svg viewBox="0 0 320 240" preserveAspectRatio="xMidYMid slice" dangerouslySetInnerHTML={{ __html: __PREVIEW__ ? tintScene(SCENES[name], name) : SCENES[name] }} />
+    </span>
+  );
+}
+
+/** نسخة التجربة فقط: يبدّل لون التطبيق كله ليُختار منه. */
+export function TryColors() {
+  const on = useTheme();
+  return (
+    <div className="try" role="group" aria-label="جرّب اللون">
+      {THEMES.map((t) => (
+        <button key={t.id} type="button" aria-pressed={t === on} onClick={() => setTheme(t)}>
+          <i style={{ background: tint('#1746a2', t.h, t.k) }} />
+          {t.name}
+        </button>
+      ))}
+    </div>
+  );
+}
 
 export const kindScene = (place: string) => (place === 'مكية' ? 'makki' : 'madani');
 
