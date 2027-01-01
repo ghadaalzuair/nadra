@@ -1,17 +1,17 @@
 import { useEffect } from 'react';
-import { AYAT, pageOf, SECTIONS, TOPICS } from '../core/quran';
+import { AYAT, pageKey, pageOf, SECTIONS, surahOf, TOPICS } from '../core/quran';
 import { useStore } from '../data/store';
 import { Nav, type Tab } from './common';
-import { Mine, PageScreen, ReciteRange } from './Mine';
+import { Hifz, HifzSurah, PageScreen, ReciteRange } from './Hifz';
 import { match, query, useRoute } from './router';
 import { Settings } from './Settings';
-import { Home, SectionPage, SurahPage, TopicPage } from './Surahs';
+import { Home, ReadPage, SectionPage, SurahPage, TopicPage } from './Surahs';
 import { WaqfaPage, Waqfat } from './Waqfat';
 
 export const NotFound = () => (
-  <main className="pad top end">
-    <h1 className="title">هذه الصفحة غير موجودة</h1>
-    <a className="btn" href="#/">
+  <main className="pad" style={{ paddingTop: 40 }}>
+    <h1 className="h-head">هذه الصفحة غير موجودة</h1>
+    <a className="btn" style={{ marginTop: 20 }} href="#/">
       إلى السور
     </a>
   </main>
@@ -20,11 +20,17 @@ export const NotFound = () => (
 function screen(path: string): [Tab, React.ReactNode] {
   const p = path.split('?')[0];
   if (p === '/') return ['home', <Home />];
-  if (p === '/surah') return ['home', <SurahPage />];
   if (p === '/waqfat') return ['waqfat', <Waqfat />];
-  if (p === '/mine') return ['mine', <Mine />];
+  if (p === '/hifz') return ['mine', <Hifz />];
   if (p === '/settings') return ['mine', <Settings />];
-  let m = match('/section/:i', path);
+  let m = match('/surah/:n', path);
+  if (m && surahOf(Number(m.n))) return ['home', <SurahPage key={m.n} n={Number(m.n)} />];
+  m = match('/hifz/:n', path);
+  if (m && surahOf(Number(m.n))) return ['mine', <HifzSurah key={m.n} n={Number(m.n)} />];
+  m = match('/read/:s/:p', path);
+  const rp = m && surahOf(Number(m.s)) && pageOf(pageKey(Number(m.s), Number(m.p)));
+  if (rp) return ['home', <ReadPage key={rp.key} p={rp} />];
+  m = match('/section/:i', path);
   if (m && SECTIONS[Number(m.i)]) return ['home', <SectionPage i={Number(m.i)} />];
   m = match('/topic/:id', path);
   const t = m && TOPICS.find((x) => x.id === m!.id);
@@ -40,7 +46,7 @@ function screen(path: string): [Tab, React.ReactNode] {
 }
 
 export function App() {
-  const { ready } = useStore();
+  const { ready, data } = useStore();
   const path = useRoute();
   const a = query(path).get('a');
   // من البحث أو الوقفة إلى الآية نفسها. الرجوع يعيد الموضع السابق من الموجّه.
@@ -50,10 +56,13 @@ export function App() {
     const el = [...document.querySelectorAll<HTMLElement>('.part[id]')].filter((e) => Number(e.id.slice(1)) <= n).at(-1);
     requestAnimationFrame(() => window.scrollY < 1 && el?.scrollIntoView());
   }, [ready, a, path]);
+  useEffect(() => {
+    document.documentElement.style.setProperty('--ayah-size', `${data.settings.fontSize}px`);
+  }, [data.settings.fontSize]);
   if (!ready) return null;
   const [tab, body] = screen(path);
   return (
-    <div className="app">
+    <div className="screen">
       {body}
       <Nav active={tab} />
     </div>

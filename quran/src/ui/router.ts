@@ -5,6 +5,7 @@ import { useSyncExternalStore } from 'react';
 // المعاينة داخل صفحة محمية لا تسمح بتغيير الرابط، فنحفظ المسار في الذاكرة.
 const trail: { path: string; y: number }[] = [{ path: '/', y: 0 }];
 const MOVE = 'preview-move';
+export const ROUTE_EVENT = __PREVIEW__ ? MOVE : 'hashchange';
 function show(next: () => void, y = 0) {
   next();
   window.dispatchEvent(new Event(MOVE));

@@ -46,12 +46,14 @@ export function Settings() {
   };
 
   return (
-    <main className="pad top end">
-      <Back to="/mine" pale />
-      <h1 className="title">الإعدادات</h1>
+    <main className="pad" style={{ paddingBottom: 28 }}>
+      <div className="page-head" style={{ justifyContent: 'flex-start' }}>
+        <Back to="/hifz" />
+        <h1 className="h-head">الإعدادات</h1>
+      </div>
 
-      <h2 className="sec">وقتك اليومي</h2>
-      <div className="seg four">
+      <h2 className="section-h">وقت المراجعة كل يوم</h2>
+      <div className="seg four" style={{ marginTop: 8 }}>
         {PACES.map((p) => (
           <button key={p} type="button" aria-pressed={s.pace === p} onClick={() => updateSettings({ pace: p })}>
             {p} {p > 10 ? 'دقيقة' : 'دقائق'}
@@ -59,21 +61,21 @@ export function Settings() {
         ))}
       </div>
 
-      <h2 className="sec">حجم خط الآيات</h2>
+      <h2 className="section-h">حجم خط الآيات</h2>
       <Ayat list={[ayah(8)]} />
       <div className="two">
-        <button type="button" className="btn o" disabled={s.fontSize <= FONT_MIN} onClick={() => updateSettings({ fontSize: s.fontSize - 2 })}>
+        <button type="button" className="btn outline" disabled={s.fontSize <= FONT_MIN} onClick={() => updateSettings({ fontSize: s.fontSize - 2 })}>
           أصغر
         </button>
-        <button type="button" className="btn o" disabled={s.fontSize >= FONT_MAX} onClick={() => updateSettings({ fontSize: s.fontSize + 2 })}>
+        <button type="button" className="btn outline" disabled={s.fontSize >= FONT_MAX} onClick={() => updateSettings({ fontSize: s.fontSize + 2 })}>
           أكبر
         </button>
       </div>
 
-      <h2 className="sec">التذكير</h2>
+      <h2 className="section-h">التذكير</h2>
       <p className="sub">نضع لك موعدًا كل يوم في تقويم جوالك، ولا يظهر فيه نص أي آية.</p>
       <div className="two">
-        <input type="time" aria-label="وقت التذكير" value={time} onChange={(e) => e.target.value && setTime(e.target.value)} />
+        <input type="time" className="time-in" aria-label="وقت التذكير" value={time} onChange={(e) => e.target.value && setTime(e.target.value)} />
         <button type="button" className="btn" onClick={remind}>
           ذكّرني
         </button>
@@ -84,11 +86,11 @@ export function Settings() {
         </p>
       )}
 
-      <h2 className="sec">بياناتك</h2>
+      <h2 className="section-h">بياناتك</h2>
       <p className="sub">حفظك ومراجعاتك في جوالك فقط.</p>
       <button
         type="button"
-        className="grade"
+        className="row-btn"
         onClick={() => {
           if (__PREVIEW__) return setMsg(LATER);
           downloadFile(`quran-backup-${localDate(new Date())}.json`, 'application/json', JSON.stringify(makeBackup(data, new Date())));
@@ -97,16 +99,16 @@ export function Settings() {
       >
         حفظ نسخة احتياطية
       </button>
-      <button type="button" className="grade" onClick={() => file.current?.click()}>
+      <button type="button" className="row-btn" onClick={() => file.current?.click()}>
         استرجاع نسخة
       </button>
-      <input ref={file} type="file" accept="application/json,.json" className="sr" tabIndex={-1} aria-hidden="true" onChange={(e) => pick(e.target.files?.[0])} />
-      <button type="button" className="grade" onClick={() => setDel(true)}>
+      <input ref={file} type="file" accept="application/json,.json" className="sr-only" tabIndex={-1} aria-hidden="true" onChange={(e) => pick(e.target.files?.[0])} />
+      <button type="button" className="row-btn" onClick={() => setDel(true)}>
         احذف كل بياناتي
       </button>
       {pending && (
         <div className="note">
-          <p>سيحل ما في الملف محل حفظك ومراجعاتك الحالية.</p>
+          <p style={{ margin: 0 }}>سيحل ما في الملف محل حفظك ومراجعاتك الحالية.</p>
           <div className="two">
             <button
               type="button"
@@ -120,7 +122,7 @@ export function Settings() {
             >
               استرجعها
             </button>
-            <button type="button" className="btn o" onClick={() => setPending(null)}>
+            <button type="button" className="btn outline" onClick={() => setPending(null)}>
               إلغاء
             </button>
           </div>
@@ -128,12 +130,12 @@ export function Settings() {
       )}
       {del && (
         <div className="note">
-          <p>سيُحذف حفظك ومراجعاتك، ولا ترجع إلا من نسخة احتياطية.</p>
+          <p style={{ margin: 0 }}>سيُحذف حفظك ومراجعاتك، ولا ترجع إلا من نسخة احتياطية.</p>
           <div className="two">
             <button type="button" className="btn" onClick={() => setDel(false)}>
               أبقِ بياناتي
             </button>
-            <button type="button" className="btn o" onClick={() => wipe().then(() => (setDel(false), setMsg('حُذفت بياناتك كلها.')))}>
+            <button type="button" className="btn outline" onClick={() => wipe().then(() => (setDel(false), setMsg('حُذفت بياناتك كلها.')))}>
               احذفها
             </button>
           </div>
@@ -145,13 +147,14 @@ export function Settings() {
         </p>
       )}
 
-      <h2 className="sec">المصادر</h2>
+      <h2 className="section-h">المصادر</h2>
       <ul className="do src-list">
         <li>نص القرآن برواية حفص وخطه: مجمع الملك فهد لطباعة المصحف الشريف، نسخة رقمية من quran.ws.</li>
-        <li>التفسير: التفسير الميسر.</li>
+        <li>التفسير: التفسير الميسر، لكل السور.</li>
         <li>أقوال العلماء: تفسير السعدي، وتفسير سورة آل عمران لابن عثيمين، بلفظهما.</li>
         <li>المقاطع للشيخ عثمان الخميس، وتعمل من يوتيوب. الدروس الكاملة من قناته الرسمية، وأكثر المقاطع القصيرة من قناة أخرى تجمع دروسه.</li>
-        <li>تقسيم السورة من «مواضيع سورة آل عمران».</li>
+        <li>السور المكية والمدنية كما في مصحف المدينة، وفي بعضها خلاف بين العلماء.</li>
+        <li>تقسيم آل عمران من «مواضيع سورة آل عمران».</li>
         <li>عناوين الوقفات و«كيف أعيشها» اقتراح من التطبيق، ولم يراجعها مختص بعد.</li>
       </ul>
     </main>

@@ -1,4 +1,4 @@
-// بيانات المستخدم. تشير إلى الصفحة برقمها في مصحف المدينة، ولا تنسخ نصًا.
+// بيانات المستخدم. تشير إلى السورة وصفحتها (pageKey)، ولا تنسخ نصًا.
 import { isDue, type ReviewEvent, type StoredCard } from './schedule';
 
 export type Pace = 5 | 10 | 15 | 30;
@@ -46,12 +46,9 @@ export function previousAt(item: PageItem, events: ReviewEvent[]): Date | null {
 /** تقدير: مراجعة الصفحة نحو 3 دقائق. */
 export const PAGE_MINUTES = 3;
 
-export function planToday(items: PageItem[], pages: number[], pace: Pace, now: Date) {
-  const due = items
-    .filter((i) => i.status === 'review' && i.card && isDue(i.card, now) && pages.includes(i.page))
-    .sort((a, b) => a.card!.due.localeCompare(b.card!.due) || a.page - b.page);
+/** المراجعات التي حان وقتها، بقدر الوقت المختار. لا يقترح التطبيق حفظًا جديدًا: المستخدم يختار. */
+export function planToday(items: PageItem[], pace: Pace, now: Date) {
+  const due = items.filter((i) => i.status === 'review' && i.card && isDue(i.card, now)).sort((a, b) => a.card!.due.localeCompare(b.card!.due) || a.page - b.page);
   const reviews = due.slice(0, Math.max(1, Math.floor(pace / PAGE_MINUTES))).map((i) => i.page).sort((a, b) => a - b);
-  const learning = items.filter((i) => i.status === 'learning' && pages.includes(i.page)).sort((a, b) => a.page - b.page)[0];
-  const next = learning?.page ?? pages.find((p) => !items.some((i) => i.page === p)) ?? null;
-  return { reviews, postponed: due.length - reviews.length, next, continuing: !!learning };
+  return { reviews, postponed: due.length - reviews.length };
 }

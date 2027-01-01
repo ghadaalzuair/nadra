@@ -7,7 +7,6 @@ const here = path.dirname(new URL(import.meta.url).pathname);
 const J = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
 const H = J(process.argv[2]), M = J(process.argv[3]);
 const N = 3;
-const info = H.surahs[N - 1], first = info.first_ayah;
 const bounds = [...H.ayah_starts, H.words.length];
 const marks = new Map();
 for (const [w, t] of H.marks) marks.set(w, [...(marks.get(w) ?? []), H.mark_types[t]]);
@@ -18,17 +17,21 @@ const word = (i) => {
   const post = m.filter((x) => x.side === 'after').map((x) => x.sign).join('');
   return pre + H.words[i] + post;
 };
-const ar = (n) => String(n).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]);
-const mu = M.surahs[N - 1].ayahs;
-const ayat = [];
-for (let k = 1; k <= info.ayah_count; k++) {
-  const a = bounds[first + k - 1], b = bounds[first + k];
-  let page = H.page_starts.findIndex((p, i) => a >= p && a < (H.page_starts[i + 1] ?? Infinity)) + 1;
-  const ws = [], plain = [];
-  for (let i = a; i < b; i++) ws.push(word(i)), plain.push(H.rasm_imlai[i]);
-  if (mu[k - 1].numberInSurah !== k) throw new Error('ترتيب التفسير');
-  ayat.push({ n: k, page, t: ws.join(' '), p: plain.join(' '), m: mu[k - 1].text.trim() });
-}
+// القرآن كله: لكل سورة آياتها [الصفحة، النص، الإملاء للبحث، التفسير الميسر]
+const quran = H.surahs.map((info, s) => {
+  const mu = M.surahs[s].ayahs;
+  if (mu.length !== info.ayah_count) throw new Error('عدد آيات التفسير ' + (s + 1));
+  return Array.from({ length: info.ayah_count }, (_, k) => {
+    const a = bounds[info.first_ayah + k], b = bounds[info.first_ayah + k + 1];
+    const page = H.page_starts.findLastIndex((p) => a >= p) + 1;
+    const ws = [], plain = [];
+    for (let i = a; i < b; i++) ws.push(word(i)), plain.push(H.rasm_imlai[i]);
+    if (mu[k].numberInSurah !== k + 1 || !mu[k].text.trim()) throw new Error(`التفسير ${s + 1}:${k + 1}`);
+    return [page, ws.join(' '), plain.join(' '), mu[k].text.trim()];
+  });
+});
+fs.writeFileSync(path.join(here, '../src/content/quran.json'), JSON.stringify(quran));
+const ayat = quran[N - 1].map(([page, t, p, m], k) => ({ n: k + 1, page, t, p, m }));
 // «سبق الكلام عليها في أول سورة البقرة»: نضع كلامه هناك
 const alm = M.surahs[1].ayahs[0].text.trim();
 const { clips, lessons } = J(path.join(here, 'clips-3.json'));
@@ -48,7 +51,7 @@ const waq = [...J(path.join(here, 'waq-old.json')), ...J(path.join(here, 'waq-ne
   .sort((a, b) => a.n - b.n);
 for (const w of waq) { if (w.was) console.log(w.n, '|', w.a, '|', w.was); delete w.was; }
 const out = {
-  n: N, name: 'آل عمران', place: 'مدنية', ayat, alm,
+  alm,
   axes: axes.map(([t, d, s]) => ({ t, d, s })),
   secs: secs.map(([icon, name, title, tp]) => ({ icon, name, title, topics: tp.map(([f, t, title]) => ({ f, t, title })) })),
   clips, lessons, waq,

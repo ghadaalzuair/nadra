@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { APP_NAME } from '../config';
-import { arDigits, channelOf, clock, PAGES, type Ayah, type Clip, type Lesson } from '../core/quran';
+import { arDigits, channelOf, clock, type Ayah, type Clip, type Lesson } from '../core/quran';
 import { planToday } from '../core/model';
 import { useStore } from '../data/store';
 import { back } from './router';
@@ -14,23 +14,23 @@ export function useTitle(t: string) {
 
 export const noDot = (s: string) => s.replace(/\.$/, '');
 
-export const Scene = ({ name, children }: { name: string; children?: ReactNode }) => (
-  <span className="ti" aria-hidden="true">
+export const Scene = ({ name, className = '' }: { name: string; className?: string }) => (
+  <span className={`scene ${className}`} aria-hidden="true">
     <svg viewBox="0 0 320 240" preserveAspectRatio="xMidYMid slice" dangerouslySetInnerHTML={{ __html: SCENES[name] }} />
-    {children}
   </span>
 );
+
+export const kindScene = (place: string) => (place === 'مكية' ? 'makki' : 'madani');
 
 const ICONS = {
   home: 'M12 6.6C9.8 5 6.9 4.6 3.6 4.9v9.3c3.3-.3 6.2.1 8.4 1.7 2.2-1.6 5.1-2 8.4-1.7V4.9c-3.3-.3-6.2.1-8.4 1.7zM12 6.6v9.3M5.5 20.5L12 15.9l6.5 4.6',
   waqfat: 'M12 1.8l2.8 3.5 4.4-.5-.5 4.4 3.5 2.8-3.5 2.8.5 4.4-4.4-.5-2.8 3.5-2.8-3.5-4.4.5.5-4.4L1.8 12l3.5-2.8-.5-4.4 4.4.5z',
   mine: 'M5 3.5h14v17H7a2 2 0 01-2-2zM5 18.5a2 2 0 012-2h12M8.8 9.8l2.3 2.3 4.3-4.6',
-  settings: 'M4 7h9M17 7h3M4 17h3M11 17h9M15 4.800a2.2 2.2 0 100 4.4 2.2 2.2 0 000-4.400zM9 14.800a2.2 2.2 0 100 4.4 2.2 2.2 0 000-4.400z',
   search: 'M11 4.500a6.5 6.5 0 100 13 6.5 6.5 0 000-13zM16 16l4.5 4.5',
   back: 'M9 5l7 7-7 7',
 };
 export const Icon = ({ name }: { name: keyof typeof ICONS }) => (
-  <svg className="ic" viewBox="0 0 24 24" aria-hidden="true">
+  <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
     <path d={ICONS[name]} />
   </svg>
 );
@@ -38,14 +38,14 @@ export const Icon = ({ name }: { name: keyof typeof ICONS }) => (
 export type Tab = 'home' | 'waqfat' | 'mine';
 export function Nav({ active }: { active: Tab }) {
   const { data } = useStore();
-  const due = planToday(data.items, PAGES.map((p) => p.n), data.settings.pace, new Date()).reviews.length > 0;
+  const due = planToday(data.items, data.settings.pace, new Date()).reviews.length > 0;
   const item = (k: Tab, href: string, label: string, dot = false) => (
     <a href={href} aria-current={active === k ? 'page' : undefined}>
       <Icon name={k} />
       {label}
       {dot && (
-        <i className="dot">
-          <span className="sr">، عندك صفحات للمراجعة</span>
+        <i className="nav-dot">
+          <span className="sr-only">، عندك صفحات للمراجعة</span>
         </i>
       )}
     </a>
@@ -54,24 +54,29 @@ export function Nav({ active }: { active: Tab }) {
     <nav className="nav" aria-label="التنقل">
       {item('home', '#/', 'السور')}
       {item('waqfat', '#/waqfat', 'وقفات')}
-      {item('mine', '#/mine', 'حفظي', due)}
+      {item('mine', '#/hifz', 'الحفظ', due)}
     </nav>
   );
 }
 
-export const Back = ({ to, pale }: { to: string; pale?: boolean }) => (
-  <button type="button" className={pale ? 'back pale' : 'back'} aria-label="رجوع" onClick={() => back(to)}>
-    <Icon name="back" />
+export const Back = ({ to }: { to: string }) => (
+  <button type="button" className="back" aria-label="رجوع" onClick={() => back(to)}>
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+      <path d={ICONS.back} />
+    </svg>
   </button>
 );
 
-/** رأس الصفحات الداخلية: مساحة زرقاء تحتها بلاط. */
-export const Cob = ({ to, children }: { to: string; children: ReactNode }) => (
-  <header className="cobw">
-    <Back to={to} />
-    <div className="cob">{children}</div>
-    <div className="tb s" />
-  </header>
+/** رأس الصفحات الداخلية في نضرة: مشهد فوقه زر الرجوع، ثم ورقة بيضاء. */
+export const Top = ({ to, scene }: { to?: string; scene?: string }) => (
+  <div className={scene ? 'scene-top' : 'scene-top zellij'}>
+    {scene && <Scene name={scene} className="fill" />}
+    {to && (
+      <div className="pad scene-bar">
+        <Back to={to} />
+      </div>
+    )}
+  </div>
 );
 
 /** مسافة بعد علامة الربع، والنص نفسه لا يتغير. */
@@ -80,9 +85,8 @@ export const show = (t: string) => t.replace('۞', '۞\u00a0');
 export const AyahNo = ({ n }: { n: number }) => <span className="an">{'\u00a0' + arDigits(n)}</span>;
 
 export function Ayat({ list }: { list: Ayah[] }) {
-  const { data } = useStore();
   return (
-    <p className="q" style={{ fontSize: data.settings.fontSize }}>
+    <p className="q">
       {list.map((a) => (
         <span key={a.n}>
           {show(a.t)}
@@ -115,9 +119,9 @@ function Player({ v, seconds, title, by, scene }: { v: string; seconds: number; 
   }, [on]);
 
   const text = (
-    <span>
+    <span className="clip-t">
       <b>{title}</b>
-      <span className="src">{by}</span>
+      <small className="muted">{by}</small>
     </span>
   );
   if (on)
@@ -134,7 +138,7 @@ function Player({ v, seconds, title, by, scene }: { v: string; seconds: number; 
         />
         <div className="playrow">
           {text}
-          <button type="button" className="link" onClick={() => setOn(false)}>
+          <button type="button" className="link-btn" onClick={() => setOn(false)}>
             إغلاق
           </button>
         </div>
@@ -142,26 +146,27 @@ function Player({ v, seconds, title, by, scene }: { v: string; seconds: number; 
     );
   const body = (
     <>
-      <Scene name={scene}>
-        <i>
-          <svg viewBox="0 0 24 24">
+      <span className="clip-frame">
+        <Scene name={scene} className="fill" />
+        <span className="clip-play">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M8 5v14l11-7z" fill="currentColor" />
           </svg>
-        </i>
-        <em>{clock(seconds)}</em>
-      </Scene>
+        </span>
+        <span className="clip-len">{clock(seconds)}</span>
+      </span>
       {text}
     </>
   );
   if (__PREVIEW__)
     return (
-      <a className="clip" href={`https://www.youtube.com/watch?v=${v}`} target="_blank" rel="noopener noreferrer">
+      <a className="clip clip-small" href={`https://www.youtube.com/watch?v=${v}`} target="_blank" rel="noopener noreferrer">
         {body}
       </a>
     );
   return (
     <>
-      <button type="button" className="clip" onClick={() => (navigator.onLine ? setOn(true) : setOff(true))}>
+      <button type="button" className="clip clip-small" onClick={() => (navigator.onLine ? setOn(true) : setOff(true))}>
         {body}
       </button>
       {off && (

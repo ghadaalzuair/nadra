@@ -1,5 +1,6 @@
 // النسخة الاحتياطية ملف JSON. يُفحص كله قبل أي تغيير، والتالف يُرفض ولا يغيّر شيئًا.
 import { CHOICES, type ReviewEvent, type StoredCard } from './schedule';
+import { pageOf } from './quran';
 import { FONT_MAX, FONT_MIN, PACES, type PageItem, type Pace, type Settings, type UserData } from './model';
 
 const APP = 'quran-surahs';
@@ -15,7 +16,7 @@ const num = (v: unknown, f: string) => (need(typeof v === 'number' && Number.isF
 const bool = (v: unknown, f: string) => (need(typeof v === 'boolean', f), v as boolean);
 const str = (v: unknown, f: string) => (need(typeof v === 'string', f), v as string);
 const date = (v: unknown, f: string) => (need(typeof v === 'string' && !Number.isNaN(Date.parse(v)), f), v as string);
-const page = (v: unknown) => (need(Number.isInteger(v) && (v as number) >= 1 && (v as number) <= 604, 'page'), v as number);
+const page = (v: unknown) => (need(typeof v === 'number' && !!pageOf(v), 'page'), v as number);
 
 function card(v: unknown): StoredCard {
   const c = obj(v, 'card');

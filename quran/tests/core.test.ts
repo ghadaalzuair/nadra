@@ -1,6 +1,7 @@
 import 'fake-indexeddb/auto';
 import { describe, expect, it } from 'vitest';
-import { AXES, AYAT, CLIPS, hiddenAt, LESSONS, PAGES, parts, search, SECTIONS, SURAHS, TOPICS, WAQFAT } from '../src/core/quran';
+import { AXES, AYAT, CLIPS, hiddenAt, groups, LESSONS, pageKey, PAGES, pagesOf, parts, SECTIONS, SURAHS, TEXT, TOPICS, WAQFAT } from '../src/core/quran';
+import { search } from '../src/core/search';
 import { makeBackup, parseBackup } from '../src/core/backup';
 import { buildIcs } from '../src/core/ics';
 import { DEFAULT_SETTINGS, planToday, stateOf, type PageItem, type UserData } from '../src/core/model';
@@ -11,14 +12,27 @@ import * as DB from '../src/data/db';
 const now = new Date(2027, 0, 1, 20);
 const item = (page: number): PageItem => ({ page, status: 'review', startedAt: now.toISOString(), memorizedAt: now.toISOString(), known: true, card: cardForKnown(now) });
 
+const K = (page: number) => pageKey(3, page);
+
 describe('المحتوى', () => {
   it('السورة 200 آية بنصها وتفسيرها وصفحاتها 50 إلى 76', () => {
     expect(AYAT.map((a) => a.n)).toEqual(Array.from({ length: 200 }, (_, i) => i + 1));
     expect(AYAT.every((a) => a.t && a.p && a.m)).toBe(true);
-    expect(PAGES.map((p) => p.n)).toEqual(Array.from({ length: 27 }, (_, i) => 50 + i));
-    expect(PAGES.flatMap((p) => p.ayat).length).toBe(200);
+    expect(pagesOf(3).map((p) => p.n)).toEqual(Array.from({ length: 27 }, (_, i) => 50 + i));
     expect(SURAHS.length).toBe(114);
     expect(SURAHS.reduce((a, s) => a + s.ayat, 0)).toBe(6236);
+  });
+  it('القرآن كله: كل سورة بعدد آياتها، وكل آية بنصها وتفسيرها، في 604 صفحات', () => {
+    expect(TEXT.map((s) => s.length)).toEqual(SURAHS.map((s) => s.ayat));
+    expect(TEXT.flat().every((a) => a.t && a.p && a.m)).toBe(true);
+    expect(new Set(TEXT.flat().map((a) => a.page)).size).toBe(604);
+    for (const [i, s] of TEXT.entries()) {
+      expect(pagesOf(i + 1).flatMap((p) => p.ayat)).toEqual(s);
+      expect(groups(s).flat()).toEqual(s);
+    }
+    expect(new Set(PAGES.flat().map((p) => p.key)).size).toBe(PAGES.flat().length);
+    expect(SURAHS.filter((s) => s.place === 'مكية').length).toBe(86);
+    expect(SURAHS.filter((s) => s.place === 'مدنية').length).toBe(28);
   });
   it('الموضوعات تغطي السورة بلا فجوة ولا تكرار، وأجزاؤها تساويها', () => {
     expect(TOPICS.length).toBe(53);
@@ -33,21 +47,33 @@ describe('المحتوى', () => {
     expect(CLIPS.every((c) => c.s < 18 * 60)).toBe(true);
   });
   it('كل رسم موجود، وآية الوقفة جزء من نص الآية', () => {
-    for (const s of [...SECTIONS.map((x) => x.icon), ...WAQFAT.map((w) => w.s)]) expect(SCENES[s]).toBeTruthy();
+    for (const s of ['makki', 'madani', ...SECTIONS.map((x) => x.icon), ...WAQFAT.map((w) => w.s)]) expect(SCENES[s]).toBeTruthy();
     for (const w of WAQFAT) expect(AYAT[w.n - 1].t.endsWith(w.a)).toBe(true);
   });
 });
 
 describe('البحث', () => {
+  const ids = (q: string, kind = 'ayah') => search(q).filter((h) => h.kind === kind).map((h) => h.id);
   it('بلا تشكيل، وبالهمزات المختلفة، وبالرقم', () => {
-    expect(search('زين للناس')!.ayat.map((a) => a.n)).toEqual([14]);
-    expect(search('حَسۡبُنَا')!.ayat.map((a) => a.n)).toEqual([173]);
-    expect(search('ال عمران')!.surahs[0].n).toBe(3);
-    expect(search('سورة البقرة')!.surahs[0].n).toBe(2);
-    expect(search('الآية 92')!.ayat[0].n).toBe(92);
-    expect(search('٣')!.surahs[0].n).toBe(3);
-    expect(search('زكريا')!.topics.length).toBeGreaterThan(0);
-    expect(search('  ')).toBeNull();
+    expect(ids('زين للناس')).toEqual(['a2-13']);
+    expect(ids('حَسۡبُنَا')).toContain('a2-172');
+    expect(ids('ال عمران', 'surah')).toEqual(['s2']);
+    expect(ids('سورة البقرة', 'surah')).toEqual(['s1']);
+    expect(ids('البقرة 255')).toEqual(['a1-254']);
+    expect(ids('ال عمران الاية ٩٢')).toEqual(['a2-91']);
+    expect(ids('٣', 'surah')).toEqual(['s2']);
+    expect(ids('زكريا', 'topic').length).toBeGreaterThan(0);
+    expect(search('  ')).toEqual([]);
+    expect(search('البقرة 999')).toEqual([]);
+  });
+  it('يُميّز الكلمة نفسها، والنص كما هو', () => {
+    const h = search('زين للناس').find((x) => x.kind === 'ayah')!;
+    expect(h.ayah!.filter((x) => x.hit).map((x) => x.t)).toEqual([TEXT[2][13].t.split(' ').slice(0, 2).join(' ')]);
+    for (const x of search('زكريا').filter((y) => y.kind === 'ayah')) {
+      const [, s, i] = /a(\d+)-(\d+)/.exec(x.id)!;
+      expect(TEXT[Number(s)][Number(i)].t.endsWith(x.ayah!.map((y) => y.t).join(' ').replace(/^… /, ''))).toBe(true);
+      expect(x.ayah!.some((y) => y.hit)).toBe(true);
+    }
   });
 });
 
@@ -75,25 +101,22 @@ describe('الحفظ والمراجعة', () => {
     expect(stateOf(it1, [a.event, b.event])).toBe(2);
     expect(stateOf(undefined, [])).toBe(0);
   });
-  it('الورد لا يتجاوز الوقت، والصفحة الجديدة أول ما لم يُحفظ', () => {
-    const pages = PAGES.map((p) => p.n);
-    const p = planToday([50, 51, 52, 53, 54, 55, 56].map(item), pages, 15, now);
-    expect(p.reviews).toEqual([50, 51, 52, 53, 54]);
-    expect(p.postponed).toBe(2);
-    expect(p.next).toBe(57);
-    expect(planToday([], pages, 5, now)).toMatchObject({ reviews: [], next: 50 });
+  it('المراجعات لا تتجاوز الوقت، ولا يُقترح حفظ جديد', () => {
+    const p = planToday([50, 51, 52, 53, 54, 55, 56].map((n) => item(K(n))), 15, now);
+    expect(p).toEqual({ reviews: [50, 51, 52, 53, 54].map(K), postponed: 2 });
+    expect(planToday([], 5, now)).toEqual({ reviews: [], postponed: 0 });
   });
 });
 
 describe('البيانات', () => {
-  const r = review(item(50).card!, 'slip', now, null, 50);
-  const data: UserData = { items: [item(50), { ...item(51), status: 'learning', card: null, memorizedAt: null }], events: [r.event], settings: DEFAULT_SETTINGS };
+  const r = review(item(K(50)).card!, 'slip', now, null, K(50));
+  const data: UserData = { items: [item(K(50)), { ...item(K(51)), status: 'learning', card: null, memorizedAt: null }], events: [r.event], settings: DEFAULT_SETTINGS };
   it('النسخة تُحفظ وتُسترجع كما هي، والتالف يُرفض كله', () => {
     const text = JSON.stringify(makeBackup(data, now));
     expect(parseBackup(text)).toEqual(data);
     expect(parseBackup(text.slice(0, -9))).toBeNull();
-    expect(parseBackup(text.replace('"page":51', '"page":50'))).toBeNull();
-    expect(parseBackup(text.replace('"page":51', '"page":999'))).toBeNull();
+    expect(parseBackup(text.replace('"page":3051', '"page":3050'))).toBeNull();
+    expect(parseBackup(text.replace('"page":3051', '"page":3999'))).toBeNull();
     expect(parseBackup('{"app":"nadra","format":1}')).toBeNull();
   });
   it('تُكتب في الجهاز وتُقرأ وتُحذف', async () => {
