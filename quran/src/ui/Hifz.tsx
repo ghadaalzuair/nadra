@@ -4,7 +4,7 @@ import { AYAT, fold, hiddenAt, pageOf, PAGES, pagesOf, range, spanOf, SURAHS, su
 import { AYAT_COUNT, firstWords } from '../core/search';
 import { isDue, type Choice } from '../core/schedule';
 import { useStore, type GradeResult } from '../data/store';
-import { AyahNo, Back, kindScene, Scene, show, useTitle } from './common';
+import { AyahNo, Back, show, useTitle } from './common';
 import { Finder } from './Find';
 import { ayatCount, pagesCount, plural } from './Surahs';
 import { back, go } from './router';
@@ -21,11 +21,10 @@ const SurahRow = ({ s, st }: { s: Surah; st: States }) => {
   const done = ayatDone(s.n, st);
   return (
     <a className="lib-row" href={`#/hifz/${s.n}`}>
-      <Scene name={kindScene(s.place)} className="thumb" />
+      <span className="num">{s.n}</span>
       <span className="lib-t">
         <b>{s.name}</b>
         <small>
-          <span className="lib-n">{s.n}</span>
           <span className="kind">{s.place}</span>
           <span>{!done ? ayatCount(s.ayat) : done === s.ayat ? 'حفظتها كاملة' : `حفظت ${done} من ${s.ayat} آية`}</span>
         </small>

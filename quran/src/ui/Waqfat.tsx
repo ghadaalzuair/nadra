@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { topicOf, WAQFAT } from '../core/quran';
-import { AyahNo, Scene, Top, useTitle } from './common';
+import { AyahNo, PageBody, Scene, useTitle } from './common';
+import { useArt } from './look';
 import { NotFound } from './App';
 import { Finder } from './Find';
 
@@ -9,6 +10,7 @@ let kept = 'الكل'; // يبقى الاختيار عند الرجوع من ا�
 
 export function Waqfat() {
   useTitle('وقفات');
+  const art = useArt();
   const [tag, setTag] = useState(kept);
   return (
     <main>
@@ -32,7 +34,7 @@ export function Waqfat() {
         <div className="pad" style={{ paddingBottom: 24 }}>
           {WAQFAT.filter((w) => tag === 'الكل' || w.tag === tag).map((w) => (
             <a className="lib-row" key={w.n} href={`#/waqfa/${w.n}`}>
-              <Scene name={w.s} className="thumb" />
+              {art && <Scene name={w.s} className="thumb" />}
               <span className="lib-t">
                 <b>{w.t}</b>
                 <small>
@@ -53,10 +55,7 @@ export function WaqfaPage({ n }: { n: number }) {
   useTitle(w?.t ?? '');
   if (!w) return <NotFound />;
   return (
-    <main>
-      <Top to="/waqfat" scene={w.s} />
-      <div className="pad" style={{ paddingTop: 20, paddingBottom: 28 }}>
-        <h1 className="h-head">{w.t}</h1>
+    <PageBody to="/waqfat" scene={w.s} title={w.t}>
         <p className="sub">آل عمران، الآية {w.n}</p>
         <p className="q" style={{ marginTop: 12 }}>
           {w.a}
@@ -90,7 +89,6 @@ export function WaqfaPage({ n }: { n: number }) {
             تفسير الآية ومقطعها
           </a>
         </div>
-      </div>
-    </main>
+    </PageBody>
   );
 }

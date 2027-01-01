@@ -5,7 +5,7 @@ import { planToday } from '../core/model';
 import { useStore } from '../data/store';
 import { back } from './router';
 import { SCENES } from './scenes';
-import { setTheme, THEMES, tint, tintScene, useTheme } from './theme';
+import { setArt, useArt } from './look';
 
 export function useTitle(t: string) {
   useEffect(() => {
@@ -15,31 +15,27 @@ export function useTitle(t: string) {
 
 export const noDot = (s: string) => s.replace(/\.$/, '');
 
-export function Scene({ name, className = '' }: { name: string; className?: string }) {
-  if (__PREVIEW__) useTheme();
-  return (
-    <span className={`scene ${className}`} aria-hidden="true">
-      <svg viewBox="0 0 320 240" preserveAspectRatio="xMidYMid slice" dangerouslySetInnerHTML={{ __html: __PREVIEW__ ? tintScene(SCENES[name], name) : SCENES[name] }} />
-    </span>
-  );
-}
+export const Scene = ({ name, className = '' }: { name: string; className?: string }) => (
+  <span className={`scene ${className}`} aria-hidden="true">
+    <svg viewBox="0 0 320 240" preserveAspectRatio="xMidYMid slice" dangerouslySetInnerHTML={{ __html: SCENES[name] }} />
+  </span>
+);
 
-/** نسخة التجربة فقط: يبدّل لون التطبيق كله ليُختار منه. */
-export function TryColors() {
-  const on = useTheme();
+/** نسخة التجربة فقط: شكلان لأقسام السورة. */
+export function TryLook() {
+  const art = useArt();
   return (
-    <div className="try" role="group" aria-label="جرّب اللون">
-      {THEMES.map((t) => (
-        <button key={t.id} type="button" aria-pressed={t === on} onClick={() => setTheme(t)}>
-          <i style={{ background: tint('#1746a2', t.h, t.k) }} />
-          {t.name}
-        </button>
-      ))}
+    <div className="try">
+      <div className="seg" role="group" aria-label="شكل الأقسام">
+        {[false, true].map((v) => (
+          <button key={String(v)} type="button" aria-pressed={art === v} onClick={() => setArt(v)}>
+            {v ? '2. برسوم نضرة' : '1. بلا رسوم'}
+          </button>
+        ))}
+      </div>
     </div>
   );
 }
-
-export const kindScene = (place: string) => (place === 'مكية' ? 'makki' : 'madani');
 
 const ICONS = {
   home: 'M12 6.6C9.8 5 6.9 4.6 3.6 4.9v9.3c3.3-.3 6.2.1 8.4 1.7 2.2-1.6 5.1-2 8.4-1.7V4.9c-3.3-.3-6.2.1-8.4 1.7zM12 6.6v9.3M5.5 20.5L12 15.9l6.5 4.6',
@@ -86,6 +82,28 @@ export const Back = ({ to }: { to: string }) => (
   </button>
 );
 
+/** رأس بلا رسم: زر الرجوع والعنوان. */
+export const Head = ({ to, title }: { to: string; title: string }) => (
+  <div className="page-head" style={{ justifyContent: 'flex-start' }}>
+    <Back to={to} />
+    <h1 className="h-head">{title}</h1>
+  </div>
+);
+
+/** رأس القسم أو الموضوع أو الوقفة: بمشهد كما في نضرة، أو بلا رسم. */
+export function PageBody({ to, scene, title, children }: { to: string; scene: string; title: string; children: ReactNode }) {
+  const art = useArt();
+  return (
+    <main>
+      {art && <Top to={to} scene={scene} />}
+      <div className="pad" style={{ paddingTop: art ? 20 : 0, paddingBottom: 28 }}>
+        {art ? <h1 className="h-head">{title}</h1> : <Head to={to} title={title} />}
+        {children}
+      </div>
+    </main>
+  );
+}
+
 /** رأس الصفحات الداخلية في نضرة: مشهد فوقه زر الرجوع، ثم ورقة بيضاء. */
 export const Top = ({ to, scene }: { to?: string; scene?: string }) => (
   <div className={scene ? 'scene-top' : 'scene-top zellij'}>
@@ -120,6 +138,7 @@ const PLAYER = 'https://www.youtube-nocookie.com';
 
 /** لا يتصل بيوتيوب إلا بعد اللمس، ويُغلق المشغّل عند نهاية المقطع. */
 function Player({ v, seconds, title, by, scene }: { v: string; seconds: number; title: string; by: string; scene: string }) {
+  const art = useArt();
   const [on, setOn] = useState(false);
   const [off, setOff] = useState(false);
   const frame = useRef<HTMLIFrameElement>(null);
@@ -166,7 +185,7 @@ function Player({ v, seconds, title, by, scene }: { v: string; seconds: number; 
   const body = (
     <>
       <span className="clip-frame">
-        <Scene name={scene} className="fill" />
+        {art && <Scene name={scene} className="fill" />}
         <span className="clip-play">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M8 5v14l11-7z" fill="currentColor" />

@@ -49,7 +49,7 @@ function snippet(p: Piece[]): Piece[] {
   return before.length <= 5 ? p : [{ t: `… ${before.slice(-4).join(' ')}`, hit: false }, ...p.slice(first)];
 }
 
-const surahHit = (i: number, k: string): Hit => ({ id: `s${i}`, kind: 'surah', s: i + 1, href: `#/surah/${i + 1}`, scene: SURAHS[i].place === 'مكية' ? 'makki' : 'madani', place: `سورة ${SURAHS[i].place}`, title: marked(SURAHS[i].name, SURAHS[i].name, k) });
+const surahHit = (i: number, k: string): Hit => ({ id: `s${i}`, kind: 'surah', s: i + 1, href: `#/surah/${i + 1}`, scene: '', place: `سورة ${SURAHS[i].place}`, title: marked(SURAHS[i].name, SURAHS[i].name, k) });
 const ayahHit = (s: number, i: number, k: string): Hit => {
   const a = TEXT[s][i];
   return { id: `a${s}-${i}`, kind: 'ayah', s: s + 1, href: ayahHref(s + 1, a.n), scene: '', place: `${SURAHS[s].name}، الآية ${a.n}`, title: [], ayah: k ? snippet(marked(a.t, a.p, k)) : plain(a.t) };

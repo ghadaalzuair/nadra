@@ -12,9 +12,7 @@ import { createRoot } from 'react-dom/client';
 import { registerSW } from 'virtual:pwa-register';
 import { StoreProvider } from './data/store';
 import { App } from './ui/App';
-import { setTheme, THEMES } from './ui/theme';
 
-if (__PREVIEW__) setTheme(THEMES[0]);
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <StoreProvider>

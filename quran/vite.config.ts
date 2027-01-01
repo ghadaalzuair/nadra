@@ -32,7 +32,7 @@ export default defineConfig({
         display: 'standalone',
         orientation: 'portrait',
         background_color: '#FFFFFF',
-        theme_color: '#1746A2',
+        theme_color: '#0b5c42',
         icons: [192, 512].flatMap((s) => [
           { src: `icon-${s}.png`, sizes: `${s}x${s}`, type: 'image/png', purpose: 'any' as const },
           { src: `icon-${s}.png`, sizes: `${s}x${s}`, type: 'image/png', purpose: 'maskable' as const },

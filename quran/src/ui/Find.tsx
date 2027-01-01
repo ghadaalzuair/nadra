@@ -3,6 +3,7 @@ import { useDeferredValue, useEffect, useMemo, useRef, useState, type ReactNode 
 import { flushSync } from 'react-dom';
 import { search, type Hit, type Piece } from '../core/search';
 import { Scene } from './common';
+import { useArt } from './look';
 import { currentQuery, rememberQuery, ROUTE_EVENT } from './router';
 
 const PAGE = 30;
@@ -15,12 +16,13 @@ const Marked = ({ parts }: { parts: Piece[] }) =>
   ));
 
 function Rows({ hits, onOpen }: { hits: Hit[]; onOpen: () => void }) {
+  const art = useArt();
   const [limit, setLimit] = useState(PAGE);
   return (
     <>
       {hits.slice(0, limit).map((h) => (
         <a key={h.id} href={h.href} className="lib-row found" onClick={onOpen}>
-          {h.scene && <Scene name={h.scene} className="thumb" />}
+          {art && h.scene && <Scene name={h.scene} className="thumb" />}
           <span className="lib-t">
             <em>{h.place}</em>
             {h.ayah ? (

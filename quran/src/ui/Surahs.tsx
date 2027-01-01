@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { ALM, AXES, groups, lessonsOf, pagesOf, parts, range, SECTIONS, sectionSpan, spanOf, SURAH, surahOf, SURAHS, TEXT, TOPICS, WAQFAT, type Ayah, type Clip, type Page, type Surah, type Topic } from '../core/quran';
 import { firstWords } from '../core/search';
-import { Ayat, Back, ClipCard, kindScene, LessonCard, noDot, Scene, Top, useTitle } from './common';
+import { Ayat, Back, ClipCard, LessonCard, noDot, PageBody, Scene, Top, useTitle } from './common';
+import { useArt } from './look';
 import { Finder } from './Find';
 
 export const plural = (n: number, one: string, two: string, few: string, many: string) => (n === 1 ? one : n === 2 ? two : n % 100 >= 3 && n % 100 <= 10 ? `${n} ${few}` : `${n} ${n % 100 > 10 ? many : one.split(' ')[0]}`);
@@ -11,11 +12,10 @@ const topicsCount = (n: number) => plural(n, 'موضوع واحد', 'موضوع�
 
 const SurahRow = ({ s }: { s: Surah }) => (
   <a className="lib-row" href={`#/surah/${s.n}`}>
-    <Scene name={kindScene(s.place)} className="thumb" />
+    <span className="num">{s.n}</span>
     <span className="lib-t">
       <b>{s.name}</b>
       <small>
-        <span className="lib-n">{s.n}</span>
         <span className="kind">{s.place}</span>
         <span>{ayatCount(s.ayat)}</span>
         {s.n === SURAH && <span>مواضيع ومقاطع</span>}
@@ -63,16 +63,6 @@ export function Home() {
   );
 }
 
-const KindCard = ({ s }: { s: Surah }) => (
-  <div className="kind-card">
-    <Scene name={kindScene(s.place)} />
-    <span>
-      <b>سورة {s.place}</b>
-      <small>{s.place === 'مكية' ? 'نزلت قبل الهجرة' : 'نزلت بعد الهجرة'}</small>
-    </span>
-  </div>
-);
-
 const Leaf = ({ t }: { t: Topic }) => (
   <a className="row-btn leaf" href={`#/topic/${t.id}`}>
     <span>{noDot(t.title)}</span>
@@ -80,21 +70,46 @@ const Leaf = ({ t }: { t: Topic }) => (
   </a>
 );
 
-const SectionRow = ({ i }: { i: number }) => {
-  const x = SECTIONS[i];
+function Sections({ list }: { list: number[] }) {
+  const art = useArt();
+  const note = (i: number) => `${range(...sectionSpan(i))}`;
+  if (!art)
+    return list.map((i) => (
+      <a key={i} className="lib-row" href={`#/section/${i}`}>
+        <span className="num">{i + 1}</span>
+        <span className="lib-t">
+          <b>{noDot(SECTIONS[i].title)}</b>
+          <small>
+            <span>{note(i)}</span>
+            <span>{topicsCount(SECTIONS[i].topics.length)}</span>
+          </small>
+        </span>
+      </a>
+    ));
+  if (list.length === 1) {
+    const x = SECTIONS[list[0]];
+    return (
+      <a className="door" href={`#/section/${list[0]}`}>
+        <Scene name={x.icon} className="door-scene" />
+        <span>
+          <b>{noDot(x.title)}</b>
+          <small>{note(list[0])}</small>
+        </span>
+      </a>
+    );
+  }
   return (
-    <a className="lib-row" href={`#/section/${i}`}>
-      <Scene name={x.icon} className="thumb" />
-      <span className="lib-t">
-        <b>{noDot(x.title)}</b>
-        <small>
-          <span>{range(...sectionSpan(i))}</span>
-          <span>{topicsCount(x.topics.length)}</span>
-        </small>
-      </span>
-    </a>
+    <div className="tiles">
+      {list.map((i) => (
+        <a key={i} className="tile" href={`#/section/${i}`}>
+          <Scene name={SECTIONS[i].icon} className="tile-scene" />
+          <b>{noDot(SECTIONS[i].title)}</b>
+          <small>{note(i)}</small>
+        </a>
+      ))}
+    </div>
   );
-};
+}
 
 const Basmala = ({ s }: { s: number }) => (s === 1 || s === 9 ? null : <p className="q basmala">{TEXT[0][0].t}</p>);
 
@@ -130,8 +145,9 @@ export function SurahPage({ n }: { n: number }) {
               <p className="sub">
                 السورة {n} في المصحف، {ayatCount(s.ayat)}، {pagesCount(pages.length)}
               </p>
-              <KindCard s={s} />
-              <div style={{ height: 8 }} />
+              <p className="sub" style={{ marginBottom: 6 }}>
+                <span className="kind">سورة {s.place}</span>، {s.place === 'مكية' ? 'نزلت قبل الهجرة' : 'نزلت بعد الهجرة'}
+              </p>
             </div>
           </>
         }
@@ -153,9 +169,7 @@ export function SurahPage({ n }: { n: number }) {
                     {a.t}
                     {a.d && <small>{noDot(a.d)}</small>}
                   </h2>
-                  {a.s.map((i) => (
-                    <SectionRow key={i} i={i} />
-                  ))}
+                  <Sections list={a.s} />
                 </section>
               ))}
             </>
@@ -230,10 +244,7 @@ export function SectionPage({ i }: { i: number }) {
   useTitle(title);
   const axis = AXES.find((a) => a.s.includes(i))!;
   return (
-    <main>
-      <Top to={`/surah/${SURAH}`} scene={x.icon} />
-      <div className="pad" style={{ paddingTop: 20, paddingBottom: 28 }}>
-        <h1 className="h-head">{title}</h1>
+    <PageBody to={`/surah/${SURAH}`} scene={x.icon} title={title}>
         <p className="sub">
           {i === 9 ? 'الخاتمة، ' : `${axis.t}، ${x.name}، `}
           {range(...sectionSpan(i))}
@@ -243,8 +254,7 @@ export function SectionPage({ i }: { i: number }) {
             <Leaf key={t.id} t={t} />
           ))}
         </div>
-      </div>
-    </main>
+    </PageBody>
   );
 }
 
@@ -281,10 +291,7 @@ export function TopicPage({ t }: { t: Topic }) {
   const next = TOPICS[TOPICS.indexOf(t) + 1];
   const lessons = lessonsOf(t);
   return (
-    <main>
-      <Top to={`/section/${t.sec}`} scene={icon} />
-      <div className="pad" style={{ paddingTop: 20, paddingBottom: 28 }}>
-        <h1 className="h-head">{title}</h1>
+    <PageBody to={`/section/${t.sec}`} scene={icon} title={title}>
         <p className="sub">آل عمران، {range(t.f, t.t)}</p>
         {list.map((p) => (
           <Part key={p.ayat[0].n} {...p} icon={icon} />
@@ -306,7 +313,6 @@ export function TopicPage({ t }: { t: Topic }) {
             سمّع هذه الآيات
           </a>
         </div>
-      </div>
-    </main>
+    </PageBody>
   );
 }

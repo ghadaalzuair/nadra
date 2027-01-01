@@ -47,7 +47,7 @@ describe('المحتوى', () => {
     expect(CLIPS.every((c) => c.s < 18 * 60)).toBe(true);
   });
   it('كل رسم موجود، وآية الوقفة جزء من نص الآية', () => {
-    for (const s of ['makki', 'madani', ...SECTIONS.map((x) => x.icon), ...WAQFAT.map((w) => w.s)]) expect(SCENES[s]).toBeTruthy();
+    for (const s of [...SECTIONS.map((x) => x.icon), ...WAQFAT.map((w) => w.s)]) expect(SCENES[s]).toBeTruthy();
     for (const w of WAQFAT) expect(AYAT[w.n - 1].t.endsWith(w.a)).toBe(true);
   });
 });
