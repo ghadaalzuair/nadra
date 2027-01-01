@@ -1,0 +1,104 @@
+// يجرّب المسار كاملًا ثم يعيده بلا إنترنت، ويصوّر الصفحات: node e2e/flow.mjs <رابط> <مجلد الصور>
+import { createRequire } from 'node:module';
+import assert from 'node:assert/strict';
+const { chromium } = createRequire(import.meta.url)('playwright');
+const [BASE, OUT] = process.argv.slice(2);
+const b = await chromium.launch();
+const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, locale: 'ar', timezoneId: 'Asia/Riyadh' });
+const page = await ctx.newPage();
+const errors = [];
+page.on('pageerror', (e) => errors.push(String(e)));
+page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+const outside = new Set();
+page.on('request', (r) => !r.url().startsWith(BASE) && !/^(data|blob):/.test(r.url()) && outside.add(new URL(r.url()).host));
+const shot = async (n, full = false) => {
+  await page.evaluate(() => document.fonts.ready);
+  const o = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+  if (o > 0) errors.push(`فيضان ${n}: ${o}`);
+  await page.screenshot({ path: `${OUT}/${n}.png`, fullPage: full });
+};
+const open = async (h) => { await page.evaluate((x) => (location.hash = x), h); await page.waitForTimeout(150); };
+
+await page.goto(BASE);
+await page.getByText('السورة التي أدرسها').waitFor();
+await shot('home');
+await page.getByRole('searchbox').fill('زكريا');
+await shot('search');
+await page.locator('.found').first().click();
+await page.locator('.part').first().waitFor();
+await page.waitForTimeout(200);
+assert.ok((await page.evaluate(() => scrollY)) > 100, 'يقفز إلى الآية');
+await page.goBack();
+assert.equal(await page.getByRole('searchbox').inputValue(), 'زكريا');
+await open('/surah'); await shot('surah');
+await open('/section/3'); await shot('section');
+await open('/topic/3-0'); await shot('topic'); await shot('topic-full', true);
+await open('/topic/8-5'); await shot('topic-nolclip', true);
+await open('/waqfat'); await shot('waqfat');
+await open('/waqfa/173'); await shot('waqfa', true);
+await open('/waqfa/103'); await shot('waqfa-long');
+await open('/mine'); await shot('mine-empty');
+// حفظت من قبل
+await page.getByRole('button', { name: 'حفظت صفحات من قبل؟ أضفها' }).click();
+for (const n of [50, 51]) await page.getByRole('button', { name: new RegExp(`الصفحة ${n}،`) }).click();
+await shot('mine-pick');
+await page.getByRole('button', { name: 'أضفها إلى حفظي' }).click();
+await page.getByText('2 من 27 صفحة').waitFor();
+await shot('mine');
+await page.getByRole('link', { name: 'ابدأ المراجعة' }).click();
+await page.getByRole('button', { name: 'أخفِ أكثر' }).click();
+await shot('recite');
+const hid = await page.locator('.w.h').count();
+await page.locator('.w.h').first().click();
+assert.equal(await page.locator('.w.h').count(), hid - 1);
+await page.getByRole('button', { name: 'بطلاقة' }).click();
+await page.getByText('سجلنا مراجعتك').waitFor();
+await shot('graded');
+await page.getByRole('button', { name: 'راجع الصفحة 51' }).click();
+await page.getByRole('button', { name: 'لم أتذكره' }).click();
+await page.getByText('سجلنا مراجعتك').waitFor();
+await page.getByRole('button', { name: 'إلى حفظي' }).click();
+await page.getByRole('link', { name: 'ابدأ الحفظ' }).click();
+await page.getByRole('button', { name: 'نسيت جزءًا' }).click();
+await page.getByText('لا بأس').waitFor();
+await page.getByRole('button', { name: 'بطلاقة' }).click();
+await page.getByText('حُفظت الصفحة').waitFor();
+await open('/settings'); await shot('settings', true);
+const [dl] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'حفظ نسخة احتياطية' }).click()]);
+const file = `${OUT}/backup.json`; await dl.saveAs(file);
+assert.deepEqual([...outside], [], 'لا اتصال بأي موقع قبل لمس مقطع');
+
+// بلا إنترنت
+await page.waitForFunction(() => navigator.serviceWorker?.controller);
+await ctx.setOffline(true);
+await page.goto(BASE + '#/mine'); await page.reload();
+await page.getByText('3 من 27 صفحة').waitFor();
+await open('/topic/3-0');
+await page.getByText('مِّيثَٰقَ').count();
+await page.locator('.clip').first().click();
+await page.getByText('المقاطع تحتاج إنترنت').waitFor();
+assert.ok(await page.evaluate(() => document.fonts.check('20px Quran')));
+await open('/page/53');
+await page.getByRole('button', { name: 'بطلاقة' }).click();
+await page.getByText('حُفظت الصفحة').waitFor();
+await open('/mine'); await page.getByText('4 من 27 صفحة').waitFor();
+await ctx.setOffline(false);
+// حذف ثم استرجاع
+await open('/settings');
+await page.getByRole('button', { name: 'احذف كل بياناتي' }).click();
+await page.getByRole('button', { name: 'احذفها' }).click();
+await page.getByText('حُذفت بياناتك كلها').waitFor();
+await page.locator('input[type=file]').setInputFiles({ name: 'x.json', mimeType: 'application/json', buffer: Buffer.from('{bad') });
+await page.getByText('ليس نسخة صالحة').waitFor();
+await page.locator('input[type=file]').setInputFiles(file);
+await page.getByRole('button', { name: 'استرجعها' }).click();
+await page.getByText('استرجعنا نسختك').waitFor();
+await open('/mine'); await page.reload(); await page.getByText('3 من 27 صفحة').waitFor();
+// أضيق شاشة
+await page.setViewportSize({ width: 320, height: 640 });
+for (const h of ['/', '/surah', '/topic/3-0', '/waqfat', '/mine', '/page/54', '/settings']) { await open(h); const o = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth); if (o > 0) errors.push(`320 ${h} ${o}`); }
+await shot('w320');
+const small = await page.evaluate(() => [...document.querySelectorAll('a,button')].filter((e) => { const r = e.getBoundingClientRect(); return r.width && r.height < 43.5; }).map((e) => e.textContent.slice(0, 20)));
+console.log('أزرار صغيرة', small, 'أخطاء', errors);
+await b.close();
+process.exit(errors.length ? 1 : 0);
