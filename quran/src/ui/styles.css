@@ -353,22 +353,17 @@ h2.h-head { font-size: 18px; }
 .page-head { padding-top: calc(18px + env(safe-area-inset-top)); }
 .page-head .back { background: var(--pale); }
 .scene-bar .back { background: #fff; }
-/* أقسام السورة كبلاطات «أعرفه» في نضرة */
-.tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 14px; }
-.tile { display: block; color: var(--ink); text-decoration: none; }
-.tile-scene { aspect-ratio: 1.55; border-radius: 20px; }
-.tile b { display: block; margin: 8px 2px 0; font: 700 14px/1.55 var(--head); }
-.tile small { display: block; margin: 0 2px; font-size: 13px; line-height: 1.7; color: var(--ink-2); }
-.door { display: flex; align-items: center; min-height: 142px; border-radius: 24px; overflow: hidden; background: var(--pale); color: var(--ink); text-decoration: none; }
-.door > span:last-child { flex: 1; min-width: 0; padding: 14px 18px; }
-.door-scene { width: 42%; align-self: stretch; }
-.door b { display: block; font: 700 16px/1.6 var(--head); }
-.door small { display: block; font-size: 13px; line-height: 1.7; color: var(--ink-2); }
 /* رقم السورة أو القسم */
 .num { flex: none; width: 46px; height: 46px; border-radius: 15px; display: grid; place-items: center; background: var(--pale); color: var(--main); font: 700 15px/1 var(--head); }
 .kind { color: var(--main); font-weight: 600; }
-.clip-frame:not(:has(.scene)) { background: var(--main); }
-/* اختيار الشكل في نسخة التجربة */
-.try { position: fixed; z-index: 6; inset: auto 0 calc(53px + var(--nav-end)); width: 100%; max-width: 480px; margin: 0 auto; padding: 8px 22px; background: #fff; border-top: 1px solid var(--line); }
-.try .seg { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.screen:has(> .try) { padding-bottom: calc(116px + var(--nav-end)); }
+/* الرسوم صغيرة بطلب صاحبة التطبيق */
+.lib-row .thumb { width: 54px; height: 46px; border-radius: 14px; }
+.page-head { justify-content: flex-start; gap: 12px; }
+.page-head .h-head { flex: 1; min-width: 0; margin: 0; max-width: none; }
+.head-art { width: 54px; height: 46px; border-radius: 14px; }
+.clip-small { grid-template-columns: 84px 1fr; }
+.clip-small .clip-frame { border-radius: 14px; }
+.clip-small .clip-play { width: 32px; height: 32px; }
+.brand { font-size: 28px; line-height: 1.4; }
+.clip-time { margin-inline-start: 6px; color: var(--main); font-weight: 500; font-size: 13px; }
+.h-head.long { font-size: 17px; line-height: 1.6; }

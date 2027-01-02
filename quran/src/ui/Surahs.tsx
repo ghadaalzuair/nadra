@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { ALM, AXES, groups, lessonsOf, pagesOf, parts, range, SECTIONS, sectionSpan, spanOf, SURAH, surahOf, SURAHS, TEXT, TOPICS, WAQFAT, type Ayah, type Clip, type Page, type Surah, type Topic } from '../core/quran';
+import { APP_NAME } from '../config';
 import { firstWords } from '../core/search';
-import { Ayat, Back, ClipCard, LessonCard, noDot, PageBody, Scene, Top, useTitle } from './common';
-import { useArt } from './look';
+import { Ayat, ClipCard, Head, LessonCard, noDot, Scene, Top, useTitle } from './common';
 import { Finder } from './Find';
 
 export const plural = (n: number, one: string, two: string, few: string, many: string) => (n === 1 ? one : n === 2 ? two : n % 100 >= 3 && n % 100 <= 10 ? `${n} ${few}` : `${n} ${n % 100 > 10 ? many : one.split(' ')[0]}`);
@@ -39,7 +39,8 @@ export function Home() {
           <div className="home-top">
             <Top />
             <div className="pad" style={{ paddingTop: 20 }}>
-              <h1 className="h-head">سور القرآن</h1>
+              <h1 className="h-head brand">{APP_NAME}</h1>
+              <p className="sub">سور القرآن، تفسيرها وحفظها</p>
             </div>
           </div>
         }
@@ -70,46 +71,21 @@ const Leaf = ({ t }: { t: Topic }) => (
   </a>
 );
 
-function Sections({ list }: { list: number[] }) {
-  const art = useArt();
-  const note = (i: number) => `${range(...sectionSpan(i))}`;
-  if (!art)
-    return list.map((i) => (
-      <a key={i} className="lib-row" href={`#/section/${i}`}>
-        <span className="num">{i + 1}</span>
-        <span className="lib-t">
-          <b>{noDot(SECTIONS[i].title)}</b>
-          <small>
-            <span>{note(i)}</span>
-            <span>{topicsCount(SECTIONS[i].topics.length)}</span>
-          </small>
-        </span>
-      </a>
-    ));
-  if (list.length === 1) {
-    const x = SECTIONS[list[0]];
-    return (
-      <a className="door" href={`#/section/${list[0]}`}>
-        <Scene name={x.icon} className="door-scene" />
-        <span>
-          <b>{noDot(x.title)}</b>
-          <small>{note(list[0])}</small>
-        </span>
-      </a>
-    );
-  }
+const SectionRow = ({ i }: { i: number }) => {
+  const x = SECTIONS[i];
   return (
-    <div className="tiles">
-      {list.map((i) => (
-        <a key={i} className="tile" href={`#/section/${i}`}>
-          <Scene name={SECTIONS[i].icon} className="tile-scene" />
-          <b>{noDot(SECTIONS[i].title)}</b>
-          <small>{note(i)}</small>
-        </a>
-      ))}
-    </div>
+    <a className="lib-row" href={`#/section/${i}`}>
+      <Scene name={x.icon} className="thumb" />
+      <span className="lib-t">
+        <b>{noDot(x.title)}</b>
+        <small>
+          <span>{range(...sectionSpan(i))}</span>
+          <span>{topicsCount(x.topics.length)}</span>
+        </small>
+      </span>
+    </a>
   );
-}
+};
 
 const Basmala = ({ s }: { s: number }) => (s === 1 || s === 9 ? null : <p className="q basmala">{TEXT[0][0].t}</p>);
 
@@ -169,7 +145,9 @@ export function SurahPage({ n }: { n: number }) {
                     {a.t}
                     {a.d && <small>{noDot(a.d)}</small>}
                   </h2>
-                  <Sections list={a.s} />
+                  {a.s.map((i) => (
+                    <SectionRow key={i} i={i} />
+                  ))}
                 </section>
               ))}
             </>
@@ -215,10 +193,7 @@ export function ReadPage({ p }: { p: Page }) {
   const next = pages[pages.indexOf(p) + 1];
   return (
     <main className="pad" style={{ paddingBottom: 28 }}>
-      <div className="page-head" style={{ justifyContent: 'flex-start' }}>
-        <Back to={`/surah/${p.s}`} />
-        <h1 className="h-head">سورة {s.name}</h1>
-      </div>
+      <Head to={`/surah/${p.s}`} title={`سورة ${s.name}`} />
       <p className="sub" style={{ marginTop: 10 }}>
         {spanOf(p)}، الصفحة {p.n}، {s.place}
       </p>
@@ -244,7 +219,8 @@ export function SectionPage({ i }: { i: number }) {
   useTitle(title);
   const axis = AXES.find((a) => a.s.includes(i))!;
   return (
-    <PageBody to={`/surah/${SURAH}`} scene={x.icon} title={title}>
+    <main className="pad" style={{ paddingBottom: 28 }}>
+      <Head to={`/surah/${SURAH}`} scene={x.icon} title={title} />
         <p className="sub">
           {i === 9 ? 'الخاتمة، ' : `${axis.t}، ${x.name}، `}
           {range(...sectionSpan(i))}
@@ -254,7 +230,7 @@ export function SectionPage({ i }: { i: number }) {
             <Leaf key={t.id} t={t} />
           ))}
         </div>
-    </PageBody>
+    </main>
   );
 }
 
@@ -291,7 +267,8 @@ export function TopicPage({ t }: { t: Topic }) {
   const next = TOPICS[TOPICS.indexOf(t) + 1];
   const lessons = lessonsOf(t);
   return (
-    <PageBody to={`/section/${t.sec}`} scene={icon} title={title}>
+    <main className="pad" style={{ paddingBottom: 28 }}>
+      <Head to={`/section/${t.sec}`} scene={icon} title={title} />
         <p className="sub">آل عمران، {range(t.f, t.t)}</p>
         {list.map((p) => (
           <Part key={p.ayat[0].n} {...p} icon={icon} />
@@ -313,6 +290,6 @@ export function TopicPage({ t }: { t: Topic }) {
             سمّع هذه الآيات
           </a>
         </div>
-    </PageBody>
+    </main>
   );
 }

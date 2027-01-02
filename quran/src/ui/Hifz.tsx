@@ -4,7 +4,7 @@ import { AYAT, fold, hiddenAt, pageOf, PAGES, pagesOf, range, spanOf, SURAHS, su
 import { AYAT_COUNT, firstWords } from '../core/search';
 import { isDue, type Choice } from '../core/schedule';
 import { useStore, type GradeResult } from '../data/store';
-import { AyahNo, Back, show, useTitle } from './common';
+import { AyahNo, Head, show, useTitle } from './common';
 import { Finder } from './Find';
 import { ayatCount, pagesCount, plural } from './Surahs';
 import { back, go } from './router';
@@ -154,10 +154,7 @@ export function HifzSurah({ n }: { n: number }) {
   };
   return (
     <main className="pad" style={{ paddingBottom: 28 }}>
-      <div className="page-head" style={{ justifyContent: 'flex-start' }}>
-        <Back to="/hifz" />
-        <h1 className="h-head">سورة {s.name}</h1>
-      </div>
+      <Head to="/hifz" title={`سورة ${s.name}`} />
       <p className="sub" style={{ marginTop: 10 }}>
         {s.place}، {ayatCount(s.ayat)}، {pagesCount(pages.length)}
       </p>
@@ -292,10 +289,7 @@ export function PageScreen({ n }: { n: number }) {
   };
   return (
     <main className="pad" style={{ paddingBottom: 28 }}>
-      <div className="page-head" style={{ justifyContent: 'flex-start' }}>
-        <Back to={`/hifz/${p.s}`} />
-        <h1 className="h-head">{it?.status === 'review' && isDue(it.card!, new Date()) ? 'مراجعة' : it?.status === 'review' ? 'التسميع' : 'الحفظ'}</h1>
-      </div>
+      <Head to={`/hifz/${p.s}`} title={it?.status === 'review' && isDue(it.card!, new Date()) ? 'مراجعة' : it?.status === 'review' ? 'التسميع' : 'الحفظ'} />
       <p className="sub" style={{ marginTop: 10 }}>
         {label(p)}، الصفحة {p.n}
       </p>
@@ -347,10 +341,7 @@ export function ReciteRange({ f, t }: { f: number; t: number }) {
   useTitle('التسميع');
   return (
     <main className="pad" style={{ paddingBottom: 28 }}>
-      <div className="page-head" style={{ justifyContent: 'flex-start' }}>
-        <Back to="/surah/3" />
-        <h1 className="h-head">التسميع</h1>
-      </div>
+      <Head to="/surah/3" title="التسميع" />
       <p className="sub" style={{ marginTop: 10 }}>آل عمران، {range(f, t)}</p>
       <Recite ayat={AYAT.slice(f - 1, t)} />
       <button type="button" className="btn" onClick={() => back('/surah/3')}>

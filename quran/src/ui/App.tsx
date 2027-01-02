@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { AYAT, pageKey, pageOf, SECTIONS, surahOf, TOPICS } from '../core/quran';
 import { useStore } from '../data/store';
-import { Nav, TryLook, type Tab } from './common';
+import { Nav, type Tab } from './common';
 import { Hifz, HifzSurah, PageScreen, ReciteRange } from './Hifz';
 import { match, query, useRoute } from './router';
 import { Settings } from './Settings';
@@ -64,7 +64,6 @@ export function App() {
   return (
     <div className="screen">
       {body}
-      {__PREVIEW__ && <TryLook />}
       <Nav active={tab} />
     </div>
   );

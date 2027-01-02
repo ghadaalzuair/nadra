@@ -1,2 +1,2 @@
-// الاسم لم يُعتمد بعد، فنكتب وصف التطبيق مكانه. غيّره هنا وفي index.html.
-export const APP_NAME = 'سور القرآن';
+// اسم التطبيق، ويظهر أيضًا في index.html
+export const APP_NAME = 'ارتقِ';

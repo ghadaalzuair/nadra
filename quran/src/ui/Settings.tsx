@@ -5,7 +5,7 @@ import { FONT_MAX, FONT_MIN, PACES, type UserData } from '../core/model';
 import { ayah } from '../core/quran';
 import { localDate } from '../core/schedule';
 import { useStore } from '../data/store';
-import { Ayat, Back, downloadFile, isIOS, useTitle } from './common';
+import { Ayat, downloadFile, Head, isIOS, useTitle } from './common';
 
 function deliver(time: string, sequence: number) {
   const now = new Date();
@@ -47,10 +47,7 @@ export function Settings() {
 
   return (
     <main className="pad" style={{ paddingBottom: 28 }}>
-      <div className="page-head" style={{ justifyContent: 'flex-start' }}>
-        <Back to="/hifz" />
-        <h1 className="h-head">الإعدادات</h1>
-      </div>
+      <Head to="/hifz" title="الإعدادات" />
 
       <h2 className="section-h">وقت المراجعة كل يوم</h2>
       <div className="seg four" style={{ marginTop: 8 }}>
@@ -146,6 +143,12 @@ export function Settings() {
           {msg}
         </p>
       )}
+
+      <h2 className="section-h">معنى الاسم</h2>
+      <p className="extra-p" style={{ marginTop: 4 }}>
+        «يُقَالُ لِصَاحِبِ الْقُرْآنِ: اقْرَأْ، وَارْتَقِ، وَرَتِّلْ كَمَا كُنْتَ تُرَتِّلُ فِي الدُّنْيَا، فَإِنَّ مَنْزِلَكَ عِنْدَ آخِرِ آيَةٍ تَقْرَؤُهَا»
+      </p>
+      <p className="src">سنن أبي داود 1464</p>
 
       <h2 className="section-h">المصادر</h2>
       <ul className="do src-list">
